@@ -46,7 +46,8 @@ T = {
         "lang_other": "fr", "lang_other_label": "FR", "lang_label": "EN",
         "straits": {"malacca": "Malacca", "hormuz": "Hormuz", "bab_el_mandeb": "Bab el-Mandeb",
                     "suez": "Suez", "cape": "Cape", "gibraltar": "Gibraltar"},
-        "series": {"ec": "EC futures", "brent": "Brent", "maersk": "Maersk", "hapag": "Hapag-Lloyd"},
+        "series": {"ec": "EC futures", "brent": "Brent", "maersk": "Maersk", "hapag": "Hapag-Lloyd",
+                   "shanghai_rotterdam": "WCI Shanghai→Rotterdam", "shanghai_genoa": "WCI Shanghai→Genoa", "composite": "WCI composite"},
         "corridors": {"red_sea_suez": "Suez route", "cape": "Cape route", "gulf_hormuz": "Gulf route"},
         "corridor_role": {"red_sea_suez": "The shortest way, through the Red Sea and the Suez Canal", "cape": "The detour around Africa, 10 to 14 days longer", "gulf_hormuz": "Oil and gas from the Gulf, through Hormuz"},
         "state": {"below": "Below normal", "normal": "Normal", "above": "Above normal"},
@@ -79,7 +80,8 @@ T = {
         "lang_other": "en", "lang_other_label": "EN", "lang_label": "FR",
         "straits": {"malacca": "Malacca", "hormuz": "Ormuz", "bab_el_mandeb": "Bab el-Mandeb",
                     "suez": "Suez", "cape": "Cap", "gibraltar": "Gibraltar"},
-        "series": {"ec": "Futures EC", "brent": "Brent", "maersk": "Maersk", "hapag": "Hapag-Lloyd"},
+        "series": {"ec": "Futures EC", "brent": "Brent", "maersk": "Maersk", "hapag": "Hapag-Lloyd",
+                   "shanghai_rotterdam": "WCI Shanghai→Rotterdam", "shanghai_genoa": "WCI Shanghai→Gênes", "composite": "WCI composite"},
         "corridors": {"red_sea_suez": "Route de Suez", "cape": "Route du Cap", "gulf_hormuz": "Route du Golfe"},
         "corridor_role": {"red_sea_suez": "La plus courte, par la mer Rouge et le canal de Suez", "cape": "Le détour par l'Afrique, 10 à 14 jours de plus", "gulf_hormuz": "Le pétrole et le gaz du Golfe, par Ormuz"},
         "state": {"below": "Sous la normale", "normal": "Normal", "above": "Au-dessus de la normale"},
@@ -107,9 +109,9 @@ STRAIT_ORDER = ["suez", "bab_el_mandeb", "hormuz", "cape", "malacca", "gibraltar
 CORRIDORS = {"red_sea_suez": ["bab_el_mandeb", "suez", "gibraltar"], "cape": ["cape"], "gulf_hormuz": ["hormuz"]}
 SEVERITY = {"green": 0, "orange": 1, "red": 2}
 # Map positions (lon, lat) and label placement (dx, dy, anchor) in screen pixels
-GEO = {"malacca": (100.9, 2.75, -16, 26, "end"), "hormuz": (56.45, 26.5, 16, -16, "start"),
-       "bab_el_mandeb": (43.45, 12.6, -16, 24, "end"), "suez": (32.32, 30.55, -18, -16, "end"),
-       "cape": (18.47, -34.42, -16, 22, "end"), "gibraltar": (-5.6, 35.95, -16, 24, "end")}
+GEO = {"malacca": (100.9, 2.75, -10, 18, "end"), "hormuz": (56.45, 26.5, 10, -10, "start"),
+       "bab_el_mandeb": (43.45, 12.6, -10, 16, "end"), "suez": (32.32, 30.55, -10, -8, "end"),
+       "cape": (18.47, -34.42, -10, 16, "end"), "gibraltar": (-5.6, 35.95, -10, 16, "end")}
 PORTS = [  # name, lon, lat, min zoom (None = always), label side, dy
     ("Shanghai", 121.5, 31.23, None, "r", 0), ("Singapore", 103.82, 1.27, None, "r", 12), ("Rotterdam", 4.05, 51.95, None, "l", -4),
     ("Genoa|Gênes", 8.93, 44.41, None, "r", -2), ("Ningbo", 121.85, 29.87, 2.2, "r", 8), ("Shenzhen", 114.05, 22.5, 1.7, "l", 0),
@@ -162,6 +164,19 @@ def last_two(rows: list[dict], series: str) -> tuple[float, float, str] | None:
     return vals[-1][1], vals[-2][1], vals[-1][0]
 
 
+def load_drewry(private: Path | None) -> dict:
+    """Last two weekly values per Drewry WCI route, from the private data repository (optional)."""
+    if not private:
+        return {}
+    rows = read_csv(private / "data" / "clean" / "drewry_wci.csv")
+    out = {}
+    for route in ("shanghai_rotterdam", "shanghai_genoa", "composite"):
+        v = sorted((r["date"], float(r["usd_per_40ft"])) for r in rows if r.get("route") == route and r.get("usd_per_40ft"))
+        if len(v) >= 2:
+            out[route] = (v[-1][1], v[-2][1], v[-1][0])
+    return out
+
+
 def load(data_dir: Path) -> dict:
     clean = data_dir / "data" / "clean"
     alerts = json.loads((clean / "alerts_latest.json").read_text(encoding="utf-8"))
@@ -193,6 +208,10 @@ def traffic_state(gap: float, level: str) -> str:
 def ticker_items(d: dict, lang: str) -> list[dict]:
     t = T[lang]
     items = []
+    for k, (last, prev, _) in d.get("drewry", {}).items():  # freight first: a price a buyer pays
+        chg = 100 * (last / prev - 1) if prev else 0.0
+        icon, cls = ("\u25cf", "s-normal") if abs(chg) < 0.05 else (("\u25b2", "s-up") if chg > 0 else ("\u25bc", "s-down"))
+        items.append({"k": t["series"][k], "v": (fmt_num(last, lang, 0) + "\u00a0$") if lang == "fr" else ("$" + fmt_num(last, lang, 0)), "c": f"{icon} {fmt_pct(chg, lang, 1)}", "cls": cls})
     for k in STRAIT_ORDER:
         s = d["straits"].get(k)
         if not s:
@@ -290,7 +309,8 @@ def map_payload(d: dict, lang: str, rows: list[dict] | None = None) -> dict:
                     "normal_txt": fmt_num(s["normal"], lang, 1), "box_txt": fmt_num(s["n_container"], lang, 1),
                     "wk": opt(s.get("gap_prev_week_pct")), "yr": opt(s.get("gap_prev_year_pct")),
                     "hist": history(rows, k)})
-    return {"straits": pts, "lang": lang,
+    routes = {c["key"]: c["state"] for c in corridor_view(d, lang)}
+    return {"straits": pts, "lang": lang, "routes": routes,
             "ports": [{"name": (n.split("|")[1] if "|" in n and lang == "fr" else n.split("|")[0]), "lon": lo, "lat": la, "zoom": zm, "side": sd, "dy": dy}
                       for n, lo, la, zm, sd, dy in PORTS],
             "week": T[lang]["week"], "notes": notes_payload(lang, rows),
@@ -311,6 +331,12 @@ def map_payload(d: dict, lang: str, rows: list[dict] | None = None) -> dict:
                     "plain_lbl": L_(lang, "IN PLAIN WORDS", "EN CLAIR"), "close": L_(lang, "Close", "Fermer"),
                     "corridor_page": L_(lang, "Corridor data", "Données du corridor"), "src": "IMF PortWatch",
                     "traffic_fx": L_(lang, "Effect on traffic:", "Effet sur le trafic :"), "mark": L_(lang, "the rose marks the event", "la rose marque l'événement"), "read": L_(lang, "Read the note", "Lire la fiche"),
+                    "t_below": L_(lang, "{name}: {n} ships a day, {gap} below normal", "{name} : {n} navires par jour, {gap} sous la normale"),
+                    "t_above": L_(lang, "{name}: {n} ships a day, {gap} above normal", "{name} : {n} navires par jour, {gap} au-dessus de la normale"),
+                    "t_normal": L_(lang, "{name}: {n} ships a day, within its usual range", "{name} : {n} navires par jour, dans sa variation habituelle"),
+                    "k_now": L_(lang, "Ships per day · week", "Navires par jour · semaine"), "k_norm": L_(lang, "Normal week", "Semaine normale"),
+                    "k_norm_def": L_(lang, "average of the same week in 2019 and 2023, two years without a crisis", "moyenne de la même semaine en 2019 et 2023, deux années sans crise"),
+                    "k_gap": L_(lang, "Gap to normal", "Écart à la normale"),
                     "hint": L_(lang, "Click a chokepoint for its detail · drag to move · Ctrl + scroll or pinch to zoom", "Cliquer sur un détroit pour son détail · glisser pour déplacer · Ctrl + molette ou pincer pour zoomer")},
             "aria": L_(lang, "Map of the six chokepoints and the Asia–Europe lanes", "Carte des six détroits et des routes Asie–Europe")}
 
@@ -360,6 +386,67 @@ def L_(lang: str, en: str, fr: str) -> str:
     return fr if lang == "fr" else en
 
 
+def week_label(week_end: dt.date, iso_week: int, lang: str) -> str:
+    t, a = T[lang], week_end - dt.timedelta(days=6)
+    if lang == "fr":
+        span = f"du {a.day} {t['months'][a.month - 1]} au {week_end.day} {t['months'][week_end.month - 1]} {week_end.year}" if a.month != week_end.month else f"du {a.day} au {week_end.day} {t['months'][week_end.month - 1]} {week_end.year}"
+        return f"Semaine {iso_week} \u00b7 {span}"
+    span = f"{a.day} {t['months'][a.month - 1]} \u2013 {week_end.day} {t['months'][week_end.month - 1]} {week_end.year}" if a.month != week_end.month else f"{a.day}\u2013{week_end.day} {t['months'][week_end.month - 1]} {week_end.year}"
+    return f"Week {iso_week} \u00b7 {span}"
+
+
+def map_title(d: dict, lang: str) -> str:
+    st = d["straits"]
+    gap = lambda k: st[k]["gap_pct"] if k in st else 0
+    red_sea_down = gap("suez") < -10 or gap("bab_el_mandeb") < -10
+    parts = []
+    if red_sea_down and gap("cape") > 10:
+        parts.append(L_(lang, "Ships still avoid the Red Sea and sail around the Cape", "Les navires évitent encore la mer Rouge et contournent l’Afrique"))
+    elif red_sea_down:
+        parts.append(L_(lang, "Red Sea traffic stays below normal", "Le trafic en mer Rouge reste sous la normale"))
+    elif gap("cape") < 10 and gap("suez") > -10:
+        parts.append(L_(lang, "Asia–Europe traffic is back to its usual routes", "Le trafic Asie–Europe a retrouvé ses routes habituelles"))
+    if gap("hormuz") < -80:
+        parts.append(L_(lang, "Hormuz remains almost closed", "Ormuz reste quasi fermé"))
+    if not parts:
+        parts.append(L_(lang, "Chokepoint traffic close to normal", "Trafic des détroits proche de la normale"))
+    return " ; ".join(parts) + "." if lang == "fr" else "; ".join(parts) + "."
+
+
+def compare_title(d: dict, lang: str) -> str:
+    n = sum(1 for s in d["straits"].values() if s["level"] == "red")
+    if lang == "fr":
+        return f"{n} détroits sur 6 très loin de leur normale" if n > 1 else ("1 détroit sur 6 très loin de sa normale" if n == 1 else "Les 6 détroits dans leur variation habituelle")
+    return f"{n} of the 6 chokepoints far from their normal" if n != 1 else "1 of the 6 chokepoints far from its normal"
+
+
+def mini_chart(hist: list[dict], state: str, lang: str) -> str:
+    """Small multiple: traffic as % of the normal week, same 0–200 % scale for every chokepoint."""
+    if len(hist) < 2:
+        return ""
+    W, H, top, bot, left, right = 300, 96, 8, 16, 2, 40
+    Y = lambda v: top + (H - top - bot) * (1 - min(200.0, max(0.0, v)) / 200)
+    X = lambda i: left + (W - left - right) * i / (len(hist) - 1)
+    vals = [100 * q["v"] / q["nl"] if q["nl"] else 100 for q in hist]
+    col = {"below": "#C62828", "above": "#16233A", "normal": "#737D8C"}[state]
+    line = " ".join(f"{'M' if i == 0 else 'L'}{X(i):.1f},{Y(v):.1f}" for i, v in enumerate(vals))
+    area = line + f" L{X(len(vals) - 1):.1f},{Y(100):.1f} L{X(0):.1f},{Y(100):.1f} Z"
+    last = vals[-1]
+    lab = (fmt_num(last, lang, 0) + "\u00a0%")
+    norm = L_(lang, "normal", "normale")
+    return (f'<svg viewBox="0 0 {W} {H}" class="mini" role="img" aria-label="{lab}">'
+            f'<line x1="{left}" x2="{W - right}" y1="{Y(200):.1f}" y2="{Y(200):.1f}" stroke="#DCD5C8"/>'
+            f'<line x1="{left}" x2="{W - right}" y1="{Y(0):.1f}" y2="{Y(0):.1f}" stroke="#DCD5C8"/>'
+            f'<path d="{area}" fill="{col}" fill-opacity=".12"/>'
+            f'<line x1="{left}" x2="{W - right}" y1="{Y(100):.1f}" y2="{Y(100):.1f}" stroke="#737D8C" stroke-dasharray="4 3"/>'
+            f'<text x="{W - right + 4}" y="{Y(100) + 3:.1f}" font-size="10" font-family="Geist Mono, monospace" fill="#5B6474">{norm}</text>'
+            f'<path d="{line}" fill="none" stroke="{col}" stroke-width="2" stroke-linejoin="round"/>'
+            f'<circle cx="{X(len(vals) - 1):.1f}" cy="{Y(last):.1f}" r="3" fill="{col}"/>'
+            f'<text x="{left}" y="{H - 3}" font-size="10" font-family="Geist Mono, monospace" fill="#5B6474">{T[lang]["week"]} {hist[0]["w"]}</text>'
+            f'<text x="{W - right}" y="{H - 3}" text-anchor="end" font-size="10" font-family="Geist Mono, monospace" fill="#5B6474">{T[lang]["week"]} {hist[-1]["w"]}</text>'
+            f'</svg>')
+
+
 def next_forecast(today: dt.date) -> dt.date:
     d = max(today, LAUNCH_FIRST_FORECAST)
     while d.weekday() != 4:
@@ -368,9 +455,10 @@ def next_forecast(today: dt.date) -> dt.date:
 
 
 # ---------------------------------------------------------------- build
-def build(data_dir: Path, out: Path, today: dt.date | None = None) -> None:
+def build(data_dir: Path, out: Path, today: dt.date | None = None, private: Path | None = None) -> None:
     today = today or dt.date.today()
     d = load(data_dir)
+    d["drewry"] = load_drewry(private)
     alert_rows = read_csv(data_dir / "data" / "clean" / "alerts.csv")
     env = Environment(loader=FileSystemLoader(ROOT / "templates"), autoescape=select_autoescape(["html"]),
                       trim_blocks=True, lstrip_blocks=True)
@@ -399,6 +487,10 @@ def build(data_dir: Path, out: Path, today: dt.date | None = None) -> None:
             "files": {k: f for k, f, _ in PAGES},
             "other_prefix": "fr/" if lang == "en" else "../",
             "corridors": corridor_view(d, lang),
+            "week_label": week_label(week_end, int(any_strait["iso_week"]), lang),
+            "map_title": map_title(d, lang),
+            "compare_title": compare_title(d, lang),
+            "minis": {k: mini_chart(history(alert_rows, k), traffic_state(d["straits"][k]["gap_pct"], d["straits"][k]["level"]), lang) for k in STRAIT_ORDER if k in d["straits"]},
             "alerts": alert_view(d, alert_rows, lang),
             "map_json": json.dumps(map_payload(d, lang, alert_rows), ensure_ascii=False).replace("</", "<\\/"),
             "up": "",
@@ -416,7 +508,7 @@ def build(data_dir: Path, out: Path, today: dt.date | None = None) -> None:
         for n in notes:
             mp = map_payload(d, lang, alert_rows)
             i = next(j for j, q in enumerate(mp["notes"]) if q["id"] == n["id"])
-            lon, lat = n["lon"], n["lat"]
+            lon, lat = GEO[n["strait"]][0], GEO[n["strait"]][1]
             mp["focus"] = [lon - 17, lat - 10, lon + 17, lat + 10]
             mp["compact"] = True
             mp["start"] = f"n{i}"
@@ -432,5 +524,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", type=Path, required=True, help="path to a checkout of readingthenarrows/Narrows")
     ap.add_argument("--out", type=Path, default=ROOT / "preview")
+    ap.add_argument("--private", type=Path, default=None, help="optional checkout of readingthenarrows/narrows-data (Drewry)")
     a = ap.parse_args()
-    build(a.data.resolve(), a.out.resolve())
+    priv = a.private.resolve() if a.private and (a.private / "data").exists() else None
+    build(a.data.resolve(), a.out.resolve(), private=priv)

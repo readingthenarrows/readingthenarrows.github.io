@@ -12,7 +12,7 @@
   const top = document.getElementById('map-top');
   if (box && dataEl && top) {
     const D = JSON.parse(dataEl.textContent);
-    const C = { ink: '#16233A', sea: '#BFCEDC', shallow: '#CBD7E2', land: '#F7F4EE', coast: '#8C8576', border: '#D6CDBE',
+    const C = { ink: '#16233A', sea: '#A8BCCE', b1: '#B3C5D5', b2: '#BFCFDD', b3: '#CCD9E5', shallow: '#CCD9E5', land: '#F7F4EE', coast: '#8C8576', border: '#D6CDBE',
                 below: '#C62828', normal: '#737D8C', above: '#16233A', card: '#FAF8F4', rule: '#DCD5C8', sec: '#3D5270' };
     const R = Math.PI / 180, EARTH = 6371;
     const mx = (lon) => lon * R;
@@ -72,21 +72,23 @@
     const nice = (km) => { const p = Math.pow(10, Math.floor(Math.log10(km))); return [1, 2, 5, 10].map((m) => m * p).filter((v) => v <= km).pop(); };
 
     function render() {
-      const small = W < 560, fs = small ? 9.5 : 10.5, zoomed = z >= 2.2;
+      const small = W < 560, fs = small ? 9 : 10, zoomed = z >= 2.2;
       let s = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="group" aria-label="${esc(D.aria)}"><defs>`;
       s += `<marker id="arr" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L9 5L0 9z" fill="${C.sec}"/></marker>`;
       if (zoomed && detail) detail.zones.forEach((zn, i) => { const a = P(zn.box[0], zn.box[3]), c = P(zn.box[2], zn.box[1]); s += `<clipPath id="zc${i}"><rect x="${f(a[0])}" y="${f(a[1])}" width="${f(c[0] - a[0])}" height="${f(c[1] - a[1])}"/></clipPath>`; });
       s += `</defs><rect width="${W}" height="${H}" fill="${C.sea}"/>`;
       if (base) {
-        const land = rings(base.land, true);
-        s += `<path d="${land}" fill="none" stroke="${C.shallow}" stroke-width="${zoomed ? 10 : 6}" stroke-linejoin="round"/>`;
+        const land = rings(base.land, true), k = zoomed ? 1.6 : 1;
+        s += `<path d="${land}" fill="none" stroke="${C.b1}" stroke-width="${22 * k}" stroke-linejoin="round"/>`
+          + `<path d="${land}" fill="none" stroke="${C.b2}" stroke-width="${12 * k}" stroke-linejoin="round"/>`
+          + `<path d="${land}" fill="none" stroke="${C.b3}" stroke-width="${5 * k}" stroke-linejoin="round"/>`;
         s += `<path d="${land}" fill="${C.land}" stroke="${C.coast}" stroke-width=".7" stroke-linejoin="round"/>`;
         if (zoomed && detail) {
           detail.zones.forEach((zn, i) => {
             if (!visible(zn.box)) return;
             const dl = rings(zn.land, true), a = P(zn.box[0], zn.box[3]), c = P(zn.box[2], zn.box[1]);
             s += `<g clip-path="url(#zc${i})"><rect x="${f(a[0])}" y="${f(a[1])}" width="${f(c[0] - a[0])}" height="${f(c[1] - a[1])}" fill="${C.sea}"/>`
-              + `<path d="${dl}" fill="none" stroke="${C.shallow}" stroke-width="10" stroke-linejoin="round"/><path d="${dl}" fill="${C.land}" stroke="${C.coast}" stroke-width=".7" stroke-linejoin="round"/></g>`;
+              + `<path d="${dl}" fill="none" stroke="${C.b1}" stroke-width="35" stroke-linejoin="round"/><path d="${dl}" fill="none" stroke="${C.b2}" stroke-width="19" stroke-linejoin="round"/><path d="${dl}" fill="none" stroke="${C.b3}" stroke-width="8" stroke-linejoin="round"/><path d="${dl}" fill="${C.land}" stroke="${C.coast}" stroke-width=".7" stroke-linejoin="round"/></g>`;
           });
         }
         s += `<path d="${rings(base.lakes, true)}" fill="${C.sea}" stroke="${C.coast}" stroke-width=".5"/>`;
@@ -101,12 +103,14 @@
         s += `<text class="sea" x="${f(x)}" y="${f(y)}" text-anchor="middle" font-family="Geist Mono, monospace" font-size="${small ? 9 : 10}" letter-spacing="2.2" fill="${C.sec}" fill-opacity=".62"${q.rot ? ` transform="rotate(${q.rot} ${f(x)} ${f(y)})"` : ''}>${esc(q.n)}</text>`;
       });
       // lanes: white casing under ink, arrows at the European ports
-      const lane = (ll, end = false) => {
-        const d = curve(ll);
-        return `<path d="${d}" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>`
-          + `<path d="${d}" fill="none" stroke="${C.sec}" stroke-opacity=".7" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"${end ? ' marker-end="url(#arr)"' : ''}/>`;
+      const focus = focusRoute();
+      const lane = (ll, route, end = false) => {
+        const d = curve(ll), st = route ? (D.routes || {})[route] : null, col = st ? C[st] : C.sec;
+        const lit = focus && focus === route, dim = focus && focus !== route;
+        return `<path d="${d}" fill="none" stroke="#fff" stroke-opacity="${dim ? .3 : .75}" stroke-width="${lit ? 6 : 3.6}" stroke-linecap="round" stroke-linejoin="round"/>`
+          + `<path d="${d}" fill="none" stroke="${col}" stroke-opacity="${dim ? .25 : .85}" stroke-width="${lit ? 3.2 : 1.6}" stroke-linecap="round" stroke-linejoin="round"${end ? ' marker-end="url(#arr)"' : ''}/>`;
       };
-      s += lane(CAPE) + lane(GULF) + lane(SUEZ, true) + lane(GENOA, true) + lane(TRUNK);
+      s += lane(CAPE, 'cape') + lane(GULF, 'gulf_hormuz') + lane(SUEZ, 'red_sea_suez', true) + lane(GENOA, 'red_sea_suez', true) + lane(TRUNK, null);
       buildLaneGeom();
       s += `</svg>`;
       box.innerHTML = s;
@@ -126,9 +130,15 @@
         s += `<text class="port" x="${f(tx)}" y="${f(ty)}" text-anchor="${side === 'r' ? 'start' : 'end'}" font-family="Geist, sans-serif" font-size="${major ? fs + 0.5 : fs - 0.5}" font-weight="${major ? 600 : 500}" fill="${major ? C.ink : C.sec}" paint-order="stroke" stroke="${C.land}" stroke-width="3" stroke-linejoin="round">${esc(p.name)}</text>`;
       });
       // news roses
+      const perStrait = {};
       (D.notes || []).forEach((n, i) => {
-        const [x, y] = P(n.lon, n.lat), on = sel === 'n' + i || hov === 'n' + i, r = (small ? 10 : 11) + (hov === 'n' + i ? 2 : 0);
+        const sp = S[n.strait], kk = perStrait[n.strait] = (perStrait[n.strait] || 0) + 1;
+        const side = sp && (sp.anchor === 'start' || (small && (sp.key === 'suez' || sp.key === 'hormuz'))) ? -1 : 1;
+        const [sx, sy] = sp ? P(sp.lon, sp.lat) : P(n.lon, n.lat), x = sx + side * (15 + (kk - 1) * 22), y = sy - 15;
+        const on = sel === 'n' + i || hov === 'n' + i, r = (small ? 9 : 10) + (hov === 'n' + i ? 2 : 0);
         s += `<g class="cp" data-note="${i}" tabindex="0" role="button" aria-pressed="${on}" aria-label="${esc(n.date_txt + ' · ' + n.title)}"><title>${esc(n.date_txt + ' · ' + n.title)}</title>`
+          + `<line x1="${f(sx)}" y1="${f(sy)}" x2="${f(x)}" y2="${f(y)}" stroke="${C.ink}" stroke-width=".8"/>`
+          + (sel === 'n' + i ? `<circle cx="${f(x)}" cy="${f(y)}" r="${r}" fill="none" stroke="${C.below}" stroke-width="1.5"><animate attributeName="r" values="${r};${r + 9}" dur="1.6s" repeatCount="indefinite"/><animate attributeName="stroke-opacity" values=".8;0" dur="1.6s" repeatCount="indefinite"/></circle>` : '')
           + `<circle cx="${f(x)}" cy="${f(y)}" r="${r + 4}" fill="transparent"/><circle cx="${f(x)}" cy="${f(y)}" r="${r}" fill="#fff" stroke="${on ? C.below : C.ink}" stroke-width="${on ? 2.5 : 1}"/>`
           + `<g transform="translate(${f(x)} ${f(y)}) scale(${(r * 1.5 / 172).toFixed(3)}) translate(-100 -100)">${ROSE}</g></g>`;
       });
@@ -141,7 +151,7 @@
         if (inView && !(small && !st.signal && !on)) {
           const icon = { below: '▼', normal: '', above: '▲' }[st.state];
           const label = st.signal ? `${st.name}  ${icon} ${st.gap}` : st.name;
-          const SM = { suez: [10, -18, 'start'], hormuz: [12, 22, 'start'] }[st.key];
+          const SM = { suez: [8, -10, 'start'], hormuz: [8, 16, 'start'] }[st.key];
           const [dx, dy, anc] = small && SM ? SM : [st.dx, st.dy, st.anchor];
           s += `<text class="lbl" data-state="${st.signal ? st.state : 'normal'}" data-x="${f(x)}" data-y="${f(y)}" x="${f(x + dx)}" y="${f(y + dy)}" text-anchor="${anc}" font-family="Geist Mono, monospace" font-size="${fs}" font-weight="500" fill="${st.signal && st.state === 'below' ? C.below : C.ink}">${esc(label)}</text>`;
         }
@@ -166,7 +176,7 @@
       top.querySelectorAll('text.lbl').forEach((t) => {
         keepIn(t);
         const b = t.getBBox(), st = t.dataset.state, x = +t.dataset.x, y = +t.dataset.y;
-        const bx = b.x - 6, by = b.y - 4, bw = b.width + 12, bh = b.height + 8;
+        const bx = b.x - 4, by = b.y - 2.5, bw = b.width + 8, bh = b.height + 5;
         const nx = Math.max(bx, Math.min(bx + bw, x)), ny = Math.max(by, Math.min(by + bh, y));
         const ns = 'http://www.w3.org/2000/svg';
         const ln = document.createElementNS(ns, 'line');
@@ -185,7 +195,7 @@
     }
 
     // ---- detail panel
-    function spark(h, w, mark) {
+    function spark(h, w, mark, state) {
       if (!h || h.length < 2) return '';
       const ht = 140, pl = 34, pr = 10, pt = 10, pb = 20;
       const vals = h.flatMap((q) => [q.v, q.nl]), lo = Math.max(0, Math.min(...vals) * 0.85), hi = Math.max(...vals) * 1.08;
@@ -195,30 +205,29 @@
       [lo, (lo + hi) / 2, hi].forEach((v) => { g += `<line x1="${pl}" x2="${w - pr}" y1="${f(Y(v))}" y2="${f(Y(v))}" stroke="${C.rule}"/><text x="${pl - 6}" y="${f(Y(v) + 3)}" text-anchor="end" font-size="10" font-family="Geist Mono, monospace" fill="${C.sec}">${Math.round(v)}</text>`; });
       [0, Math.floor((h.length - 1) / 2), h.length - 1].forEach((i) => { g += `<text x="${f(X(i))}" y="${ht - 5}" text-anchor="${i === 0 ? 'start' : i === h.length - 1 ? 'end' : 'middle'}" font-size="10" font-family="Geist Mono, monospace" fill="${C.sec}">${esc(D.week)} ${h[i].w}</text>`; });
       if (mark != null) { const i = h.findIndex((q) => q.d >= mark); if (i >= 0) { const xx = X(i); g += `<line x1="${f(xx)}" x2="${f(xx)}" y1="${pt}" y2="${ht - pb}" stroke="${C.below}" stroke-dasharray="2 3"/><g transform="translate(${f(xx)} ${pt + 2}) scale(.07) translate(-100 -100)">${ROSE}</g>`; } }
+      const col = state ? C[state] : C.ink;
+      const back = h.map((q, i) => [X(i), Y(q.nl)]).reverse().map((p) => 'L' + f(p[0]) + ',' + f(p[1])).join('');
+      g += `<path d="${line('v')}${back}Z" fill="${col}" fill-opacity=".1"/>`;
       g += `<path d="${line('nl')}" fill="none" stroke="${C.normal}" stroke-width="1.5" stroke-dasharray="4 3"/>`;
-      g += `<path d="${line('v')}" fill="none" stroke="${C.ink}" stroke-width="2" stroke-linejoin="round"/>`;
-      const l = h[h.length - 1]; g += `<circle cx="${f(X(h.length - 1))}" cy="${f(Y(l.v))}" r="3.5" fill="${C.ink}"/>`;
+      g += `<path d="${line('v')}" fill="none" stroke="${col}" stroke-width="2.2" stroke-linejoin="round"/>`;
+      const l = h[h.length - 1]; g += `<circle cx="${f(X(h.length - 1))}" cy="${f(Y(l.v))}" r="3.5" fill="${col}"/>`;
       return g + `</svg>`;
     }
-    const fillSpark = (h, mark) => { const sb = panel.querySelector('.sparkbox'); if (sb) sb.innerHTML = spark(h, Math.max(240, sb.clientWidth), mark); };
+    const fillSpark = (h, mark, state) => { const sb = panel.querySelector('.sparkbox'); if (sb) sb.innerHTML = spark(h, Math.max(240, sb.clientWidth), mark, state); };
     function showStrait(key) {
       const st = S[key]; if (!panel || !st) return;
-      const icon = { below: '▼', normal: '●', above: '▲' }[st.state];
       const h = st.hist || [], w = h.length ? h[h.length - 1].w : '';
-      const plain = D.txt.plain.replace('{name}', st.name).replace('{n}', st.n_txt).replace('{w}', w).replace('{gap}', st.gap);
-      panel.innerHTML = `<div class="dhead"><div class="dt"><span class="label">${esc(st.corridor)}</span><h3>${esc(st.name)}</h3></div>
-        <div class="dtags"><span class="st ${st.state}">${icon} ${esc(st.state_txt)}</span><span class="lvl ${st.state} ${st.level}">${esc(st.level_txt)}</span></div></div>
-        <div class="dbody"><div class="dkpis">
-          <div class="kpi"><span class="label">${esc(D.txt.kpi_ships)}</span><span class="v">${esc(st.n_txt)}</span></div>
-          <div class="kpi"><span class="label">${esc(D.txt.kpi_gap)}</span><span class="v c ${st.state}">${esc(st.gap)}</span></div>
-          <div class="kpi"><span class="label">${esc(D.txt.kpi_normal)}</span><span class="v sm">${esc(st.normal_txt)}</span></div>
-          <div class="kpi"><span class="label">${esc(D.txt.kpi_box)}</span><span class="v sm">${esc(st.box_txt)}</span></div>
-          <div class="kpi"><span class="label">${esc(D.txt.kpi_wk)}</span><span class="v sm">${esc(st.wk)}</span></div>
-          <div class="kpi"><span class="label">${esc(D.txt.kpi_yr)}</span><span class="v sm">${esc(st.yr)}</span></div>
+      const title = D.txt['t_' + st.state].replace('{name}', st.name).replace('{n}', st.n_txt).replace('{gap}', st.gap.replace(/^[+\u2212-]/, ''));
+      panel.innerHTML = `<div class="dhead"><div class="dt"><span class="label">${esc(st.corridor)}</span><h3>${esc(title)}</h3></div>
+        <button type="button" class="dclose" aria-label="${esc(D.txt.close)}">×</button></div>
+        <div class="k3">
+          <div class="k"><span class="label">${esc(D.txt.k_now)} ${esc(w)}</span><span class="big">${esc(st.n_txt)}</span><span class="foot">${esc(D.txt.kpi_box)} : ${esc(st.box_txt)}</span></div>
+          <div class="k"><span class="label">${esc(D.txt.k_norm)}</span><span class="big muted">${esc(st.normal_txt)}</span><span class="foot">${esc(D.txt.k_norm_def)}</span></div>
+          <div class="k"><span class="label">${esc(D.txt.k_gap)}</span><span class="big c ${st.state}">${esc(st.gap)}</span><span class="foot">${esc(D.txt.kpi_wk)} ${esc(st.wk)} · ${esc(D.txt.kpi_yr)} ${esc(st.yr)}</span></div>
         </div>
-        <div class="dhist"><div class="dhl"><span class="label">${esc(D.txt.hist)}</span><span class="label"><i class="k1"></i>${esc(D.txt.hist_leg)}<i class="k2"></i>${esc(D.txt.hist_norm)}</span></div><div class="sparkbox"></div></div></div>
-        <div class="plain"><span class="lbl">${esc(D.txt.plain_lbl)}</span><p>${esc(plain)}</p></div>`;
-      panel.hidden = false; fillSpark(h);
+        <div class="dhist"><div class="dhl"><span class="label">${esc(D.txt.hist)}</span><span class="label"><i class="k1 ${st.state}"></i>${esc(D.txt.hist_leg)}<i class="k2"></i>${esc(D.txt.hist_norm)}</span></div><div class="sparkbox"></div></div>`;
+      panel.hidden = false; fillSpark(h, null, st.state);
+      panel.querySelector('.dclose').onclick = () => { sel = null; panel.hidden = true; render(); };
     }
     function showNote(i) {
       const n = D.notes[i]; if (!panel || !n) return;
@@ -235,6 +244,7 @@
         <p class="label" style="margin:0">${esc(n.sources_line)}</p>`;
       panel.hidden = false; fillSpark(n.hist || st.hist, n.date);
     }
+    function focusRoute() { if (!sel || !String(sel).startsWith('n')) return null; const n = D.notes[+String(sel).slice(1)]; return n ? n.corridor_key : null; }
     function select(key) { sel = key; render(); if (String(key).startsWith('n')) showNote(+key.slice(1)); else showStrait(key); }
 
     // ---- interaction
@@ -315,13 +325,14 @@
 
     // ---- moving ships: flows estimated from chokepoint traffic (ships/day × voyage time at 16 knots)
     const cvs = document.getElementById('map-ships'), ctx2 = cvs && cvs.getContext('2d');
-    const KM_DAY = 711, SHIPS_PER_DOT = 50, SEC_PER_DAY = 2.4;
+    const KM_DAY = 711, SHIPS_PER_DOT = 25, SEC_PER_DAY = 2.4;
     const hav = (a, b) => { const p1 = a[1] * R, p2 = b[1] * R, dl = (b[0] - a[0]) * R, dp = p2 - p1; return 2 * EARTH * Math.asin(Math.sqrt(Math.sin(dp / 2) ** 2 + Math.cos(p1) * Math.cos(p2) * Math.sin(dl / 2) ** 2)); };
     const geoLen = (ll) => ll.slice(1).reduce((t, q, i) => t + hav(ll[i], q), 0);
-    const flowOf = { trunk: () => (S.suez?.n || 0) + (S.cape?.n || 0), suez: () => S.suez?.n || 0, genoa: () => 0.3 * (S.suez?.n || 0), cape: () => S.cape?.n || 0, gulf: () => S.hormuz?.n || 0 };
+    const flowOf = { trunk: () => ((S.suez?.n || 0) + (S.cape?.n || 0)) / 2, suez: () => (S.suez?.n || 0) / 2, genoa: () => 0.3 * (S.suez?.n || 0) / 2, cape: () => (S.cape?.n || 0) / 2, gulf: () => (S.hormuz?.n || 0) / 2 };
+    const ROUTE_OF = { trunk: null, suez: 'red_sea_suez', genoa: 'red_sea_suez', cape: 'cape', gulf: 'gulf_hormuz' };
     const LANES = [['trunk', TRUNK], ['suez', SUEZ], ['genoa', GENOA], ['cape', CAPE], ['gulf', GULF]].map(([k, ll]) => {
       const km = geoLen(ll), n = Math.max(0, Math.round(flowOf[k]() * km / KM_DAY / SHIPS_PER_DOT));
-      const ships = []; for (let i = 0; i < n; i++) ships.push({ o: (i + 0.5 * Math.sin(i * 12.9898) ** 2) / Math.max(1, n), dir: i % 2 ? 1 : -1 });
+      const ships = []; for (let i = 0; i < n; i++) ships.push({ o: (i + 0.6 * Math.sin(i * 12.9898) ** 2) / Math.max(1, n), dir: k === 'gulf' ? -1 : 1 });
       return { k, ll, km, ships, pts: null, cum: null };
     });
     function buildLaneGeom() {
@@ -350,11 +361,13 @@
       if (!ctx2 || !LANES[0].pts) return;
       const days = still ? 0 : (now - t0) / 1000 / SEC_PER_DAY, len = W < 560 ? 10 : 13, wid = W < 560 ? 3.2 : 4.2;
       ctx2.clearRect(0, 0, W, H);
+      const fr0 = focusRoute();
       LANES.forEach((L) => {
         const step = days * KM_DAY / L.km;
+        ctx2.globalAlpha = fr0 && ROUTE_OF[L.k] !== fr0 && L.k !== 'trunk' ? 0.25 : 1;
         L.ships.forEach((sh) => {
           let fr = (sh.o + step) % 1; if (sh.dir < 0) fr = 1 - fr;
-          const [x, y, dx, dy] = at(L, fr), off = 3.6 * sh.dir;
+          const [x, y, dx, dy] = at(L, fr), off = 0;
           const px = x - dy * off, py = y + dx * off;
           if (px < -10 || py < -10 || px > W + 10 || py > H + 10) return;
           ctx2.save(); ctx2.translate(px, py); ctx2.rotate(Math.atan2(dy * sh.dir, dx * sh.dir));
@@ -366,6 +379,7 @@
           ctx2.restore();
         });
       });
+      ctx2.globalAlpha = 1;
     }
     function loop(now) { if (visibleNow) drawShips(now); if (!still) requestAnimationFrame(loop); }
     if (cvs) {
@@ -378,10 +392,5 @@
     fetch('/assets/geo/basemap.json').then((r) => (r.ok ? r.json() : Promise.reject(r.status))).then((g) => { base = g; render(); }).catch(() => {});
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(render);
     if (D.start) select(D.start);
-    else {
-      const g2n = (t) => Math.abs(parseFloat(String(t).replace('−', '-').replace(',', '.')) || 0);
-      const first = [...D.straits].sort((a, b) => (b.signal - a.signal) || (g2n(b.gap) - g2n(a.gap)))[0];
-      if (first && panel) select(first.key);
-    }
   }
 }
