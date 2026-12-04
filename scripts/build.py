@@ -50,7 +50,7 @@ T = {
         "corridors": {"red_sea_suez": "Red Sea–Suez", "cape": "Cape of Good Hope", "gulf_hormuz": "Gulf–Hormuz"},
         "corridor_role": {"red_sea_suez": "Direct route", "cape": "Detour around Africa", "gulf_hormuz": "Oil and gas"},
         "state": {"below": "Below normal", "normal": "Normal", "above": "Above normal"},
-        "level": {"red": "Red alert", "orange": "Orange alert", "green": "No alert"},
+        "level": {"red": "Strong gap", "orange": "Marked gap", "green": "Usual range"},
         "since_week": "since week",
         "level_short": {"red": "Red", "orange": "Orange", "green": "None"},
         "dow": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
@@ -83,7 +83,7 @@ T = {
         "corridors": {"red_sea_suez": "Mer Rouge–Suez", "cape": "Cap de Bonne-Espérance", "gulf_hormuz": "Golfe–Ormuz"},
         "corridor_role": {"red_sea_suez": "Route directe", "cape": "Contournement de l'Afrique", "gulf_hormuz": "Pétrole et gaz"},
         "state": {"below": "Sous la normale", "normal": "Normal", "above": "Au-dessus de la normale"},
-        "level": {"red": "Alerte rouge", "orange": "Alerte orange", "green": "Pas d'alerte"},
+        "level": {"red": "Écart fort", "orange": "Écart marqué", "green": "Écart habituel"},
         "since_week": "depuis la semaine",
         "level_short": {"red": "Rouge", "orange": "Orange", "green": "Aucune"},
         "dow": ["lun.", "mar.", "mer.", "jeu.", "ven.", "sam.", "dim."],
@@ -245,22 +245,26 @@ def corridor_view(d: dict, lang: str) -> list[dict]:
     return out
 
 
+CORRIDOR_OF = {"bab_el_mandeb": "red_sea_suez", "suez": "red_sea_suez", "gibraltar": "red_sea_suez",
+               "cape": "cape", "hormuz": "gulf_hormuz", "malacca": None}
+
+
 def alert_view(d: dict, rows: list[dict], lang: str) -> list[dict]:
     t, out = T[lang], []
     for k in STRAIT_ORDER:
         s = d["straits"].get(k)
-        if not s or s["level"] == "green":
+        if not s:
             continue
         state = traffic_state(s["gap_pct"], s["level"])
+        ck = CORRIDOR_OF.get(k)
         out.append({"key": k, "name": t["straits"][k], "state": state, "gap_txt": fmt_pct(s["gap_pct"], lang, 0),
+                    "n_txt": fmt_num(s["n_total"], lang, 1), "normal_txt": fmt_num(s["normal"], lang, 1),
+                    "corridor": t["corridors"][ck] if ck else L_(lang, "Common entry", "Entrée commune"),
                     "level": s["level"], "level_txt": t["level"][s["level"]], "level_short": t["level_short"][s["level"]],
-                    "since": (lambda dd: f"{t['months'][dd.month - 1]} {dd.year}" if dd else "")(streak_start(rows, k)),
+                    "since": (lambda dd: f"{t['months'][dd.month - 1]} {dd.year}" if dd else "\u2014")(streak_start(rows, k)),
                     "sev": (SEVERITY[s["level"]], abs(s["gap_pct"]))})
     return sorted(out, key=lambda a: a["sev"], reverse=True)
 
-
-CORRIDOR_OF = {"bab_el_mandeb": "red_sea_suez", "suez": "red_sea_suez", "gibraltar": "red_sea_suez",
-               "cape": "cape", "hormuz": "gulf_hormuz", "malacca": None}
 
 
 def history(rows: list[dict], key: str, n: int = 26) -> list[dict]:

@@ -12,7 +12,7 @@
 <div class="split">
   <div class="main" style="gap:28px">
     <div class="mapcard">
-      <div id="map" class="mapbox"></div>
+      <div class="mapwrap"><div id="map" class="mapbox"></div><canvas id="map-ships" class="mapships" aria-hidden="true"></canvas><div id="map-top" class="maptop"></div><div id="map-tip" class="maptip" hidden></div></div>
       <script type="application/json" id="map-data">{{ map_json | safe }}</script>
     </div>
     <section class="sec"><h2>{{ L('What happened', 'Ce qui s’est passé') }}</h2><p class="prose">{{ n.happened }}</p></section>

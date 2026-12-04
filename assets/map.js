@@ -8,7 +8,9 @@
   const box = document.getElementById('map');
   const dataEl = document.getElementById('map-data');
   const panel = document.getElementById('map-detail');
-  if (box && dataEl) {
+  const wrap = box && box.parentElement;
+  const top = document.getElementById('map-top');
+  if (box && dataEl && top) {
     const D = JSON.parse(dataEl.textContent);
     const C = { ink: '#16233A', sea: '#BFCEDC', shallow: '#CBD7E2', land: '#F7F4EE', coast: '#8C8576', border: '#D6CDBE',
                 below: '#C62828', normal: '#737D8C', above: '#16233A', card: '#FAF8F4', rule: '#DCD5C8', sec: '#3D5270' };
@@ -30,7 +32,7 @@
     const widthFor = (k) => { const s = S[k]; return s ? 1.4 + 3.6 * Math.sqrt(Math.min(s.n, 230) / 230) : 1.6; };
     const dashedFor = (k) => S[k] && S[k].state === 'below';
 
-    let base = null, detail = null, detailWanted = false, W = 0, H = 0, k0 = 1, z = 1, cx = 0, cy = 0, sel = null, ready = false;
+    let hov = null, base = null, detail = null, detailWanted = false, W = 0, H = 0, k0 = 1, z = 1, cx = 0, cy = 0, sel = null, ready = false;
     const ALL = D.views.all;
     const P = (lon, lat) => [(mx(lon) * k0 - cx) * z + W / 2, (-my(lat) * k0 - cy) * z + H / 2];
     const ext = () => [mx(ALL[0]) * k0, -my(ALL[3]) * k0, mx(ALL[2]) * k0, -my(ALL[1]) * k0];
@@ -70,9 +72,9 @@
     const nice = (km) => { const p = Math.pow(10, Math.floor(Math.log10(km))); return [1, 2, 5, 10].map((m) => m * p).filter((v) => v <= km).pop(); };
 
     function render() {
-      const small = W < 560, fs = small ? 10.5 : 12, zoomed = z >= 2.2;
+      const small = W < 560, fs = small ? 9.5 : 10.5, zoomed = z >= 2.2;
       let s = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="group" aria-label="${esc(D.aria)}"><defs>`;
-      s += `<marker id="arr" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${C.ink}"/></marker>`;
+      s += `<marker id="arr" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L9 5L0 9z" fill="${C.sec}"/></marker>`;
       if (zoomed && detail) detail.zones.forEach((zn, i) => { const a = P(zn.box[0], zn.box[3]), c = P(zn.box[2], zn.box[1]); s += `<clipPath id="zc${i}"><rect x="${f(a[0])}" y="${f(a[1])}" width="${f(c[0] - a[0])}" height="${f(c[1] - a[1])}"/></clipPath>`; });
       s += `</defs><rect width="${W}" height="${H}" fill="${C.sea}"/>`;
       if (base) {
@@ -95,36 +97,43 @@
       D.seas.forEach((q) => {
         if (q.zoom && z < q.zoom * (small ? 1.3 : 1)) return;
         const [x, y] = P(q.lon, q.lat);
-        s += `<text x="${f(x)}" y="${f(y)}" text-anchor="middle" font-family="Geist Mono, monospace" font-size="${small ? 9 : 10}" letter-spacing="2.2" fill="${C.sec}" fill-opacity=".62"${q.rot ? ` transform="rotate(${q.rot} ${f(x)} ${f(y)})"` : ''}>${esc(q.n)}</text>`;
+        s += `<text class="sea" x="${f(x)}" y="${f(y)}" text-anchor="middle" font-family="Geist Mono, monospace" font-size="${small ? 9 : 10}" letter-spacing="2.2" fill="${C.sec}" fill-opacity=".62"${q.rot ? ` transform="rotate(${q.rot} ${f(x)} ${f(y)})"` : ''}>${esc(q.n)}</text>`;
       });
       // lanes: white casing under ink, arrows at the European ports
-      const lane = (ll, key, mult = 1, end = false) => {
-        const d = curve(ll), w = widthFor(key) * mult, dash = dashedFor(key) ? ' stroke-dasharray="8 5"' : '';
-        return `<path d="${d}" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="${f(w + 3)}" stroke-linecap="round" stroke-linejoin="round"/>`
-          + `<path d="${d}" fill="none" stroke="${C.ink}" stroke-width="${f(w)}" stroke-linecap="round" stroke-linejoin="round"${dash}${end ? ' marker-end="url(#arr)"' : ''}/>`;
+      const lane = (ll, end = false) => {
+        const d = curve(ll);
+        return `<path d="${d}" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>`
+          + `<path d="${d}" fill="none" stroke="${C.sec}" stroke-opacity=".7" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"${end ? ' marker-end="url(#arr)"' : ''}/>`;
       };
-      s += lane(CAPE, 'cape') + lane(GULF, 'hormuz') + lane(SUEZ, 'suez', 1, true) + lane(GENOA, 'suez', .7, true) + lane(TRUNK, 'malacca');
+      s += lane(CAPE) + lane(GULF) + lane(SUEZ, true) + lane(GENOA, true) + lane(TRUNK);
+      buildLaneGeom();
+      s += `</svg>`;
+      box.innerHTML = s;
+      box.querySelectorAll('text.sea').forEach((t) => { const b = t.getBBox(); if (b.x < 4 || b.x + b.width > W - 4 || b.y < 4 || b.y + b.height > H - 30) t.remove(); });
+      s = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="group" aria-label="${esc(D.aria)}">`;
       // ports
       D.ports.forEach((p) => {
         if (p.zoom && z < p.zoom) return;
+        const hideLabel = small && p.name === 'Singapore' && z < 1.6;
         const [x, y] = P(p.lon, p.lat);
         if (x < 2 || x > W - 2 || y < 2 || y > H - 2) return;
         const major = !p.zoom;
         s += `<rect x="${f(x - (major ? 3.5 : 2.6))}" y="${f(y - (major ? 3.5 : 2.6))}" width="${major ? 7 : 5.2}" height="${major ? 7 : 5.2}" fill="${major ? C.ink : C.card}" stroke="${C.ink}" stroke-width="1.2"/>`;
+        if (hideLabel) return;
         const side = p.side || (p.lon > 100 ? 'r' : 'l');
         const tx = side === 'r' ? x + 8 : x - 8, ty = y + 4 + (p.dy || 0);
-        s += `<text class="port" x="${f(tx)}" y="${f(ty)}" text-anchor="${side === 'r' ? 'start' : 'end'}" font-family="Geist, sans-serif" font-size="${major ? fs : fs - 1.5}" font-weight="${major ? 600 : 500}" fill="${major ? C.ink : C.sec}" paint-order="stroke" stroke="${C.land}" stroke-width="3" stroke-linejoin="round">${esc(p.name)}</text>`;
+        s += `<text class="port" x="${f(tx)}" y="${f(ty)}" text-anchor="${side === 'r' ? 'start' : 'end'}" font-family="Geist, sans-serif" font-size="${major ? fs + 0.5 : fs - 0.5}" font-weight="${major ? 600 : 500}" fill="${major ? C.ink : C.sec}" paint-order="stroke" stroke="${C.land}" stroke-width="3" stroke-linejoin="round">${esc(p.name)}</text>`;
       });
       // news roses
       (D.notes || []).forEach((n, i) => {
-        const [x, y] = P(n.lon, n.lat), on = sel === 'n' + i, r = small ? 11 : 13;
+        const [x, y] = P(n.lon, n.lat), on = sel === 'n' + i || hov === 'n' + i, r = (small ? 10 : 11) + (hov === 'n' + i ? 2 : 0);
         s += `<g class="cp" data-note="${i}" tabindex="0" role="button" aria-pressed="${on}" aria-label="${esc(n.date_txt + ' · ' + n.title)}"><title>${esc(n.date_txt + ' · ' + n.title)}</title>`
           + `<circle cx="${f(x)}" cy="${f(y)}" r="${r + 4}" fill="transparent"/><circle cx="${f(x)}" cy="${f(y)}" r="${r}" fill="#fff" stroke="${on ? C.below : C.ink}" stroke-width="${on ? 2.5 : 1}"/>`
           + `<g transform="translate(${f(x)} ${f(y)}) scale(${(r * 1.5 / 172).toFixed(3)}) translate(-100 -100)">${ROSE}</g></g>`;
       });
       // chokepoints: diamond in status colour, label boxed, joined by a short leader line
       D.straits.forEach((st) => {
-        const [x, y] = P(st.lon, st.lat), r = small ? 6.5 : 8, on = sel === st.key;
+        const [x, y] = P(st.lon, st.lat), r = small ? 5.5 : 6.5, on = sel === st.key;
         s += `<g class="cp" data-key="${st.key}" tabindex="0" role="button" aria-pressed="${on}" aria-label="${esc(st.name + ', ' + st.n_txt + ' ' + D.txt.ships + ', ' + st.gap + ' ' + D.txt.vs)}"><title>${esc(st.name)} · ${esc(st.n_txt)} ${esc(D.txt.ships)} · ${esc(st.gap)} ${esc(D.txt.vs)}</title>`;
         s += `<circle cx="${f(x)}" cy="${f(y)}" r="18" fill="transparent"/>`;
         const inView = x > 4 && x < W - 4 && y > 4 && y < H - 4;
@@ -145,7 +154,7 @@
       s += `<g font-family="Geist Mono, monospace" font-size="10" fill="${C.sec}"><rect x="10" y="${H - 30}" width="${f(px + 16)}" height="22" fill="${C.card}" fill-opacity=".85"/><path d="M18 ${H - 14}v-4M${f(18 + px)} ${H - 14}v-4M18 ${H - 14}H${f(18 + px)}" stroke="${C.ink}" stroke-width="1.2" fill="none"/><text x="18" y="${H - 20}">${km.toLocaleString(D.lang)} km</text></g>`;
       s += `<text x="${W - 8}" y="${H - 8}" text-anchor="end" font-family="Geist Mono, monospace" font-size="9" fill="${C.sec}" fill-opacity=".8">Natural Earth · IMF PortWatch</text>`;
       s += `</svg>`;
-      box.innerHTML = s;
+      top.innerHTML = s;
       const keepIn = (t) => {
         const b = t.getBBox(); let sh = 0, sv = 0;
         if (b.x < 6) sh = 6 - b.x; else if (b.x + b.width > W - 6) sh = W - 6 - b.x - b.width;
@@ -153,8 +162,8 @@
         if (sh) t.setAttribute('x', +t.getAttribute('x') + sh);
         if (sv) t.setAttribute('y', +t.getAttribute('y') + sv);
       };
-      box.querySelectorAll('text.port').forEach(keepIn);
-      box.querySelectorAll('text.lbl').forEach((t) => {
+      top.querySelectorAll('text.port').forEach(keepIn);
+      top.querySelectorAll('text.lbl').forEach((t) => {
         keepIn(t);
         const b = t.getBBox(), st = t.dataset.state, x = +t.dataset.x, y = +t.dataset.y;
         const bx = b.x - 6, by = b.y - 4, bw = b.width + 12, bh = b.height + 8;
@@ -231,25 +240,25 @@
 
     // ---- interaction
     let drag = null; const pts = new Map();
-    box.addEventListener('pointerdown', (e) => {
+    wrap.addEventListener('pointerdown', (e) => {
       if (e.button > 0) return;
       pts.set(e.pointerId, [e.clientX, e.clientY]);
       if (pts.size === 1) drag = { x: e.clientX, y: e.clientY, cx, cy, moved: 0, t: e.target };
       if (pts.size === 2) { const [a, b] = [...pts.values()]; drag = { pinch: Math.hypot(a[0] - b[0], a[1] - b[1]), z0: z }; }
     });
-    box.addEventListener('pointermove', (e) => {
+    wrap.addEventListener('pointermove', (e) => {
       if (!pts.has(e.pointerId)) return;
       pts.set(e.pointerId, [e.clientX, e.clientY]);
       if (drag && drag.pinch && pts.size === 2) { const [a, b] = [...pts.values()]; zoomTo(drag.z0 * Math.hypot(a[0] - b[0], a[1] - b[1]) / drag.pinch, W / 2, H / 2); return; }
       if (!drag || drag.pinch) return;
       const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.moved = Math.max(drag.moved, Math.abs(dx) + Math.abs(dy));
       if (drag.moved > 4) {
-        if (!box.classList.contains('dragging')) { box.classList.add('dragging'); try { box.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ } }
+        if (!wrap.classList.contains('dragging')) { wrap.classList.add('dragging'); try { wrap.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ } }
         cx = drag.cx - dx / z; cy = drag.cy - dy / z; clampView(); render();
       }
     });
     const up = (e) => {
-      const was = drag; pts.delete(e.pointerId); box.classList.remove('dragging');
+      const was = drag; pts.delete(e.pointerId); wrap.classList.remove('dragging');
       if (pts.size === 0) {
         if (was && !was.pinch && was.moved <= 4) {
           const g = was.t && was.t.closest && was.t.closest('.cp');
@@ -258,33 +267,106 @@
         drag = null;
       }
     };
-    box.addEventListener('pointerup', up); box.addEventListener('pointercancel', up);
+    wrap.addEventListener('pointerup', up); wrap.addEventListener('pointercancel', up);
+    const tip = document.getElementById('map-tip');
+    wrap.addEventListener('pointermove', (e) => {
+      if (!tip || e.pointerType === 'touch' || (drag && drag.moved > 4)) return;
+      const g = e.target.closest && e.target.closest('.cp');
+      const key = g ? (g.dataset.key || 'n' + g.dataset.note) : null;
+      if (key !== hov) { hov = key; render(); }
+      if (!g) { tip.hidden = true; wrap.style.cursor = ''; return; }
+      wrap.style.cursor = 'pointer';
+      if (g.dataset.key) { const st = S[g.dataset.key]; tip.innerHTML = `<span class="label">${esc(st.corridor)}</span><b>${esc(st.name)}</b> · <span class="num">${esc(st.n_txt)}</span> ${esc(D.txt.ships)}<br><span class="st ${st.state}">${{ below: '▼', normal: '●', above: '▲' }[st.state]} ${esc(st.gap)} ${esc(D.txt.vs)}</span>`; }
+      else { const n = D.notes[+g.dataset.note]; tip.innerHTML = `<span class="label">${esc(n.date_txt)} · ${esc(n.corridor)}</span><b>${esc(n.title)}</b><br><span class="fx ${n.fx_dir}">${esc(n.fx_txt)}</span>`; }
+      const r = wrap.getBoundingClientRect(); tip.hidden = false;
+      const tx = Math.min(e.clientX - r.left + 14, W - tip.offsetWidth - 6), ty = e.clientY - r.top + 14 + tip.offsetHeight > H ? e.clientY - r.top - tip.offsetHeight - 10 : e.clientY - r.top + 14;
+      tip.style.left = tx + 'px'; tip.style.top = ty + 'px';
+    });
+    wrap.addEventListener('pointerleave', () => { if (tip) tip.hidden = true; if (hov) { hov = null; render(); } });
     function zoomTo(nz, px, py) {
       nz = Math.max(minZ(), Math.min(14, nz));
       const bx = (px - W / 2) / z + cx, by = (py - H / 2) / z + cy;
       z = nz; cx = bx - (px - W / 2) / z; cy = by - (py - H / 2) / z; clampView(); render();
     }
-    box.addEventListener('wheel', (e) => {
+    wrap.addEventListener('wheel', (e) => {
       if (!(e.ctrlKey || e.metaKey)) return;  // a plain scroll keeps scrolling the page
-      e.preventDefault(); const r = box.getBoundingClientRect();
+      e.preventDefault(); const r = wrap.getBoundingClientRect();
       zoomTo(z * Math.exp(-e.deltaY * 0.0022), e.clientX - r.left, e.clientY - r.top);
     }, { passive: false });
-    box.addEventListener('dblclick', (e) => { const r = box.getBoundingClientRect(); zoomTo(z * 1.8, e.clientX - r.left, e.clientY - r.top); });
-    box.addEventListener('keydown', (e) => {
+    wrap.addEventListener('dblclick', (e) => { const r = wrap.getBoundingClientRect(); zoomTo(z * 1.8, e.clientX - r.left, e.clientY - r.top); });
+    wrap.addEventListener('keydown', (e) => {
       const g = e.target.closest && e.target.closest('.cp');
       if (!g || !(e.key === 'Enter' || e.key === ' ')) return;
       e.preventDefault();
       const k = g.dataset.key || ('n' + g.dataset.note); select(k);
-      box.querySelector(g.dataset.key ? `.cp[data-key="${k}"]` : `.cp[data-note="${g.dataset.note}"]`)?.focus();
+      top.querySelector(g.dataset.key ? `.cp[data-key="${k}"]` : `.cp[data-note="${g.dataset.note}"]`)?.focus();
     });
-    const viewBtns = [...document.querySelectorAll('[data-map-view]')];
-    const setView = (v) => { fit(D.views[v] || ALL); render(); viewBtns.forEach((x) => x.setAttribute('aria-pressed', x.dataset.mapView === v ? 'true' : 'false')); };
-    viewBtns.forEach((b) => b.addEventListener('click', () => setView(b.dataset.mapView)));
-    document.querySelectorAll('[data-map-zoom]').forEach((b) => b.addEventListener('click', () => zoomTo(z * (b.dataset.mapZoom === 'in' ? 1.6 : 1 / 1.6), W / 2, H / 2)));
+    document.querySelectorAll('[data-map-zoom]').forEach((b) => b.addEventListener('click', () => {
+      const v = b.dataset.mapZoom;
+      if (v === 'reset') { fit(D.focus || (W < 560 ? D.views.phone : ALL)); render(); } else zoomTo(z * (v === 'in' ? 1.6 : 1 / 1.6), W / 2, H / 2);
+    }));
+    document.querySelectorAll('[data-hover]').forEach((a) => {
+      a.addEventListener('mouseenter', () => { hov = a.dataset.hover; render(); });
+      a.addEventListener('mouseleave', () => { hov = null; render(); });
+    });
     document.querySelectorAll('[data-select]').forEach((a) => a.addEventListener('click', (e) => {
       e.preventDefault(); select(a.dataset.select);
       document.querySelector('.mapcard')?.scrollIntoView({ block: 'start', behavior: 'smooth' });
     }));
+
+    // ---- moving ships: flows estimated from chokepoint traffic (ships/day × voyage time at 16 knots)
+    const cvs = document.getElementById('map-ships'), ctx2 = cvs && cvs.getContext('2d');
+    const KM_DAY = 711, SHIPS_PER_DOT = 15, SEC_PER_DAY = 0.55;
+    const hav = (a, b) => { const p1 = a[1] * R, p2 = b[1] * R, dl = (b[0] - a[0]) * R, dp = p2 - p1; return 2 * EARTH * Math.asin(Math.sqrt(Math.sin(dp / 2) ** 2 + Math.cos(p1) * Math.cos(p2) * Math.sin(dl / 2) ** 2)); };
+    const geoLen = (ll) => ll.slice(1).reduce((t, q, i) => t + hav(ll[i], q), 0);
+    const flowOf = { trunk: () => (S.suez?.n || 0) + (S.cape?.n || 0), suez: () => S.suez?.n || 0, genoa: () => 0.3 * (S.suez?.n || 0), cape: () => S.cape?.n || 0, gulf: () => S.hormuz?.n || 0 };
+    const LANES = [['trunk', TRUNK], ['suez', SUEZ], ['genoa', GENOA], ['cape', CAPE], ['gulf', GULF]].map(([k, ll]) => {
+      const km = geoLen(ll), n = Math.max(0, Math.round(flowOf[k]() * km / KM_DAY / SHIPS_PER_DOT));
+      const ships = []; for (let i = 0; i < n; i++) ships.push({ o: (i + 0.5 * Math.sin(i * 12.9898) ** 2) / Math.max(1, n), dir: i % 2 ? 1 : -1 });
+      return { k, ll, km, ships, pts: null, cum: null };
+    });
+    function buildLaneGeom() {
+      LANES.forEach((L) => {
+        const p = L.ll.map((q) => P(q[0], q[1])), pts = [];
+        for (let i = 0; i < p.length - 1; i++) {
+          const p0 = p[i - 1] || p[i], p1 = p[i], p2 = p[i + 1], p3 = p[i + 2] || p2;
+          const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6], c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+          for (let j = 0; j < 12; j++) { const t = j / 12, u = 1 - t; pts.push([u * u * u * p1[0] + 3 * u * u * t * c1[0] + 3 * u * t * t * c2[0] + t * t * t * p2[0], u * u * u * p1[1] + 3 * u * u * t * c1[1] + 3 * u * t * t * c2[1] + t * t * t * p2[1]]); }
+        }
+        pts.push(p[p.length - 1]);
+        const cum = [0]; for (let i = 1; i < pts.length; i++) cum.push(cum[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+        L.pts = pts; L.cum = cum;
+      });
+      if (cvs) { const dpr = window.devicePixelRatio || 1; cvs.width = W * dpr; cvs.height = H * dpr; cvs.style.width = W + 'px'; cvs.style.height = H + 'px'; ctx2.setTransform(dpr, 0, 0, dpr, 0, 0); drawShips(performance.now()); }
+    }
+    function at(L, frac) {
+      const tot = L.cum[L.cum.length - 1], d = frac * tot; let lo = 0, hi = L.cum.length - 1;
+      while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (L.cum[mid] < d) lo = mid; else hi = mid; }
+      const a = L.pts[lo], b = L.pts[hi], seg = (L.cum[hi] - L.cum[lo]) || 1, t = (d - L.cum[lo]) / seg;
+      return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, (b[0] - a[0]) / seg, (b[1] - a[1]) / seg];
+    }
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let visibleNow = true, t0 = performance.now();
+    function drawShips(now) {
+      if (!ctx2 || !LANES[0].pts) return;
+      const days = still ? 0 : (now - t0) / 1000 / SEC_PER_DAY, r = W < 560 ? 1.3 : 1.7;
+      ctx2.clearRect(0, 0, W, H); ctx2.fillStyle = 'rgba(22,35,58,.82)';
+      LANES.forEach((L) => {
+        const step = days * KM_DAY / L.km;
+        L.ships.forEach((sh) => {
+          let fr = (sh.o + step) % 1; if (sh.dir < 0) fr = 1 - fr;
+          const [x, y, dx, dy] = at(L, fr), off = 1.9 * sh.dir;
+          const px = x - dy * off, py = y + dx * off;
+          if (px < -4 || py < -4 || px > W + 4 || py > H + 4) return;
+          ctx2.beginPath(); ctx2.arc(px, py, r, 0, 6.2832); ctx2.fill();
+        });
+      });
+    }
+    function loop(now) { if (visibleNow) drawShips(now); if (!still) requestAnimationFrame(loop); }
+    if (cvs) {
+      new IntersectionObserver((es) => { visibleNow = es[0].isIntersecting; }).observe(box);
+      requestAnimationFrame(loop);
+    }
 
     size(); render();
     new ResizeObserver(() => { if (Math.abs(box.clientWidth - W) > 1) { size(); render(); } }).observe(box);
