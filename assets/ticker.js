@@ -1,5 +1,5 @@
 /* Market ticker: slow auto-scroll (one loop ≈ 110 s), draggable with the mouse or a finger,
-   and the mouse wheel / trackpad moves it forward or back. Auto-scroll resumes after release. */
+   and the mouse wheel / trackpad moves it forward or back. Auto-scroll resumes 1 s after release. */
 {
   const tk = document.querySelector('.ticker');
   const run = tk && tk.querySelector('.run');
@@ -23,12 +23,12 @@
       if (!dragging) return;
       const dx = e.clientX - lastX; lastX = e.clientX; moved += Math.abs(dx); x += dx; paint();
     });
-    const end = () => { if (!dragging) return; dragging = false; pauseUntil = performance.now() + 1500; tk.classList.remove('grab'); };
+    const end = () => { if (!dragging) return; dragging = false; pauseUntil = performance.now() + 1000; tk.classList.remove('grab'); };
     tk.addEventListener('pointerup', end);
     tk.addEventListener('pointercancel', end);
     tk.addEventListener('wheel', (e) => {
       const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
-      x -= d; pauseUntil = performance.now() + 1500; paint(); e.preventDefault();
+      x -= d; pauseUntil = performance.now() + 1000; paint(); e.preventDefault();
     }, { passive: false });
     addEventListener('resize', measure);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);

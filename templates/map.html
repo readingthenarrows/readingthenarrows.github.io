@@ -8,15 +8,26 @@
 <div class="split">
   <div class="main">
     <div class="mapcard">
+      <div class="maptools">
+        <div class="seg" role="group" aria-label="{{ L('Map view', 'Vue de la carte') }}">
+          <button type="button" data-map-view="all" aria-pressed="true">{{ L('Asia–Europe', 'Asie–Europe') }}</button>
+          <button type="button" data-map-view="red_sea_suez" aria-pressed="false">{{ t.corridors.red_sea_suez }}</button>
+          <button type="button" data-map-view="gulf_hormuz" aria-pressed="false">{{ t.corridors.gulf_hormuz }}</button>
+          <button type="button" data-map-view="cape" aria-pressed="false">{{ L('Cape', 'Cap') }}</button>
+        </div>
+        <div class="zoom"><button type="button" data-map-zoom="in" aria-label="{{ L('Zoom in', 'Zoomer') }}">+</button><button type="button" data-map-zoom="out" aria-label="{{ L('Zoom out', 'Dézoomer') }}">−</button></div>
+      </div>
       <div id="map" class="mapbox"></div>
       <script type="application/json" id="map-data">{{ map_json | safe }}</script>
       <div class="legend">
         <span><i class="dia below"></i>{{ t.state.below }}</span>
         <span><i class="dia normal"></i>{{ t.state.normal }}</span>
         <span><i class="dia above"></i>{{ t.state.above }}</span>
-        <span><i class="ln"></i>{{ L('Lane: thicker = more ships', 'Route : plus épaisse = plus de navires') }}</span>
-        <span><i class="ln dash"></i>{{ L('Dashed = traffic below normal', 'Tirets = trafic sous la normale') }}</span>
+        <span><i class="ln"></i>{{ L('Thicker = more ships', 'Plus épais = plus de navires') }}</span>
+        <span><i class="ln dash"></i>{{ L('Dashed = below normal', 'Tirets = sous la normale') }}</span>
+        <span class="hint">{{ L('Click a chokepoint · drag to move · Ctrl + scroll or pinch to zoom', 'Clic sur un détroit · glisser pour déplacer · Ctrl + molette ou pincer pour zoomer') }}</span>
       </div>
+      <div id="map-detail" class="mapdetail" aria-live="polite" hidden></div>
     </div>
     {{ m.plain(L('Fewer ships than usual through the Red Sea and Hormuz, more around the Cape: carriers are still taking the long way to Europe.', 'Moins de navires que d’habitude en mer Rouge et à Ormuz, plus autour du Cap : les armateurs prennent encore le long détour vers l’Europe.') if (straits | selectattr('key','equalto','cape') | first).state == 'above' else L('Each diamond compares this week’s ships with a normal week at the same chokepoint.', 'Chaque losange compare les navires de la semaine à une semaine normale au même détroit.')) }}
 
@@ -27,7 +38,7 @@
         <thead><tr><th>{{ L('Chokepoint', 'Détroit') }}</th><th class="r">{{ L('vs normal', 'vs normale') }}</th><th>{{ L('Alert', 'Alerte') }}</th><th>{{ L('Since', 'Depuis') }}</th></tr></thead>
         <tbody>
         {% for a in alerts %}
-        <tr><td><b>{{ a.name }}</b></td>
+        <tr><td><a href="#map" data-select="{{ a.key }}"><b>{{ a.name }}</b></a></td>
             <td class="r"><span class="st {{ a.state }}">{{ icon[a.state] }} {{ a.gap_txt }}</span></td>
             <td><span class="lvl {{ a.level }}">{{ a.level_short }}</span></td>
             <td class="num">{{ a.since }}</td></tr>
@@ -62,7 +73,7 @@
       <div class="sec-h"><h2>{{ L('Chokepoints', 'Détroits') }}</h2><span class="label">{{ L('Ships / day', 'Navires / jour') }}</span></div>
       <table class="mini"><tbody>
         {% for s in straits %}
-        <tr><td>{{ s.name }}</td><td class="r num">{{ s.n_txt }}</td><td class="r"><span class="st {{ s.state }}">{{ icon[s.state] }} {{ s.gap_txt }}</span></td></tr>
+        <tr><td><a href="#map" data-select="{{ s.key }}">{{ s.name }}</a></td><td class="r num">{{ s.n_txt }}</td><td class="r"><span class="st {{ s.state }}">{{ icon[s.state] }} {{ s.gap_txt }}</span></td></tr>
         {% endfor %}
       </tbody></table>
       <p class="label" style="margin:0">IMF PortWatch · {{ L('7-day mean, week ', 'moyenne 7 jours, semaine ') }}{{ traffic_week }}</p>

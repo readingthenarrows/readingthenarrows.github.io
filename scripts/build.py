@@ -243,28 +243,60 @@ def alert_view(d: dict, rows: list[dict], lang: str) -> list[dict]:
         if not s or s["level"] == "green":
             continue
         state = traffic_state(s["gap_pct"], s["level"])
-        out.append({"name": t["straits"][k], "state": state, "gap_txt": fmt_pct(s["gap_pct"], lang, 0),
+        out.append({"key": k, "name": t["straits"][k], "state": state, "gap_txt": fmt_pct(s["gap_pct"], lang, 0),
                     "level": s["level"], "level_txt": t["level"][s["level"]], "level_short": t["level_short"][s["level"]],
                     "since": (lambda dd: f"{t['months'][dd.month - 1]} {dd.year}" if dd else "")(streak_start(rows, k)),
                     "sev": (SEVERITY[s["level"]], abs(s["gap_pct"]))})
     return sorted(out, key=lambda a: a["sev"], reverse=True)
 
 
-def map_payload(d: dict, lang: str) -> dict:
+CORRIDOR_OF = {"bab_el_mandeb": "red_sea_suez", "suez": "red_sea_suez", "gibraltar": "red_sea_suez",
+               "cape": "cape", "hormuz": "gulf_hormuz", "malacca": None}
+
+
+def history(rows: list[dict], key: str, n: int = 26) -> list[dict]:
+    mine = sorted((r for r in rows if r["key"] == key), key=lambda r: r["week_end"])[-n:]
+    return [{"w": int(r["iso_week"]), "d": r["week_end"], "v": float(r["n_total"]), "nl": float(r["normal"])} for r in mine]
+
+
+def map_payload(d: dict, lang: str, rows: list[dict] | None = None) -> dict:
     t = T[lang]
+    rows = rows or []
     pts = []
     for k, (lon, lat, dx, dy, anchor) in GEO.items():
         s = d["straits"].get(k)
         if not s:
             continue
         state = traffic_state(s["gap_pct"], s["level"])
+        opt = lambda v: fmt_pct(v, lang, 0) if v not in (None, "") else "—"
         pts.append({"key": k, "name": t["straits"][k], "lon": lon, "lat": lat, "dx": dx, "dy": dy, "anchor": anchor,
                     "n": s["n_total"], "normal": s["normal"], "state": state, "signal": s["level"] != "green",
-                    "gap": fmt_pct(s["gap_pct"], lang, 0), "n_txt": fmt_num(s["n_total"], lang, 1)})
+                    "level": s["level"], "level_txt": t["level"][s["level"]], "state_txt": t["state"][state],
+                    "corridor": t["corridors"].get(CORRIDOR_OF[k]) if CORRIDOR_OF[k] else L_(lang, "Common entry to all three corridors", "Entrée commune aux trois corridors"),
+                    "gap": fmt_pct(s["gap_pct"], lang, 0), "n_txt": fmt_num(s["n_total"], lang, 1),
+                    "normal_txt": fmt_num(s["normal"], lang, 1), "box_txt": fmt_num(s["n_container"], lang, 1),
+                    "wk": opt(s.get("gap_prev_week_pct")), "yr": opt(s.get("gap_prev_year_pct")),
+                    "hist": history(rows, k)})
     return {"straits": pts, "lang": lang,
             "ports": [{"name": "Shanghai", "lon": 121.5, "lat": 31.2}, {"name": "Rotterdam", "lon": 4.1, "lat": 51.95},
                       {"name": L_(lang, "Genoa", "Gênes"), "lon": 8.9, "lat": 44.4}],
-            "txt": {"ships": L_(lang, "ships/day", "navires/jour"), "vs": L_(lang, "vs normal", "vs normale")},
+            "week": T[lang]["week"], "notes": [],
+            "seas": [{"n": L_(lang, "INDIAN OCEAN", "OCÉAN INDIEN"), "lon": 78, "lat": -18}, {"n": L_(lang, "ATLANTIC", "ATLANTIQUE"), "lon": -13.5, "lat": 47.2},
+                     {"n": L_(lang, "MEDITERRANEAN", "MÉDITERRANÉE"), "lon": 18.5, "lat": 34.2, "zoom": 1.6}, {"n": L_(lang, "ARABIAN SEA", "MER D'ARABIE"), "lon": 64, "lat": 7.5, "zoom": 1.6},
+                     {"n": L_(lang, "BAY OF BENGAL", "GOLFE DU BENGALE"), "lon": 88.5, "lat": 15, "zoom": 1.6}, {"n": L_(lang, "SOUTH CHINA SEA", "MER DE CHINE MÉR."), "lon": 113, "lat": 12.5, "zoom": 1.6},
+                     {"n": L_(lang, "RED SEA", "MER ROUGE"), "lon": 38.2, "lat": 21.5, "small": True}],
+            "views": {"all": [-22, -41, 136, 58], "red_sea_suez": [24, 8, 52, 34], "gulf_hormuz": [46, 20, 64, 31], "cape": [5, -40, 40, -18]},
+            "txt": {"ships": L_(lang, "ships/day", "navires/jour"), "vs": L_(lang, "vs normal", "vs normale"),
+                    "kpi_ships": L_(lang, "Ships / day", "Navires / jour"), "kpi_normal": L_(lang, "Normal week", "Semaine normale"),
+                    "kpi_gap": L_(lang, "vs normal", "vs normale"), "kpi_wk": L_(lang, "vs last week", "vs semaine préc."),
+                    "kpi_yr": L_(lang, "vs last year", "vs l'an dernier"), "kpi_box": L_(lang, "Container ships / day", "Porte-conteneurs / jour"),
+                    "hist": L_(lang, "Last 26 weeks · ships per day", "26 dernières semaines · navires par jour"),
+                    "hist_leg": L_(lang, "this year", "cette année"), "hist_norm": L_(lang, "normal", "normale"),
+                    "below": L_(lang, "below", "sous"), "above": L_(lang, "above", "au-dessus de"),
+                    "plain": L_(lang, "{name} saw {n} ships a day in week {w}, {gap} against a normal week.", "{name} a vu passer {n} navires par jour en semaine {w}, soit {gap} par rapport à une semaine normale."),
+                    "plain_lbl": L_(lang, "IN PLAIN WORDS", "EN CLAIR"), "close": L_(lang, "Close", "Fermer"),
+                    "corridor_page": L_(lang, "Corridor data", "Données du corridor"), "src": "IMF PortWatch",
+                    "hint": L_(lang, "Click a chokepoint for its detail · drag to move · Ctrl + scroll or pinch to zoom", "Cliquer sur un détroit pour son détail · glisser pour déplacer · Ctrl + molette ou pincer pour zoomer")},
             "aria": L_(lang, "Map of the six chokepoints and the Asia–Europe lanes", "Carte des six détroits et des routes Asie–Europe")}
 
 
@@ -303,7 +335,7 @@ def build(data_dir: Path, out: Path, today: dt.date | None = None) -> None:
         ctx = {
             "lang": lang, "t": t,
             "ticker": ticker_items(d, lang),
-            "ticker_week": ((fmt_date(lr.date(), lang) + lr.strftime(" · %H:%M UTC")) if lr else fmt_date(today, lang)).upper(),
+            "ticker_week": (f"{t['week']} {(lr.date() if lr else today).isocalendar()[1]}" + (lr.strftime(" · %H:%M UTC") if lr else "")).upper(),
             "next_forecast": fmt_date(next_forecast(today), lang) + (f" {next_forecast(today).year}" if next_forecast(today).year != today.year else ""),
             "traffic_week": f"{any_strait['iso_week']} ({fmt_date(week_end, lang, False)})",
             "last_update": (fmt_date(lr.date(), lang) + lr.strftime(" %H:%M UTC")) if lr else "",
@@ -312,9 +344,9 @@ def build(data_dir: Path, out: Path, today: dt.date | None = None) -> None:
             "other_prefix": "fr/" if lang == "en" else "../",
             "corridors": corridor_view(d, lang),
             "alerts": alert_view(d, alert_rows, lang),
-            "map_json": json.dumps(map_payload(d, lang), ensure_ascii=False),
+            "map_json": json.dumps(map_payload(d, lang, alert_rows), ensure_ascii=False).replace("</", "<\\/"),
             "L": (lambda en, fr, _l=lang: fr if _l == "fr" else en),
-            "straits": [dict(d["straits"][k], name=t["straits"][k], state=traffic_state(d["straits"][k]["gap_pct"], d["straits"][k]["level"]),
+            "straits": [dict(d["straits"][k], key=k, name=t["straits"][k], state=traffic_state(d["straits"][k]["gap_pct"], d["straits"][k]["level"]),
                              gap_txt=fmt_pct(d["straits"][k]["gap_pct"], lang, 0), n_txt=fmt_num(d["straits"][k]["n_total"], lang, 1))
                         for k in STRAIT_ORDER if k in d["straits"]],
         }
