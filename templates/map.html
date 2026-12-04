@@ -1,27 +1,73 @@
 {% extends "base.html" %}{% import "_macros.html" as m with context %}
 {% block title %}{{ L('This week', 'Cette semaine') }}{% endblock %}
+{% set icon = {'below': '▼', 'normal': '●', 'above': '▲'} %}
 {% block body %}
 {{ m.head(L('What the chokepoints signal to freight this week', 'Ce que les détroits annoncent au fret cette semaine'),
           L('Ship traffic through six chokepoints, compared with a normal week. Traffic moves before freight prices.', 'Le trafic de six détroits, comparé à une semaine normale. Le trafic bouge avant les prix du fret.'),
           '<span class="tag">' ~ L('Traffic data: week ', 'Données de la semaine ') ~ traffic_week ~ '</span>') }}
 <div class="split">
   <div class="main">
-    {{ m.slot(L('Map of the six chokepoints · next step', 'Carte des six détroits · prochaine étape'), 520, True) }}
-    {{ m.plain(L('Red means a chokepoint carries fewer ships than in a normal week; ink means more.', 'Rouge : le détroit voit passer moins de navires qu’une semaine normale ; encre : plus.')) }}
-  </div>
-  <aside>
-    <div class="card">
-      <div class="sec-h"><h2>{{ L('Chokepoints vs normal', 'Détroits vs normale') }}</h2><span class="label">{{ L('Ships / day', 'Navires / jour') }}</span></div>
-      <div class="tbox" style="border:0;background:transparent"><table>
+    <div class="mapcard">
+      <div id="map" class="mapbox"></div>
+      <script type="application/json" id="map-data">{{ map_json | safe }}</script>
+      <div class="legend">
+        <span><i class="dia below"></i>{{ t.state.below }}</span>
+        <span><i class="dia normal"></i>{{ t.state.normal }}</span>
+        <span><i class="dia above"></i>{{ t.state.above }}</span>
+        <span><i class="ln"></i>{{ L('Lane: thicker = more ships', 'Route : plus épaisse = plus de navires') }}</span>
+        <span><i class="ln dash"></i>{{ L('Dashed = traffic below normal', 'Tirets = trafic sous la normale') }}</span>
+      </div>
+    </div>
+    {{ m.plain(L('Fewer ships than usual through the Red Sea and Hormuz, more around the Cape: carriers are still taking the long way to Europe.', 'Moins de navires que d’habitude en mer Rouge et à Ormuz, plus autour du Cap : les armateurs prennent encore le long détour vers l’Europe.') if (straits | selectattr('key','equalto','cape') | first).state == 'above' else L('Each diamond compares this week’s ships with a normal week at the same chokepoint.', 'Chaque losange compare les navires de la semaine à une semaine normale au même détroit.')) }}
+
+    <section class="sec">
+      <div class="sec-h"><h2>{{ L('Current alerts', 'Alertes en cours') }}</h2><span class="label">{{ L('Orange beyond 2 usual variations, red beyond 3', 'Orange au-delà de 2 variations habituelles, rouge au-delà de 3') }}</span></div>
+      {% if alerts %}
+      <div class="tbox"><table class="alerts">
+        <thead><tr><th>{{ L('Chokepoint', 'Détroit') }}</th><th class="r">{{ L('vs normal', 'vs normale') }}</th><th>{{ L('Alert', 'Alerte') }}</th><th>{{ L('Since', 'Depuis') }}</th></tr></thead>
         <tbody>
-        {% for s in straits %}
-        <tr><td>{{ s.name }}</td><td class="r num">{{ s.n_txt }}</td>
-            <td class="r"><span class="st {{ s.state }}">{{ {'below':'▼','normal':'●','above':'▲'}[s.state] }} {{ s.gap_txt }}</span></td></tr>
+        {% for a in alerts %}
+        <tr><td><b>{{ a.name }}</b></td>
+            <td class="r"><span class="st {{ a.state }}">{{ icon[a.state] }} {{ a.gap_txt }}</span></td>
+            <td><span class="lvl {{ a.level }}">{{ a.level_short }}</span></td>
+            <td class="num">{{ a.since }}</td></tr>
         {% endfor %}
         </tbody></table></div>
+      {% else %}
+      <div class="card">{{ L('No chokepoint is outside its usual range this week.', 'Aucun détroit n’est hors de sa variation habituelle cette semaine.') }}</div>
+      {% endif %}
+    </section>
+  </div>
+
+  <aside>
+    <div class="card">
+      <div class="sec-h"><h2>{{ L('Corridors', 'Corridors') }}</h2><a class="label" href="data.html">{{ t.nav.data }} →</a></div>
+      {% for c in corridors %}
+      <a class="corr" href="data.html">
+        <span class="light {{ c.state }} {{ c.level }}" aria-hidden="true"></span>
+        <span class="cbody"><b>{{ c.name }}</b><span class="label">{{ c.role }} · {{ c.straits }}</span>
+          <span class="st {{ c.state }}">{{ icon[c.state] }} {{ c.state_txt }} · {{ c.driver }} {{ c.gap_txt }}</span></span>
+        <span class="lvl {{ c.level }}">{{ c.level_txt }}</span>
+      </a>
+      {% endfor %}
+      <p class="label" style="margin:0">{{ L('A corridor takes the colour of its most alerted chokepoint. Malacca, the common entry, is left out.', 'Un corridor prend la couleur de son détroit le plus en alerte. Malacca, l’entrée commune, n’est pas comptée.') }}</p>
+    </div>
+
+    <div class="card">
+      <div class="sec-h"><h2>{{ L('News notes', 'Fiches news') }}</h2><a class="label" href="#">{{ L('All notes', 'Toutes les fiches') }} →</a></div>
+      <p style="margin:0;color:var(--sea-text);font-size:14px">{{ L('The first notes arrive with the launch. Each one will show here and as a rose on the map; click to read what happened, what it did to traffic and what to expect for freight.', 'Les premières fiches arrivent avec le lancement. Chacune apparaîtra ici et comme une rose sur la carte ; un clic pour lire ce qui s’est passé, l’effet sur le trafic et l’effet attendu sur le fret.') }}</p>
+    </div>
+
+    <div class="card">
+      <div class="sec-h"><h2>{{ L('Chokepoints', 'Détroits') }}</h2><span class="label">{{ L('Ships / day', 'Navires / jour') }}</span></div>
+      <table class="mini"><tbody>
+        {% for s in straits %}
+        <tr><td>{{ s.name }}</td><td class="r num">{{ s.n_txt }}</td><td class="r"><span class="st {{ s.state }}">{{ icon[s.state] }} {{ s.gap_txt }}</span></td></tr>
+        {% endfor %}
+      </tbody></table>
       <p class="label" style="margin:0">IMF PortWatch · {{ L('7-day mean, week ', 'moyenne 7 jours, semaine ') }}{{ traffic_week }}</p>
     </div>
-    {{ m.slot(L('Corridor lights and news notes · next step', 'Feux par corridor et fiches news · prochaine étape'), 220) }}
   </aside>
 </div>
 {% endblock %}
+{% block scripts %}<script src="/assets/map.js" defer></script>{% endblock %}

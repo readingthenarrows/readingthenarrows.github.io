@@ -47,6 +47,12 @@ T = {
         "straits": {"malacca": "Malacca", "hormuz": "Hormuz", "bab_el_mandeb": "Bab el-Mandeb",
                     "suez": "Suez", "cape": "Cape", "gibraltar": "Gibraltar"},
         "series": {"ec": "EC futures", "brent": "Brent", "maersk": "Maersk", "hapag": "Hapag-Lloyd"},
+        "corridors": {"red_sea_suez": "Red Sea–Suez", "cape": "Cape of Good Hope", "gulf_hormuz": "Gulf–Hormuz"},
+        "corridor_role": {"red_sea_suez": "Direct route", "cape": "Detour around Africa", "gulf_hormuz": "Oil and gas"},
+        "state": {"below": "Below normal", "normal": "Normal", "above": "Above normal"},
+        "level": {"red": "Red alert", "orange": "Orange alert", "green": "No alert"},
+        "since_week": "since week",
+        "level_short": {"red": "Red", "orange": "Orange", "green": "None"},
         "dow": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
         "months": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
     },
@@ -74,6 +80,12 @@ T = {
         "straits": {"malacca": "Malacca", "hormuz": "Ormuz", "bab_el_mandeb": "Bab el-Mandeb",
                     "suez": "Suez", "cape": "Cap", "gibraltar": "Gibraltar"},
         "series": {"ec": "Futures EC", "brent": "Brent", "maersk": "Maersk", "hapag": "Hapag-Lloyd"},
+        "corridors": {"red_sea_suez": "Mer Rouge–Suez", "cape": "Cap de Bonne-Espérance", "gulf_hormuz": "Golfe–Ormuz"},
+        "corridor_role": {"red_sea_suez": "Route directe", "cape": "Contournement de l'Afrique", "gulf_hormuz": "Pétrole et gaz"},
+        "state": {"below": "Sous la normale", "normal": "Normal", "above": "Au-dessus de la normale"},
+        "level": {"red": "Alerte rouge", "orange": "Alerte orange", "green": "Pas d'alerte"},
+        "since_week": "depuis la semaine",
+        "level_short": {"red": "Rouge", "orange": "Orange", "green": "Aucune"},
         "dow": ["lun.", "mar.", "mer.", "jeu.", "ven.", "sam.", "dim."],
         "months": ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."],
         "translated": "Version française traduite automatiquement à partir de l'anglais, relue en cas de doute.",
@@ -90,6 +102,13 @@ PAGES = [  # key, file, template
     ("sources", "sources.html", "sources.html"),
 ]
 STRAIT_ORDER = ["suez", "bab_el_mandeb", "hormuz", "cape", "malacca", "gibraltar"]
+# Corridors (note de cadrage): Malacca is the common entry and never sets a corridor's light.
+CORRIDORS = {"red_sea_suez": ["bab_el_mandeb", "suez", "gibraltar"], "cape": ["cape"], "gulf_hormuz": ["hormuz"]}
+SEVERITY = {"green": 0, "orange": 1, "red": 2}
+# Map positions (lon, lat) and label placement (dx, dy, anchor) in screen pixels
+GEO = {"malacca": (100.3, 3.2, -12, 22, "end"), "hormuz": (56.4, 26.5, 12, -10, "start"),
+       "bab_el_mandeb": (43.4, 12.6, 12, 16, "start"), "suez": (32.4, 30.3, -12, -12, "end"),
+       "cape": (18.6, -34.8, 12, 18, "start"), "gibraltar": (-5.6, 35.95, -12, 22, "end")}
 
 
 # ---------------------------------------------------------------- formatting
@@ -190,6 +209,69 @@ def ticker_items(d: dict, lang: str) -> list[dict]:
     return items
 
 
+def streak_start(rows: list[dict], key: str) -> dt.date | None:
+    """Week-end date of the first week in the current run of orange/red weeks for a strait."""
+    mine = sorted((r for r in rows if r["key"] == key), key=lambda r: r["week_end"])
+    start = None
+    sign = (float(mine[-1]["gap_pct"]) > 0) if mine else None
+    for r in reversed(mine):  # same direction, outside the usual range, without a break
+        if r["level"] == "green" or (float(r["gap_pct"]) > 0) != sign:
+            break
+        start = r
+    return dt.date.fromisoformat(start["week_end"]) if start else None
+
+
+def corridor_view(d: dict, lang: str) -> list[dict]:
+    t, out = T[lang], []
+    for c, keys in CORRIDORS.items():
+        ss = [d["straits"][k] for k in keys if k in d["straits"]]
+        if not ss:
+            continue
+        w = max(ss, key=lambda s: (SEVERITY[s["level"]], abs(s["gap_pct"])))
+        state = traffic_state(w["gap_pct"], w["level"])
+        out.append({"key": c, "name": t["corridors"][c], "role": t["corridor_role"][c], "state": state,
+                    "state_txt": t["state"][state], "level": w["level"], "level_txt": t["level"][w["level"]],
+                    "driver": t["straits"][w["key"]], "gap_txt": fmt_pct(w["gap_pct"], lang, 0),
+                    "straits": ", ".join(t["straits"][k] for k in keys)})
+    return out
+
+
+def alert_view(d: dict, rows: list[dict], lang: str) -> list[dict]:
+    t, out = T[lang], []
+    for k in STRAIT_ORDER:
+        s = d["straits"].get(k)
+        if not s or s["level"] == "green":
+            continue
+        state = traffic_state(s["gap_pct"], s["level"])
+        out.append({"name": t["straits"][k], "state": state, "gap_txt": fmt_pct(s["gap_pct"], lang, 0),
+                    "level": s["level"], "level_txt": t["level"][s["level"]], "level_short": t["level_short"][s["level"]],
+                    "since": (lambda dd: f"{t['months'][dd.month - 1]} {dd.year}" if dd else "")(streak_start(rows, k)),
+                    "sev": (SEVERITY[s["level"]], abs(s["gap_pct"]))})
+    return sorted(out, key=lambda a: a["sev"], reverse=True)
+
+
+def map_payload(d: dict, lang: str) -> dict:
+    t = T[lang]
+    pts = []
+    for k, (lon, lat, dx, dy, anchor) in GEO.items():
+        s = d["straits"].get(k)
+        if not s:
+            continue
+        state = traffic_state(s["gap_pct"], s["level"])
+        pts.append({"key": k, "name": t["straits"][k], "lon": lon, "lat": lat, "dx": dx, "dy": dy, "anchor": anchor,
+                    "n": s["n_total"], "normal": s["normal"], "state": state, "signal": s["level"] != "green",
+                    "gap": fmt_pct(s["gap_pct"], lang, 0), "n_txt": fmt_num(s["n_total"], lang, 1)})
+    return {"straits": pts, "lang": lang,
+            "ports": [{"name": "Shanghai", "lon": 121.5, "lat": 31.2}, {"name": "Rotterdam", "lon": 4.1, "lat": 51.95},
+                      {"name": L_(lang, "Genoa", "Gênes"), "lon": 8.9, "lat": 44.4}],
+            "txt": {"ships": L_(lang, "ships/day", "navires/jour"), "vs": L_(lang, "vs normal", "vs normale")},
+            "aria": L_(lang, "Map of the six chokepoints and the Asia–Europe lanes", "Carte des six détroits et des routes Asie–Europe")}
+
+
+def L_(lang: str, en: str, fr: str) -> str:
+    return fr if lang == "fr" else en
+
+
 def next_forecast(today: dt.date) -> dt.date:
     d = max(today, LAUNCH_FIRST_FORECAST)
     while d.weekday() != 4:
@@ -201,6 +283,7 @@ def next_forecast(today: dt.date) -> dt.date:
 def build(data_dir: Path, out: Path, today: dt.date | None = None) -> None:
     today = today or dt.date.today()
     d = load(data_dir)
+    alert_rows = read_csv(data_dir / "data" / "clean" / "alerts.csv")
     env = Environment(loader=FileSystemLoader(ROOT / "templates"), autoescape=select_autoescape(["html"]),
                       trim_blocks=True, lstrip_blocks=True)
     any_strait = next(iter(d["straits"].values()))
@@ -220,13 +303,16 @@ def build(data_dir: Path, out: Path, today: dt.date | None = None) -> None:
         ctx = {
             "lang": lang, "t": t,
             "ticker": ticker_items(d, lang),
-            "ticker_week": f"{t['week']} {iso[1]} · {fmt_date(today, lang)}".upper(),
+            "ticker_week": ((fmt_date(lr.date(), lang) + lr.strftime(" · %H:%M UTC")) if lr else fmt_date(today, lang)).upper(),
             "next_forecast": fmt_date(next_forecast(today), lang) + (f" {next_forecast(today).year}" if next_forecast(today).year != today.year else ""),
             "traffic_week": f"{any_strait['iso_week']} ({fmt_date(week_end, lang, False)})",
             "last_update": (fmt_date(lr.date(), lang) + lr.strftime(" %H:%M UTC")) if lr else "",
             "pages": PAGES,
             "files": {k: f for k, f, _ in PAGES},
             "other_prefix": "fr/" if lang == "en" else "../",
+            "corridors": corridor_view(d, lang),
+            "alerts": alert_view(d, alert_rows, lang),
+            "map_json": json.dumps(map_payload(d, lang), ensure_ascii=False),
             "L": (lambda en, fr, _l=lang: fr if _l == "fr" else en),
             "straits": [dict(d["straits"][k], name=t["straits"][k], state=traffic_state(d["straits"][k]["gap_pct"], d["straits"][k]["level"]),
                              gap_txt=fmt_pct(d["straits"][k]["gap_pct"], lang, 0), n_txt=fmt_num(d["straits"][k]["n_total"], lang, 1))
