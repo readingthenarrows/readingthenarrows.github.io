@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% import "_macros.html" as m with context %}
+{% block title %}{{ L('Sources', 'Sources') }}{% endblock %}
+{% block body %}
+{{ m.head(L('Sources', 'Sources'), L('Free data first; paid figures are only quoted, with their source and date.', 'Le maximum de données gratuites ; les chiffres payants sont seulement cités, avec leur source et leur date.')) }}
+{{ m.slot(L('Table of sources and terms of use · next step', 'Tableau des sources et conditions d’utilisation · prochaine étape'), 240) }}
+<div class="card"><h2>{{ t.foot_notice }}</h2><p style="margin:0">{{ t.foot_notice_txt }}</p></div>
+{% endblock %}

@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% import "_macros.html" as m with context %}
+{% block title %}{{ t.nav.method }}{% endblock %}
+{% block body %}
+{{ m.head(L('Method', 'Méthode'), L('Every rule, published in plain words with a small diagram.', 'Chaque règle publiée en clair, avec un petit schéma.')) }}
+{% for s in [L('Normal','Normale'), L('Alerts','Alertes'), L('Corridors','Corridors'), L('Model','Modèle'), L('Scores','Scores'), L('Versions','Versions')] %}
+<section class="sec"><h2>{{ s }}</h2>{{ m.slot(L('Text and diagram · in progress', 'Texte et schéma · en construction'), 120) }}</section>
+{% endfor %}
+{% endblock %}

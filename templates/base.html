@@ -1,0 +1,81 @@
+{% set rose %}<path d="M182 100 L115 115 L100 100 L115 85 Z M100 182 L85 115 L100 100 L115 115 Z M18 100 L85 85 L100 100 L85 115 Z" fill="currentColor"/><path d="M100 18 L115 85 L100 100 L85 85 Z" fill="#C62828"/>{% endset %}
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}{% endblock %} · Narrows</title>
+<meta name="description" content="{{ L('Narrows reads ship traffic through six maritime chokepoints to anticipate Asia–Europe container freight, before prices move.', 'Narrows lit le trafic de six détroits maritimes pour anticiper le fret conteneur Asie–Europe, avant les prix.') }}">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='14 14 172 172'%3E%3Cpath d='M182 100 L115 115 L100 100 L115 85 Z M100 182 L85 115 L100 100 L115 115 Z M18 100 L85 85 L100 100 L85 115 Z' fill='%2316233A'/%3E%3Cpath d='M100 18 L115 85 L100 100 L85 85 Z' fill='%23C62828'/%3E%3C/svg%3E">
+<link rel="alternate" hreflang="{{ t.lang_other }}" href="{{ other_prefix }}{{ file }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Inter+Tight:wght@700&display=swap">
+<link rel="stylesheet" href="/assets/narrows.css">
+</head>
+<body>
+<a class="skip" href="#main">{{ t.skip }}</a>
+
+<div class="ticker" role="region" aria-label="{{ L('Market ticker', 'Bandeau des marchés') }}">
+  <span class="wk"><i aria-hidden="true"></i>{{ ticker_week }}</span>
+  <div class="track"><div class="run">
+    {% for pass in [1, 2] %}
+    {% for it in ticker %}<span class="it"{% if pass == 2 %} aria-hidden="true"{% endif %}><span class="k">{{ it.k }}</span><span class="v">{{ it.v }}</span><span class="{{ it.cls }}">{{ it.c }}</span></span>{% endfor %}
+    {% endfor %}
+  </div></div>
+</div>
+
+<header class="site-head">
+  <div class="wrap hbar">
+    <a class="logo" href="index.html" aria-label="Narrows, {{ t.nav.map }}">
+      <svg width="34" height="34" viewBox="14 14 172 172" aria-hidden="true" style="color:#16233A">{{ rose }}</svg>
+      <span class="w"><b>Narrows</b><small>READING THE CHOKEPOINTS</small></span>
+    </a>
+    {% set navlinks %}
+      {% for k in ['map', 'data', 'outlook', 'glossary'] %}<a href="{{ files[k] }}"{% if page == k %} aria-current="page"{% endif %}>{{ t.nav[k] }}</a>{% endfor %}
+      <a class="sub" href="method.html"{% if page == 'method' %} aria-current="page"{% endif %}>{{ t.nav.method }}</a>
+      <a class="sub" href="about.html"{% if page in ['about', 'sources'] %} aria-current="page"{% endif %}>{{ t.nav.about }}</a>
+    {% endset %}
+    <nav class="nav navwrap" aria-label="{{ L('Main', 'Principal') }}">{{ navlinks }}</nav>
+    <div class="hright">
+      <div class="next">{{ t.next_forecast }}<b>{{ next_forecast }}</b></div>
+      <div class="lang" role="group" aria-label="{{ L('Language', 'Langue') }}"><a href="{{ other_prefix }}{{ file }}" hreflang="{{ t.lang_other }}" lang="{{ t.lang_other }}">{{ t.lang_other_label }}</a><span aria-current="true">{{ t.lang_label }}</span></div>
+      <details class="menu"><summary>{{ t.menu }} <span aria-hidden="true">≡</span></summary><nav class="nav" aria-label="{{ L('Main', 'Principal') }}">{{ navlinks }}</nav></details>
+    </div>
+  </div>
+</header>
+<div class="preview"><div class="wrap">{{ t.preview }}</div></div>
+
+<main id="main">
+<div class="wrap page">
+{% block body %}{% endblock %}
+</div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      <span class="logo"><svg width="28" height="28" viewBox="14 14 172 172" aria-hidden="true" style="color:#F1ECE3">{{ rose }}</svg><span class="w"><b>Narrows</b><small>READING THE CHOKEPOINTS</small></span></span>
+      <p style="margin-top:12px">{{ t.foot_by }}</p>
+      <p><a href="https://github.com/readingthenarrows/Narrows">{{ t.foot_code }} →</a></p>
+    </div>
+    <div>
+      <h3>{{ t.foot_sources }}</h3>
+      <p>{{ t.foot_sources_txt }}</p>
+      <p><a href="sources.html">{{ t.foot_all_sources }} →</a></p>
+    </div>
+    <div>
+      <h3>{{ t.foot_notice }}</h3>
+      <p>{{ t.foot_notice_txt }}</p>
+    </div>
+    <div>
+      <h3>{{ t.foot_update }}</h3>
+      <p class="num">{{ last_update }}</p>
+      <p>{{ t.foot_traffic }} <span class="num">{{ traffic_week }}</span>. {{ t.foot_traffic_lag }}</p>
+    </div>
+  </div>
+  <div class="legal"><div class="wrap"><span>© 2026 Narrows · readingthenarrows.github.io</span>{% if t.translated %}<span>{{ t.translated }}</span>{% endif %}</div></div>
+</footer>
+</body>
+</html>

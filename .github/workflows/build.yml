@@ -1,0 +1,42 @@
+name: Build site
+
+# Rebuilds the pages from the public data of readingthenarrows/Narrows.
+on:
+  schedule:
+    - cron: "10 7 * * *"    # every day, after the Narrows daily collection (06:15 UTC)
+    - cron: "15 17 * * 4"   # Thursday, after Drewry and the forecast lock
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["templates/**", "scripts/**", "assets/**", ".github/workflows/build.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-site
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: readingthenarrows/Narrows
+          path: _narrows
+          sparse-checkout: data
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install jinja2==3.1.6
+      - run: python scripts/build.py --data _narrows --out preview
+      - name: Commit if pages changed
+        run: |
+          git config user.name "narrows-bot"
+          git config user.email "narrows-bot@users.noreply.github.com"
+          git add preview
+          if git diff --cached --quiet; then echo "No change"; exit 0; fi
+          git commit -m "Rebuild pages from latest data"
+          git push

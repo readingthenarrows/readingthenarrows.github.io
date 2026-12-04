@@ -1,0 +1,3 @@
+{% macro slot(text, h=200, sea=False) %}<div class="slot{% if sea %} sea{% endif %}" style="min-height:{{ h }}px">{{ text }}</div>{% endmacro %}
+{% macro plain(text) %}<div class="plain"><span class="lbl">{{ L("IN PLAIN WORDS", "EN CLAIR") }}</span><p>{{ text }}</p></div>{% endmacro %}
+{% macro head(title, lede, right='') %}<div class="phead"><div class="l"><h1>{{ title }}</h1><p class="lede">{{ lede }}</p></div>{% if right %}<div>{{ right|safe }}</div>{% endif %}</div>{% endmacro %}

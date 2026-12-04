@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% import "_macros.html" as m with context %}
+{% block title %}{{ t.nav.outlook }}{% endblock %}
+{% block body %}
+{{ m.head(L('Outlook', 'Prévisions'), L('Twelve forecasts a week: six variables, one and four weeks ahead, locked every Thursday before the outcome is known.', 'Douze prévisions par semaine : six variables, à une et quatre semaines, verrouillées chaque jeudi avant de connaître le résultat.'),
+          '<span class="tag">' ~ t.next_forecast ~ ' · ' ~ next_forecast ~ '</span>') }}
+{{ m.slot(L('This week’s 12 forecasts · next step', 'Les 12 prévisions de la semaine · prochaine étape'), 240) }}
+<div class="grid g2">{{ m.slot(L('Current bets: markets vs Narrows', 'Les paris du moment : marchés face à Narrows'), 200) }}{{ m.slot(L('Track record', 'Historique des scores'), 200) }}</div>
+{% endblock %}

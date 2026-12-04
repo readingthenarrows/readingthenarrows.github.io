@@ -1,0 +1,27 @@
+{% extends "base.html" %}{% import "_macros.html" as m with context %}
+{% block title %}{{ L('This week', 'Cette semaine') }}{% endblock %}
+{% block body %}
+{{ m.head(L('What the chokepoints signal to freight this week', 'Ce que les détroits annoncent au fret cette semaine'),
+          L('Ship traffic through six chokepoints, compared with a normal week. Traffic moves before freight prices.', 'Le trafic de six détroits, comparé à une semaine normale. Le trafic bouge avant les prix du fret.'),
+          '<span class="tag">' ~ L('Traffic data: week ', 'Données de la semaine ') ~ traffic_week ~ '</span>') }}
+<div class="split">
+  <div class="main">
+    {{ m.slot(L('Map of the six chokepoints · next step', 'Carte des six détroits · prochaine étape'), 520, True) }}
+    {{ m.plain(L('Red means a chokepoint carries fewer ships than in a normal week; ink means more.', 'Rouge : le détroit voit passer moins de navires qu’une semaine normale ; encre : plus.')) }}
+  </div>
+  <aside>
+    <div class="card">
+      <div class="sec-h"><h2>{{ L('Chokepoints vs normal', 'Détroits vs normale') }}</h2><span class="label">{{ L('Ships / day', 'Navires / jour') }}</span></div>
+      <div class="tbox" style="border:0;background:transparent"><table>
+        <tbody>
+        {% for s in straits %}
+        <tr><td>{{ s.name }}</td><td class="r num">{{ s.n_txt }}</td>
+            <td class="r"><span class="st {{ s.state }}">{{ {'below':'▼','normal':'●','above':'▲'}[s.state] }} {{ s.gap_txt }}</span></td></tr>
+        {% endfor %}
+        </tbody></table></div>
+      <p class="label" style="margin:0">IMF PortWatch · {{ L('7-day mean, week ', 'moyenne 7 jours, semaine ') }}{{ traffic_week }}</p>
+    </div>
+    {{ m.slot(L('Corridor lights and news notes · next step', 'Feux par corridor et fiches news · prochaine étape'), 220) }}
+  </aside>
+</div>
+{% endblock %}

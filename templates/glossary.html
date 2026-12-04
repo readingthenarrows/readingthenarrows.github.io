@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% import "_macros.html" as m with context %}
+{% block title %}{{ t.nav.glossary }}{% endblock %}
+{% block body %}
+{{ m.head(L('Glossary', 'Lexique'), L('Every value Narrows follows, explained for a buyer: what it is, its unit, source and frequency, and why it matters.', 'Chaque valeur suivie par Narrows, expliquée pour un acheteur : ce que c’est, son unité, sa source, sa fréquence et pourquoi elle compte.')) }}
+{{ m.slot(L('Search and filters: traffic · freight · markets · concepts', 'Recherche et filtres : trafic · fret · marchés · notions'), 60) }}
+<div class="grid g4">{% for i in range(8) %}{{ m.slot(L('Entry', 'Fiche') ~ ' ' ~ (i + 1), 120) }}{% endfor %}</div>
+{% endblock %}

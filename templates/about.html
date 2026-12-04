@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% import "_macros.html" as m with context %}
+{% block title %}{{ t.nav.about }}{% endblock %}
+{% block body %}
+{{ m.head(L('About', 'À propos'), L('Narrows is an independent research project by Ethan Breysse, MSc student in supply chain and procurement.', 'Narrows est un projet de recherche indépendant d’Ethan Breysse, étudiant en MSc supply chain et achats.')) }}
+<div class="card"><b>{{ L('Looking for a procurement internship from May 2027.', 'En recherche de stage en achats à partir de mai 2027.') }}</b></div>
+{{ m.slot(L('About text · to be written', 'Texte À propos · à rédiger'), 200) }}
+<p><a href="sources.html">{{ t.foot_all_sources }} →</a></p>
+{% endblock %}
