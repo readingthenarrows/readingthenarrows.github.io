@@ -24,44 +24,45 @@
       </div>
       <script type="application/json" id="map-data">{{ map_json | safe }}</script>
       <div class="legend">
-        <span><i class="dia below"></i>{{ t.state.below }}</span>
-        <span><i class="dia normal"></i>{{ t.state.normal }}</span>
-        <span><i class="dia above"></i>{{ t.state.above }}</span>
-        <span><i class="ship"></i>{{ L('1 dot ≈ 15 ships at sea, estimated from chokepoint traffic', '1 point ≈ 15 navires en mer, estimés à partir du trafic des détroits') }}</span>
-        <span><svg width="14" height="14" viewBox="14 14 172 172" aria-hidden="true"><path d="M182 100 L115 115 L100 100 L115 85 Z M100 182 L85 115 L100 100 L115 115 Z M18 100 L85 85 L100 100 L85 115 Z" fill="#16233A"/><path d="M100 18 L115 85 L100 100 L85 85 Z" fill="#C62828"/></svg>{{ L('News note', 'Fiche news') }}</span>
+        <div class="lg"><span class="lgt">{{ L('Chokepoints', 'Détroits') }}</span>
+          <span><i class="dia below"></i>{{ L('below normal', 'sous la normale') }}</span><span><i class="dia normal"></i>{{ L('normal', 'normal') }}</span><span><i class="dia above"></i>{{ L('above normal', 'au-dessus') }}</span></div>
+        <div class="lg"><span class="lgt">{{ L('Ships', 'Navires') }}</span>
+          <span><svg width="16" height="8" viewBox="0 0 16 8" aria-hidden="true"><path d="M15 4 L11 1 L1 1 L1 7 L11 7 Z" fill="#16233A"/><path d="M15 4 L11 1 L11 7 Z" fill="#C62828"/></svg>{{ L('≈ 50 ships at sea, from chokepoint traffic', '≈ 50 navires en mer, d’après le trafic des détroits') }}</span></div>
+        <div class="lg"><span class="lgt">{{ L('News', 'Actualité') }}</span>
+          <span><svg width="14" height="14" viewBox="14 14 172 172" aria-hidden="true"><path d="M182 100 L115 115 L100 100 L115 85 Z M100 182 L85 115 L100 100 L115 115 Z M18 100 L85 85 L100 100 L85 115 Z" fill="#16233A"/><path d="M100 18 L115 85 L100 100 L85 85 Z" fill="#C62828"/></svg>{{ L('news note: click to open', 'fiche news : cliquer pour l’ouvrir') }}</span></div>
       </div>
       <div id="map-detail" class="mapdetail" aria-live="polite" hidden></div>
     </div>
     {{ m.plain(L('Fewer ships than usual through the Red Sea and Hormuz, more around the Cape: carriers are still taking the long way to Europe.', 'Moins de navires que d’habitude en mer Rouge et à Ormuz, plus autour du Cap : les armateurs prennent encore le long détour vers l’Europe.') if (straits | selectattr('key','equalto','cape') | first).state == 'above' else L('Each diamond compares this week’s ships with a normal week at the same chokepoint.', 'Chaque losange compare les navires de la semaine à une semaine normale au même détroit.')) }}
 
     <section class="sec">
-      <div class="sec-h"><h2>{{ L('The six chokepoints this week', 'Les six détroits cette semaine') }}</h2><span class="label">{{ L('Strong gap = beyond 3 usual variations, marked = beyond 2', 'Écart fort = au-delà de 3 variations habituelles, marqué = au-delà de 2') }}</span></div>
-      <div class="tbox"><table class="alerts stack">
-        <thead><tr><th>{{ L('Chokepoint', 'Détroit') }}</th><th class="r">{{ L('Ships / day', 'Navires / jour') }}</th><th class="r">{{ L('Normal', 'Normale') }}</th><th class="r">{{ L('vs normal', 'vs normale') }}</th><th>{{ L('Gap', 'Écart') }}</th><th>{{ L('Since', 'Depuis') }}</th></tr></thead>
-        <tbody>
+      <div class="sec-h"><h2>{{ L('The six chokepoints compared', 'Les six détroits comparés') }}</h2><span class="label">{{ L('Ships per day against a normal week', 'Navires par jour face à une semaine normale') }}</span></div>
+      <div class="cmp">
         {% for a in alerts %}
-        <tr><td><a href="#map" data-select="{{ a.key }}"><b>{{ a.name }}</b></a><div class="label">{{ a.corridor }}</div></td>
-            <td class="r num">{{ a.n_txt }}</td><td class="r num muted">{{ a.normal_txt }}</td>
-            <td class="r"><span class="st {{ a.state }}">{{ icon[a.state] }} {{ a.gap_txt }}</span></td>
-            <td><span class="lvl {{ a.state }} {{ a.level }}">{{ a.level_txt }}</span></td>
-            <td class="num">{{ a.since }}</td></tr>
+        <a class="cmprow" href="#map" data-select="{{ a.key }}">
+          <span class="cn"><b>{{ a.name }}</b><span class="label">{{ a.corridor }}</span></span>
+          <span class="cv num">{{ a.n_txt }}<small>{{ L('/day', '/jour') }}</small></span>
+          <span class="dbar" aria-hidden="true"><i class="mid"></i><i class="b {{ a.state }}" style="{% if a.gap < 0 %}right:50%{% else %}left:50%{% endif %};width:{{ [a.gap|abs, 100]|min / 2 }}%"></i></span>
+          <span class="cg"><span class="st {{ a.state }}">{{ icon[a.state] }} {{ a.gap_txt }}</span></span>
+          <span class="cl"><span class="lvl {{ a.state }} {{ a.level }}">{{ a.level_txt }}</span>{% if a.since != '—' %}<span class="label">{{ L('since', 'depuis') }} {{ a.since }}</span>{% endif %}</span>
+        </a>
         {% endfor %}
-        </tbody></table></div>
-      <p class="label" style="margin:0">IMF PortWatch · {{ L('7-day mean, week ', 'moyenne 7 jours, semaine ') }}{{ traffic_week }} · {{ L('Normal = same week in 2019 and 2023', 'Normale = même semaine en 2019 et 2023') }}</p>
+        <div class="cmpaxis" aria-hidden="true"><span></span><span></span><span class="ax"><span>−100 %</span><span>0</span><span>+100 %</span></span><span></span><span></span></div>
+      </div>
     </section>
   </div>
 
   <aside>
     <div class="card">
-      <div class="sec-h"><h2>{{ L('Corridors', 'Corridors') }}</h2><a class="label" href="data.html">{{ t.nav.data }} →</a></div>
+      <div class="sec-h"><h2>{{ L('The three routes to Europe', 'Les trois routes vers l’Europe') }}</h2><a class="label" href="data.html">{{ t.nav.data }} →</a></div>
       {% for c in corridors %}
       <a class="corr" href="data.html">
         <span class="light {{ c.state }}" aria-hidden="true"></span>
-        <span class="cbody"><b>{{ c.name }}</b><span class="label">{{ c.role }}</span>
+        <span class="cbody"><b>{{ c.name }}</b><span class="role">{{ c.role }}</span>
           <span class="cline"><span class="st {{ c.state }}">{{ icon[c.state] }} {{ c.driver }} {{ c.gap_txt }}</span><span class="lvl {{ c.state }} {{ c.level }}">{{ c.level_txt }}</span></span></span>
       </a>
       {% endfor %}
-      <p class="label" style="margin:0">{{ L('A corridor shows its chokepoint furthest from normal. Malacca, the common entry, is left out.', 'Un corridor affiche son détroit le plus éloigné de la normale. Malacca, l’entrée commune, n’est pas comptée.') }}</p>
+      <p class="note">{{ L('A route is the full trip from an Asian to a European port. Each route shows its chokepoint furthest from normal.', 'Une route, c’est le trajet complet d’un port d’Asie à un port d’Europe. Chaque route affiche son détroit le plus éloigné de la normale.') }}</p>
     </div>
 
     <div class="card">

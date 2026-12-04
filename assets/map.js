@@ -23,9 +23,9 @@
 
     // Main container lanes (lon, lat), following the usual routes and traffic separation schemes
     const TRUNK = [[121.9, 30.9], [122.7, 29.3], [121.2, 25.4], [118.4, 22.3], [115.2, 19.4], [111.6, 14.6], [109.9, 10.6], [106.9, 6.6], [104.7, 2.3], [104.1, 1.25], [103.4, 1.12], [102.2, 2.1], [100.9, 2.75], [99.5, 3.95], [97.9, 5.25], [95.6, 6.1], [91, 5.95], [84, 5.6], [80.6, 5.6]];
-    const SUEZ = [[80.6, 5.6], [76, 7.1], [70, 10], [62, 12.7], [54, 13.3], [48.5, 12.4], [45, 11.95], [43.45, 12.6], [42.5, 14.4], [40.4, 17.8], [38, 21.4], [35.6, 25.3], [33.9, 27.7], [32.55, 29.95], [32.33, 30.6], [32.35, 31.45], [29.6, 32.7], [26, 33.6], [22, 34.4], [18, 35.7], [14.8, 36.5], [12, 37.3], [9.5, 37.6], [5, 37.5], [0, 36.6], [-3.5, 36.05], [-5.6, 35.95], [-7.6, 36.2], [-9.4, 37], [-9.95, 38.8], [-9.9, 42.9], [-6.8, 46.9], [-5.4, 48.6], [-2, 49.9], [1.4, 50.95], [3.1, 51.6], [4.05, 51.95]];
+    const SUEZ = [[80.6, 5.6], [76, 7.1], [70, 10], [62, 12.7], [54, 13.3], [48.5, 12.4], [45, 11.95], [43.45, 12.6], [42.5, 14.4], [40.4, 17.8], [38, 21.4], [35.6, 25.3], [33.9, 27.7], [32.56, 29.93], [32.36, 30.35], [32.3, 30.6], [32.33, 30.9], [32.31, 31.3], [32.3, 31.55], [29.6, 32.7], [26, 33.6], [22, 34.4], [18, 35.7], [14.8, 36.5], [12, 37.3], [9.5, 37.6], [5, 37.5], [0, 36.6], [-3.5, 36.05], [-5.6, 35.95], [-7.6, 36.2], [-9.4, 37], [-9.95, 38.8], [-9.9, 42.9], [-6.8, 46.9], [-5.4, 48.6], [-2, 49.9], [1.4, 50.95], [3.1, 51.6], [4.05, 51.95]];
     const GENOA = [[12, 37.3], [11.5, 38.7], [10.6, 40.8], [9.85, 42.9], [8.93, 44.35]];
-    const CAPE = [[80.6, 5.6], [74, 0], [66, -9], [57, -19], [50, -27.5], [44.5, -31], [36, -34.2], [28, -35.3], [20, -35.7], [18.4, -34.95], [16.6, -33], [13.8, -28], [11.4, -20], [8.4, -12], [4, -3.4], [-1, 1.4], [-8.5, 3.2], [-15, 8.6], [-18.1, 13.4], [-18.8, 18.5], [-18.4, 23.2], [-16.2, 27.3], [-12.6, 32.4], [-10.2, 36.1], [-9.4, 37]];
+    const CAPE = [[80.6, 5.6], [74, 0], [66, -9], [57, -19], [50, -27.5], [44.5, -31], [36, -34.2], [28, -35.0], [20, -35.15], [18.55, -34.55], [17.6, -33.6], [16.3, -32], [13.8, -28], [11.4, -20], [8.4, -12], [4, -3.4], [-1, 1.4], [-8.5, 3.2], [-15, 8.6], [-18.1, 13.4], [-18.8, 18.5], [-18.4, 23.2], [-16.2, 27.3], [-12.6, 32.4], [-10.2, 36.1], [-9.4, 37]];
     const GULF = [[68, 11], [62.4, 17.6], [59.9, 22.4], [57.7, 24.9], [56.45, 26.5], [55.2, 26.45], [53.2, 26.9], [51.3, 27.2]];
 
     const S = Object.fromEntries(D.straits.map((s) => [s.key, s]));
@@ -90,6 +90,7 @@
           });
         }
         s += `<path d="${rings(base.lakes, true)}" fill="${C.sea}" stroke="${C.coast}" stroke-width=".5"/>`;
+        s += `<path d="${rings([[[32.3, 31.32], [32.33, 30.9], [32.3, 30.6], [32.36, 30.35], [32.56, 29.93]]], false)}" fill="none" stroke="${C.sea}" stroke-width="${zoomed ? 3.5 : 2}" stroke-linecap="round"/>`;
         s += `<path d="${rings(base.borders, false)}" fill="none" stroke="${C.border}" stroke-width=".8" stroke-dasharray="${zoomed ? '' : ''}"/>`;
       }
       for (let lon = -20; lon <= 140; lon += 20) { const a = P(lon, 0); s += `<line x1="${f(a[0])}" y1="0" x2="${f(a[0])}" y2="${H}" stroke="${C.ink}" stroke-opacity=".05"/>`; }
@@ -152,7 +153,6 @@
       const lat = (2 * Math.atan(Math.exp(cy / k0 * -1)) - Math.PI / 2) / R;
       const kmPerPx = EARTH * Math.cos(lat * R) / (k0 * z), km = nice(kmPerPx * (small ? 70 : 110)), px = km / kmPerPx;
       s += `<g font-family="Geist Mono, monospace" font-size="10" fill="${C.sec}"><rect x="10" y="${H - 30}" width="${f(px + 16)}" height="22" fill="${C.card}" fill-opacity=".85"/><path d="M18 ${H - 14}v-4M${f(18 + px)} ${H - 14}v-4M18 ${H - 14}H${f(18 + px)}" stroke="${C.ink}" stroke-width="1.2" fill="none"/><text x="18" y="${H - 20}">${km.toLocaleString(D.lang)} km</text></g>`;
-      s += `<text x="${W - 8}" y="${H - 8}" text-anchor="end" font-family="Geist Mono, monospace" font-size="9" fill="${C.sec}" fill-opacity=".8">Natural Earth · IMF PortWatch</text>`;
       s += `</svg>`;
       top.innerHTML = s;
       const keepIn = (t) => {
@@ -207,7 +207,7 @@
       const h = st.hist || [], w = h.length ? h[h.length - 1].w : '';
       const plain = D.txt.plain.replace('{name}', st.name).replace('{n}', st.n_txt).replace('{w}', w).replace('{gap}', st.gap);
       panel.innerHTML = `<div class="dhead"><div class="dt"><span class="label">${esc(st.corridor)}</span><h3>${esc(st.name)}</h3></div>
-        <div class="dtags"><span class="st ${st.state}">${icon} ${esc(st.state_txt)}</span><span class="lvl ${st.level}">${esc(st.level_txt)}</span></div></div>
+        <div class="dtags"><span class="st ${st.state}">${icon} ${esc(st.state_txt)}</span><span class="lvl ${st.state} ${st.level}">${esc(st.level_txt)}</span></div></div>
         <div class="dbody"><div class="dkpis">
           <div class="kpi"><span class="label">${esc(D.txt.kpi_ships)}</span><span class="v">${esc(st.n_txt)}</span></div>
           <div class="kpi"><span class="label">${esc(D.txt.kpi_gap)}</span><span class="v c ${st.state}">${esc(st.gap)}</span></div>
@@ -217,15 +217,14 @@
           <div class="kpi"><span class="label">${esc(D.txt.kpi_yr)}</span><span class="v sm">${esc(st.yr)}</span></div>
         </div>
         <div class="dhist"><div class="dhl"><span class="label">${esc(D.txt.hist)}</span><span class="label"><i class="k1"></i>${esc(D.txt.hist_leg)}<i class="k2"></i>${esc(D.txt.hist_norm)}</span></div><div class="sparkbox"></div></div></div>
-        <div class="plain"><span class="lbl">${esc(D.txt.plain_lbl)}</span><p>${esc(plain)}</p></div>
-        <p class="label" style="margin:0">${esc(D.txt.src)} · ${esc(D.week)} ${esc(w)}</p>`;
+        <div class="plain"><span class="lbl">${esc(D.txt.plain_lbl)}</span><p>${esc(plain)}</p></div>`;
       panel.hidden = false; fillSpark(h);
     }
     function showNote(i) {
       const n = D.notes[i]; if (!panel || !n) return;
       const st = S[n.strait] || {};
       if (D.compact) {
-        panel.innerHTML = `<div class="dhist"><div class="dhl"><span class="label">${esc(n.chart_lbl)}</span><span class="label"><i class="k1"></i>${esc(D.txt.hist_leg)}<i class="k2"></i>${esc(n.chart_norm)}</span></div><div class="sparkbox"></div></div><p class="label" style="margin:0">IMF PortWatch · ${esc(D.txt.mark)}</p>`;
+        panel.innerHTML = `<div class="dhist"><div class="dhl"><span class="label">${esc(n.chart_lbl)}</span><span class="label"><i class="k1"></i>${esc(D.txt.hist_leg)}<i class="k2"></i>${esc(n.chart_norm)}</span></div><div class="sparkbox"></div></div><p class="label" style="margin:0">${esc(D.txt.mark)}</p>`;
         panel.hidden = false; fillSpark(n.hist || st.hist, n.date); return;
       }
       panel.innerHTML = `<div class="dhead"><div class="dt"><span class="label">${esc(n.date_txt)} · ${esc(n.corridor)} · ${esc(n.type)}</span><h3>${esc(n.title)}</h3></div>
@@ -316,7 +315,7 @@
 
     // ---- moving ships: flows estimated from chokepoint traffic (ships/day × voyage time at 16 knots)
     const cvs = document.getElementById('map-ships'), ctx2 = cvs && cvs.getContext('2d');
-    const KM_DAY = 711, SHIPS_PER_DOT = 15, SEC_PER_DAY = 0.55;
+    const KM_DAY = 711, SHIPS_PER_DOT = 50, SEC_PER_DAY = 2.4;
     const hav = (a, b) => { const p1 = a[1] * R, p2 = b[1] * R, dl = (b[0] - a[0]) * R, dp = p2 - p1; return 2 * EARTH * Math.asin(Math.sqrt(Math.sin(dp / 2) ** 2 + Math.cos(p1) * Math.cos(p2) * Math.sin(dl / 2) ** 2)); };
     const geoLen = (ll) => ll.slice(1).reduce((t, q, i) => t + hav(ll[i], q), 0);
     const flowOf = { trunk: () => (S.suez?.n || 0) + (S.cape?.n || 0), suez: () => S.suez?.n || 0, genoa: () => 0.3 * (S.suez?.n || 0), cape: () => S.cape?.n || 0, gulf: () => S.hormuz?.n || 0 };
@@ -349,16 +348,22 @@
     let visibleNow = true, t0 = performance.now();
     function drawShips(now) {
       if (!ctx2 || !LANES[0].pts) return;
-      const days = still ? 0 : (now - t0) / 1000 / SEC_PER_DAY, r = W < 560 ? 1.3 : 1.7;
-      ctx2.clearRect(0, 0, W, H); ctx2.fillStyle = 'rgba(22,35,58,.82)';
+      const days = still ? 0 : (now - t0) / 1000 / SEC_PER_DAY, len = W < 560 ? 10 : 13, wid = W < 560 ? 3.2 : 4.2;
+      ctx2.clearRect(0, 0, W, H);
       LANES.forEach((L) => {
         const step = days * KM_DAY / L.km;
         L.ships.forEach((sh) => {
           let fr = (sh.o + step) % 1; if (sh.dir < 0) fr = 1 - fr;
-          const [x, y, dx, dy] = at(L, fr), off = 1.9 * sh.dir;
+          const [x, y, dx, dy] = at(L, fr), off = 3.6 * sh.dir;
           const px = x - dy * off, py = y + dx * off;
-          if (px < -4 || py < -4 || px > W + 4 || py > H + 4) return;
-          ctx2.beginPath(); ctx2.arc(px, py, r, 0, 6.2832); ctx2.fill();
+          if (px < -10 || py < -10 || px > W + 10 || py > H + 10) return;
+          ctx2.save(); ctx2.translate(px, py); ctx2.rotate(Math.atan2(dy * sh.dir, dx * sh.dir));
+          const h = len / 2, w = wid / 2;
+          ctx2.beginPath(); ctx2.moveTo(h, 0); ctx2.lineTo(h - 3, -w); ctx2.lineTo(-h, -w); ctx2.lineTo(-h, w); ctx2.lineTo(h - 3, w); ctx2.closePath();
+          ctx2.fillStyle = '#16233A'; ctx2.fill(); ctx2.lineWidth = 1; ctx2.strokeStyle = 'rgba(255,255,255,.85)'; ctx2.stroke();
+          ctx2.beginPath(); ctx2.moveTo(h, 0); ctx2.lineTo(h - 3, -w); ctx2.lineTo(h - 3, w); ctx2.closePath(); ctx2.fillStyle = '#C62828'; ctx2.fill();
+          ctx2.fillStyle = '#F1ECE3'; ctx2.fillRect(-h + 1.2, -w + 0.9, 1.6, wid - 1.8);
+          ctx2.restore();
         });
       });
     }

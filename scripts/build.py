@@ -47,8 +47,8 @@ T = {
         "straits": {"malacca": "Malacca", "hormuz": "Hormuz", "bab_el_mandeb": "Bab el-Mandeb",
                     "suez": "Suez", "cape": "Cape", "gibraltar": "Gibraltar"},
         "series": {"ec": "EC futures", "brent": "Brent", "maersk": "Maersk", "hapag": "Hapag-Lloyd"},
-        "corridors": {"red_sea_suez": "Red Sea–Suez", "cape": "Cape of Good Hope", "gulf_hormuz": "Gulf–Hormuz"},
-        "corridor_role": {"red_sea_suez": "Direct route", "cape": "Detour around Africa", "gulf_hormuz": "Oil and gas"},
+        "corridors": {"red_sea_suez": "Suez route", "cape": "Cape route", "gulf_hormuz": "Gulf route"},
+        "corridor_role": {"red_sea_suez": "The shortest way, through the Red Sea and the Suez Canal", "cape": "The detour around Africa, 10 to 14 days longer", "gulf_hormuz": "Oil and gas from the Gulf, through Hormuz"},
         "state": {"below": "Below normal", "normal": "Normal", "above": "Above normal"},
         "level": {"red": "Strong gap", "orange": "Marked gap", "green": "Usual range"},
         "since_week": "since week",
@@ -80,8 +80,8 @@ T = {
         "straits": {"malacca": "Malacca", "hormuz": "Ormuz", "bab_el_mandeb": "Bab el-Mandeb",
                     "suez": "Suez", "cape": "Cap", "gibraltar": "Gibraltar"},
         "series": {"ec": "Futures EC", "brent": "Brent", "maersk": "Maersk", "hapag": "Hapag-Lloyd"},
-        "corridors": {"red_sea_suez": "Mer Rouge–Suez", "cape": "Cap de Bonne-Espérance", "gulf_hormuz": "Golfe–Ormuz"},
-        "corridor_role": {"red_sea_suez": "Route directe", "cape": "Contournement de l'Afrique", "gulf_hormuz": "Pétrole et gaz"},
+        "corridors": {"red_sea_suez": "Route de Suez", "cape": "Route du Cap", "gulf_hormuz": "Route du Golfe"},
+        "corridor_role": {"red_sea_suez": "La plus courte, par la mer Rouge et le canal de Suez", "cape": "Le détour par l'Afrique, 10 à 14 jours de plus", "gulf_hormuz": "Le pétrole et le gaz du Golfe, par Ormuz"},
         "state": {"below": "Sous la normale", "normal": "Normal", "above": "Au-dessus de la normale"},
         "level": {"red": "Écart fort", "orange": "Écart marqué", "green": "Écart habituel"},
         "since_week": "depuis la semaine",
@@ -108,15 +108,15 @@ CORRIDORS = {"red_sea_suez": ["bab_el_mandeb", "suez", "gibraltar"], "cape": ["c
 SEVERITY = {"green": 0, "orange": 1, "red": 2}
 # Map positions (lon, lat) and label placement (dx, dy, anchor) in screen pixels
 GEO = {"malacca": (100.9, 2.75, -16, 26, "end"), "hormuz": (56.45, 26.5, 16, -16, "start"),
-       "bab_el_mandeb": (43.45, 12.6, -16, 24, "end"), "suez": (32.33, 30.6, -18, -16, "end"),
-       "cape": (18.4, -34.95, -16, 22, "end"), "gibraltar": (-5.6, 35.95, -16, 24, "end")}
+       "bab_el_mandeb": (43.45, 12.6, -16, 24, "end"), "suez": (32.32, 30.55, -18, -16, "end"),
+       "cape": (18.47, -34.42, -16, 22, "end"), "gibraltar": (-5.6, 35.95, -16, 24, "end")}
 PORTS = [  # name, lon, lat, min zoom (None = always), label side, dy
     ("Shanghai", 121.5, 31.23, None, "r", 0), ("Singapore", 103.82, 1.27, None, "r", 12), ("Rotterdam", 4.05, 51.95, None, "l", -4),
     ("Genoa|Gênes", 8.93, 44.41, None, "r", -2), ("Ningbo", 121.85, 29.87, 2.2, "r", 8), ("Shenzhen", 114.05, 22.5, 1.7, "l", 0),
     ("Colombo", 79.85, 6.94, 1.7, "l", 0), ("Jeddah|Djeddah", 39.17, 21.48, 2.0, "r", 0), 
-    ("Piraeus|Le Pirée", 23.62, 37.94, 1.7, "r", 0), ("Algeciras", -5.44, 36.13, 2.4, "r", -8), ("Antwerp|Anvers", 4.4, 51.23, 2.0, "r", 8),
+    ("Piraeus|Le Pirée", 23.62, 37.94, 1.7, "r", 0), ("Antwerp|Anvers", 4.4, 51.23, 2.0, "r", 8),
     ("Hamburg|Hambourg", 9.97, 53.55, 1.7, "r", 0), ("Felixstowe", 1.35, 51.96, 2.4, "l", -8), ("Jebel Ali", 55.03, 25.01, 2.4, "l", 10),
-    ("Durban", 31.03, -29.87, 2.4, "r", 0), ("Tanger Med", -5.5, 35.88, 3.2, "l", 12),
+    ("Durban", 31.03, -29.87, 2.4, "r", 0),
 ]
 
 
@@ -258,8 +258,8 @@ def alert_view(d: dict, rows: list[dict], lang: str) -> list[dict]:
         state = traffic_state(s["gap_pct"], s["level"])
         ck = CORRIDOR_OF.get(k)
         out.append({"key": k, "name": t["straits"][k], "state": state, "gap_txt": fmt_pct(s["gap_pct"], lang, 0),
-                    "n_txt": fmt_num(s["n_total"], lang, 1), "normal_txt": fmt_num(s["normal"], lang, 1),
-                    "corridor": t["corridors"][ck] if ck else L_(lang, "Common entry", "Entrée commune"),
+                    "n_txt": fmt_num(s["n_total"], lang, 1), "normal_txt": fmt_num(s["normal"], lang, 1), "gap": s["gap_pct"],
+                    "corridor": t["corridors"][ck] if ck else L_(lang, "All routes", "Toutes les routes"),
                     "level": s["level"], "level_txt": t["level"][s["level"]], "level_short": t["level_short"][s["level"]],
                     "since": (lambda dd: f"{t['months'][dd.month - 1]} {dd.year}" if dd else "\u2014")(streak_start(rows, k)),
                     "sev": (SEVERITY[s["level"]], abs(s["gap_pct"]))})
@@ -285,7 +285,7 @@ def map_payload(d: dict, lang: str, rows: list[dict] | None = None) -> dict:
         pts.append({"key": k, "name": t["straits"][k], "lon": lon, "lat": lat, "dx": dx, "dy": dy, "anchor": anchor,
                     "n": s["n_total"], "normal": s["normal"], "state": state, "signal": s["level"] != "green",
                     "level": s["level"], "level_txt": t["level"][s["level"]], "state_txt": t["state"][state],
-                    "corridor": t["corridors"].get(CORRIDOR_OF[k]) if CORRIDOR_OF[k] else L_(lang, "Common entry to all three corridors", "Entrée commune aux trois corridors"),
+                    "corridor": t["corridors"].get(CORRIDOR_OF[k]) if CORRIDOR_OF[k] else L_(lang, "All routes", "Toutes les routes"),
                     "gap": fmt_pct(s["gap_pct"], lang, 0), "n_txt": fmt_num(s["n_total"], lang, 1),
                     "normal_txt": fmt_num(s["normal"], lang, 1), "box_txt": fmt_num(s["n_container"], lang, 1),
                     "wk": opt(s.get("gap_prev_week_pct")), "yr": opt(s.get("gap_prev_year_pct")),
