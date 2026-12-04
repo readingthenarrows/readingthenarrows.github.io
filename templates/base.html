@@ -28,14 +28,14 @@
 
 <header class="site-head">
   <div class="wrap hbar">
-    <a class="logo" href="index.html" aria-label="Narrows, {{ t.nav.map }}">
+    <a class="logo" href="{{ up }}index.html" aria-label="Narrows, {{ t.nav.map }}">
       <svg width="34" height="34" viewBox="14 14 172 172" aria-hidden="true" style="color:#16233A">{{ rose }}</svg>
       <span class="w"><b>Narrows</b><small>READING THE CHOKEPOINTS</small></span>
     </a>
     {% set navlinks %}
-      {% for k in ['map', 'data', 'outlook', 'glossary'] %}<a href="{{ files[k] }}"{% if page == k %} aria-current="page"{% endif %}>{{ t.nav[k] }}</a>{% endfor %}
-      <a class="sub" href="method.html"{% if page == 'method' %} aria-current="page"{% endif %}>{{ t.nav.method }}</a>
-      <a class="sub" href="about.html"{% if page in ['about', 'sources'] %} aria-current="page"{% endif %}>{{ t.nav.about }}</a>
+      {% for k in ['map', 'data', 'outlook', 'glossary'] %}<a href="{{ up }}{{ files[k] }}"{% if page == k or (k == 'map' and page == 'notes') %} aria-current="page"{% endif %}>{{ t.nav[k] }}</a>{% endfor %}
+      <a class="sub" href="{{ up }}method.html"{% if page == 'method' %} aria-current="page"{% endif %}>{{ t.nav.method }}</a>
+      <a class="sub" href="{{ up }}about.html"{% if page in ['about', 'sources'] %} aria-current="page"{% endif %}>{{ t.nav.about }}</a>
     {% endset %}
     <nav class="nav navwrap" aria-label="{{ L('Main', 'Principal') }}">{{ navlinks }}</nav>
     <div class="hright">
@@ -62,7 +62,7 @@
     <div>
       <h3>{{ t.foot_sources }}</h3>
       <p>{{ t.foot_sources_txt }}</p>
-      <p><a href="sources.html">{{ t.foot_all_sources }} →</a></p>
+      <p><a href="{{ up }}sources.html">{{ t.foot_all_sources }} →</a></p>
     </div>
     <div>
       <h3>{{ t.foot_notice }}</h3>

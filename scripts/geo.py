@@ -14,7 +14,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 BOX = (-32.0, -52.0, 152.0, 68.0)  # west, south, east, north (a margin around the visible window)
-TOL = 0.035  # degrees, Douglas–Peucker tolerance
+TOL = 0.015  # degrees, Douglas–Peucker tolerance (overview)
+TOL_DETAIL = 0.003  # 1:10m detail around each chokepoint
 MIN_AREA = 0.04  # square degrees: drop specks
 
 
@@ -96,26 +97,26 @@ def area(r: list) -> float:
     return abs(sum(r[i - 1][0] * r[i][1] - r[i][0] * r[i - 1][1] for i in range(len(r)))) / 2
 
 
-def rnd(r: list) -> list:
+def rnd(r: list, nd: int = 2) -> list:
     out = []
     for x, y in r:
-        q = [round(x, 2), round(y, 2)]
+        q = [round(x, nd), round(y, nd)]
         if not out or q != out[-1]:
             out.append(q)
     return out
 
 
-def polygons(path: Path, min_area: float) -> list:
+def polygons(path: Path, min_area: float, box: tuple = BOX, tol: float = TOL) -> list:
     rings = []
     for f in json.loads(path.read_text())["features"]:
         g = f["geometry"]
         polys = g["coordinates"] if g["type"] == "MultiPolygon" else [g["coordinates"]]
         for poly in polys:
             for ring in poly[:1]:  # outer rings only; holes are lakes, drawn separately
-                c = clip_ring([tuple(p[:2]) for p in ring], BOX)
+                c = clip_ring([tuple(p[:2]) for p in ring], box)
                 if len(c) < 4 or area(c) < min_area:
                     continue
-                r = rnd(dp_ring(c, TOL))
+                r = rnd(dp_ring(c, tol), 3 if tol < TOL else 2)
                 if len(r) >= 4:
                     rings.append(r)
     return rings
@@ -142,6 +143,18 @@ if __name__ == "__main__":
             "land": polygons(a.ne / "ne_50m_land.geojson", MIN_AREA),
             "lakes": polygons(a.ne / "ne_50m_lakes.geojson", 0.6),
             "borders": lines(a.ne / "ne_50m_admin_0_boundary_lines_land.geojson")}
+    # 1:10m detail around each chokepoint and the main ports (drawn when the map is zoomed in)
+    zones = {"red_sea": (29.5, 10.5, 46.5, 32.5), "hormuz": (50.5, 22.5, 60.5, 29.5), "malacca": (94, -2.5, 106.5, 8.5),
+             "gibraltar": (-10.5, 33.5, -0.5, 39.5), "cape": (13.5, -36.5, 25.5, -29.5), "north_sea": (-6.5, 48, 10.5, 55.5)}
+    detail = {"source": data["source"].replace("1:50m", "1:10m"), "zones": []}
+    for name, (w, s_, e, n) in zones.items():
+        pad = (w - .6, s_ - .6, e + .6, n + .6)
+        land = polygons(a.ne / "ne_10m_land.geojson", 0.0004, pad, TOL_DETAIL) + polygons(a.ne / "ne_10m_minor_islands.geojson", 0.0004, pad, TOL_DETAIL)
+        detail["zones"].append({"name": name, "box": [w, s_, e, n], "land": land})
+    dout = ROOT / "assets" / "geo" / "detail.json"
+    dout.parent.mkdir(parents=True, exist_ok=True)
+    dout.write_text(json.dumps(detail, separators=(",", ":")))
+    print(f"{dout.name}: {sum(len(z['land']) for z in detail['zones'])} rings, {dout.stat().st_size // 1024} KB")
     out = ROOT / "assets" / "geo" / "basemap.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(data, separators=(",", ":")))

@@ -100,15 +100,24 @@ PAGES = [  # key, file, template
     ("method", "method.html", "method.html"),
     ("about", "about.html", "about.html"),
     ("sources", "sources.html", "sources.html"),
+    ("notes", "notes.html", "notes.html"),
 ]
 STRAIT_ORDER = ["suez", "bab_el_mandeb", "hormuz", "cape", "malacca", "gibraltar"]
 # Corridors (note de cadrage): Malacca is the common entry and never sets a corridor's light.
 CORRIDORS = {"red_sea_suez": ["bab_el_mandeb", "suez", "gibraltar"], "cape": ["cape"], "gulf_hormuz": ["hormuz"]}
 SEVERITY = {"green": 0, "orange": 1, "red": 2}
 # Map positions (lon, lat) and label placement (dx, dy, anchor) in screen pixels
-GEO = {"malacca": (100.3, 3.2, -12, 22, "end"), "hormuz": (56.4, 26.5, 12, -10, "start"),
-       "bab_el_mandeb": (43.4, 12.6, 12, 16, "start"), "suez": (32.4, 30.3, -12, -12, "end"),
-       "cape": (18.6, -34.8, 12, 18, "start"), "gibraltar": (-5.6, 35.95, -12, 22, "end")}
+GEO = {"malacca": (100.9, 2.75, -16, 26, "end"), "hormuz": (56.45, 26.5, 16, -16, "start"),
+       "bab_el_mandeb": (43.45, 12.6, -16, 24, "end"), "suez": (32.33, 30.6, -18, -16, "end"),
+       "cape": (18.4, -34.95, -16, 22, "end"), "gibraltar": (-5.6, 35.95, -16, 24, "end")}
+PORTS = [  # name, lon, lat, min zoom (None = always), label side, dy
+    ("Shanghai", 121.5, 31.23, None, "r", 0), ("Singapore", 103.82, 1.27, None, "r", 12), ("Rotterdam", 4.05, 51.95, None, "l", -4),
+    ("Genoa|Gênes", 8.93, 44.41, None, "r", -2), ("Ningbo", 121.85, 29.87, 2.2, "r", 8), ("Shenzhen", 114.05, 22.5, 1.7, "l", 0),
+    ("Colombo", 79.85, 6.94, 1.7, "l", 0), ("Jeddah|Djeddah", 39.17, 21.48, 2.0, "r", 0), 
+    ("Piraeus|Le Pirée", 23.62, 37.94, 1.7, "r", 0), ("Algeciras", -5.44, 36.13, 2.4, "r", -8), ("Antwerp|Anvers", 4.4, 51.23, 2.0, "r", 8),
+    ("Hamburg|Hambourg", 9.97, 53.55, 1.7, "r", 0), ("Felixstowe", 1.35, 51.96, 2.4, "l", -8), ("Jebel Ali", 55.03, 25.01, 2.4, "l", 10),
+    ("Durban", 31.03, -29.87, 2.4, "r", 0), ("Tanger Med", -5.5, 35.88, 3.2, "l", 12),
+]
 
 
 # ---------------------------------------------------------------- formatting
@@ -278,14 +287,15 @@ def map_payload(d: dict, lang: str, rows: list[dict] | None = None) -> dict:
                     "wk": opt(s.get("gap_prev_week_pct")), "yr": opt(s.get("gap_prev_year_pct")),
                     "hist": history(rows, k)})
     return {"straits": pts, "lang": lang,
-            "ports": [{"name": "Shanghai", "lon": 121.5, "lat": 31.2}, {"name": "Rotterdam", "lon": 4.1, "lat": 51.95},
-                      {"name": L_(lang, "Genoa", "Gênes"), "lon": 8.9, "lat": 44.4}],
-            "week": T[lang]["week"], "notes": [],
+            "ports": [{"name": (n.split("|")[1] if "|" in n and lang == "fr" else n.split("|")[0]), "lon": lo, "lat": la, "zoom": zm, "side": sd, "dy": dy}
+                      for n, lo, la, zm, sd, dy in PORTS],
+            "week": T[lang]["week"], "notes": notes_payload(lang, rows),
             "seas": [{"n": L_(lang, "INDIAN OCEAN", "OCÉAN INDIEN"), "lon": 78, "lat": -18}, {"n": L_(lang, "ATLANTIC", "ATLANTIQUE"), "lon": -13.5, "lat": 47.2},
                      {"n": L_(lang, "MEDITERRANEAN", "MÉDITERRANÉE"), "lon": 18.5, "lat": 34.2, "zoom": 1.6}, {"n": L_(lang, "ARABIAN SEA", "MER D'ARABIE"), "lon": 64, "lat": 7.5, "zoom": 1.6},
                      {"n": L_(lang, "BAY OF BENGAL", "GOLFE DU BENGALE"), "lon": 88.5, "lat": 15, "zoom": 1.6}, {"n": L_(lang, "SOUTH CHINA SEA", "MER DE CHINE MÉR."), "lon": 113, "lat": 12.5, "zoom": 1.6},
-                     {"n": L_(lang, "RED SEA", "MER ROUGE"), "lon": 38.2, "lat": 21.5, "small": True}],
-            "views": {"all": [-22, -41, 136, 58], "red_sea_suez": [24, 8, 52, 34], "gulf_hormuz": [46, 20, 64, 31], "cape": [5, -40, 40, -18]},
+                     {"n": L_(lang, "PERSIAN GULF", "GOLFE PERSIQUE"), "lon": 51.8, "lat": 27.4, "zoom": 2.5, "rot": -28},
+                     {"n": L_(lang, "GULF OF ADEN", "GOLFE D'ADEN"), "lon": 48, "lat": 12.9, "zoom": 2.6}],
+            "views": {"all": [-22, -41, 136, 58], "phone": [-12, -38, 106, 54], "red_sea_suez": [24, 8, 52, 34], "gulf_hormuz": [46, 20, 64, 31], "cape": [5, -40, 40, -18]},
             "txt": {"ships": L_(lang, "ships/day", "navires/jour"), "vs": L_(lang, "vs normal", "vs normale"),
                     "kpi_ships": L_(lang, "Ships / day", "Navires / jour"), "kpi_normal": L_(lang, "Normal week", "Semaine normale"),
                     "kpi_gap": L_(lang, "vs normal", "vs normale"), "kpi_wk": L_(lang, "vs last week", "vs semaine préc."),
@@ -296,8 +306,50 @@ def map_payload(d: dict, lang: str, rows: list[dict] | None = None) -> dict:
                     "plain": L_(lang, "{name} saw {n} ships a day in week {w}, {gap} against a normal week.", "{name} a vu passer {n} navires par jour en semaine {w}, soit {gap} par rapport à une semaine normale."),
                     "plain_lbl": L_(lang, "IN PLAIN WORDS", "EN CLAIR"), "close": L_(lang, "Close", "Fermer"),
                     "corridor_page": L_(lang, "Corridor data", "Données du corridor"), "src": "IMF PortWatch",
+                    "traffic_fx": L_(lang, "Effect on traffic:", "Effet sur le trafic :"), "mark": L_(lang, "the rose marks the event", "la rose marque l'événement"), "read": L_(lang, "Read the note", "Lire la fiche"),
                     "hint": L_(lang, "Click a chokepoint for its detail · drag to move · Ctrl + scroll or pinch to zoom", "Cliquer sur un détroit pour son détail · glisser pour déplacer · Ctrl + molette ou pincer pour zoomer")},
             "aria": L_(lang, "Map of the six chokepoints and the Asia–Europe lanes", "Carte des six détroits et des routes Asie–Europe")}
+
+
+NOTES_FILE = ROOT / "data" / "notes.json"
+FX = {"up": ("\u25b2", {"en": "Freight: up", "fr": "Fret : hausse"}), "down": ("\u25bc", {"en": "Freight: down", "fr": "Fret : baisse"}),
+      "flat": ("\u25cf", {"en": "Freight: stable", "fr": "Fret : stable"})}
+
+
+def load_notes() -> list[dict]:
+    if not NOTES_FILE.exists():
+        return []
+    return sorted(json.loads(NOTES_FILE.read_text(encoding="utf-8")), key=lambda n: n["date"], reverse=True)
+
+
+def note_hist(rows: list[dict], chart: dict) -> list[dict]:
+    col = "n_container" if chart.get("series") == "container" else "n_total"
+    mine = sorted((r for r in rows if r["key"] == chart["key"] and r["week_end"] >= chart["from"]), key=lambda r: r["week_end"])
+    if col == "n_container":  # no container normal in the alerts table: the line is compared with its own level before the event
+        first = mine[:4]
+        nl = sum(float(r[col]) for r in first) / max(1, len(first))
+        return [{"w": int(r["iso_week"]), "d": r["week_end"], "v": float(r[col]), "nl": round(nl, 1)} for r in mine]
+    return [{"w": int(r["iso_week"]), "d": r["week_end"], "v": float(r[col]), "nl": float(r["normal"])} for r in mine]
+
+
+def note_view(n: dict, lang: str, rows: list[dict]) -> dict:
+    t, d = T[lang], dt.date.fromisoformat(n["date"])
+    icon, fx = FX[n["freight_fx"]["dir"]]
+    series = n["chart"].get("series")
+    chart_lbl = (L_(lang, "Container ships per day · ", "Porte-conteneurs par jour · ") if series == "container" else L_(lang, "Ships per day · ", "Navires par jour · ")) + t["straits"][n["chart"]["key"]]
+    return {"id": n["id"], "url": f"notes/{n['id']}.html", "date": n["date"], "date_txt": f"{d.day} {t['months'][d.month - 1]} {d.year}",
+            "strait": n["strait"], "corridor": t["corridors"][n["corridor"]], "corridor_key": n["corridor"], "lon": n["lon"], "lat": n["lat"],
+            "type": n["type"][lang], "title": n["title"][lang], "summary": n["summary"][lang], "happened": n["happened"][lang],
+            "traffic_fx": n["traffic_fx"][lang], "fx_dir": n["freight_fx"]["dir"], "fx_txt": f"{icon} {fx[lang]}",
+            "fx_strength": n["freight_fx"]["strength"][lang], "fx_delay": n["freight_fx"]["delay"][lang], "freight_fx": n["freight_fx"][lang],
+            "goods": n["goods"][lang], "sources": n["sources"], "chart_lbl": chart_lbl,
+            "chart_norm": L_(lang, "level before", "niveau d'avant") if series == "container" else L_(lang, "normal", "normale"),
+            "sources_line": L_(lang, "Sources: ", "Sources : ") + " · ".join(src["name"] for src in n["sources"]),
+            "hist": note_hist(rows, n["chart"])}
+
+
+def notes_payload(lang: str, rows: list[dict]) -> list[dict]:
+    return [note_view(n, lang, rows) for n in load_notes()]
 
 
 def L_(lang: str, en: str, fr: str) -> str:
@@ -335,7 +387,7 @@ def build(data_dir: Path, out: Path, today: dt.date | None = None) -> None:
         ctx = {
             "lang": lang, "t": t,
             "ticker": ticker_items(d, lang),
-            "ticker_week": (f"{t['week']} {(lr.date() if lr else today).isocalendar()[1]}" + (lr.strftime(" · %H:%M UTC") if lr else "")).upper(),
+            "ticker_week": f"{t['week']} {today.isocalendar()[1]} · {fmt_date(today, lang)}".upper(),
             "next_forecast": fmt_date(next_forecast(today), lang) + (f" {next_forecast(today).year}" if next_forecast(today).year != today.year else ""),
             "traffic_week": f"{any_strait['iso_week']} ({fmt_date(week_end, lang, False)})",
             "last_update": (fmt_date(lr.date(), lang) + lr.strftime(" %H:%M UTC")) if lr else "",
@@ -345,14 +397,30 @@ def build(data_dir: Path, out: Path, today: dt.date | None = None) -> None:
             "corridors": corridor_view(d, lang),
             "alerts": alert_view(d, alert_rows, lang),
             "map_json": json.dumps(map_payload(d, lang, alert_rows), ensure_ascii=False).replace("</", "<\\/"),
+            "up": "",
             "L": (lambda en, fr, _l=lang: fr if _l == "fr" else en),
             "straits": [dict(d["straits"][k], key=k, name=t["straits"][k], state=traffic_state(d["straits"][k]["gap_pct"], d["straits"][k]["level"]),
                              gap_txt=fmt_pct(d["straits"][k]["gap_pct"], lang, 0), n_txt=fmt_num(d["straits"][k]["n_total"], lang, 1))
                         for k in STRAIT_ORDER if k in d["straits"]],
         }
+        notes = notes_payload(lang, alert_rows)
+        ctx["notes"] = notes
         for key, fname, tpl in PAGES:
             html = env.get_template(tpl).render(page=key, file=fname, **ctx)
             (base / fname).write_text(html, encoding="utf-8")
+        (base / "notes").mkdir(exist_ok=True)
+        for n in notes:
+            mp = map_payload(d, lang, alert_rows)
+            i = next(j for j, q in enumerate(mp["notes"]) if q["id"] == n["id"])
+            lon, lat = n["lon"], n["lat"]
+            mp["focus"] = [lon - 17, lat - 10, lon + 17, lat + 10]
+            mp["compact"] = True
+            mp["start"] = f"n{i}"
+            mp["up"] = "../"
+            nctx = dict(ctx, file=f"notes/{n['id']}.html", other_prefix=("../fr/" if lang == "en" else "../../"), up="../",
+                        map_json=json.dumps(mp, ensure_ascii=False).replace("</", "<\\/"))
+            html = env.get_template("note.html").render(page="map", n=n, **nctx)
+            (base / "notes" / f"{n['id']}.html").write_text(html, encoding="utf-8")
     print(f"built {len(PAGES)} pages x 2 languages into {out}")
 
 

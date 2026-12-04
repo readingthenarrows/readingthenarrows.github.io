@@ -56,17 +56,23 @@
       {% for c in corridors %}
       <a class="corr" href="data.html">
         <span class="light {{ c.state }} {{ c.level }}" aria-hidden="true"></span>
-        <span class="cbody"><b>{{ c.name }}</b><span class="label">{{ c.role }} · {{ c.straits }}</span>
-          <span class="st {{ c.state }}">{{ icon[c.state] }} {{ c.state_txt }} · {{ c.driver }} {{ c.gap_txt }}</span></span>
-        <span class="lvl {{ c.level }}">{{ c.level_txt }}</span>
+        <span class="cbody"><b>{{ c.name }}</b><span class="label">{{ c.role }}</span>
+          <span class="cline"><span class="st {{ c.state }}">{{ icon[c.state] }} {{ c.driver }} {{ c.gap_txt }}</span><span class="lvl {{ c.level }}">{{ c.level_txt }}</span></span></span>
       </a>
       {% endfor %}
       <p class="label" style="margin:0">{{ L('A corridor takes the colour of its most alerted chokepoint. Malacca, the common entry, is left out.', 'Un corridor prend la couleur de son détroit le plus en alerte. Malacca, l’entrée commune, n’est pas comptée.') }}</p>
     </div>
 
     <div class="card">
-      <div class="sec-h"><h2>{{ L('News notes', 'Fiches news') }}</h2><a class="label" href="#">{{ L('All notes', 'Toutes les fiches') }} →</a></div>
-      <p style="margin:0;color:var(--sea-text);font-size:14px">{{ L('The first notes arrive with the launch. Each one will show here and as a rose on the map; click to read what happened, what it did to traffic and what to expect for freight.', 'Les premières fiches arrivent avec le lancement. Chacune apparaîtra ici et comme une rose sur la carte ; un clic pour lire ce qui s’est passé, l’effet sur le trafic et l’effet attendu sur le fret.') }}</p>
+      <div class="sec-h"><h2>{{ L('News notes', 'Fiches news') }}</h2><a class="label" href="notes.html">{{ L('All notes', 'Toutes les fiches') }} →</a></div>
+      {% for n in notes %}
+      <a class="nrow" href="#map" data-select="n{{ loop.index0 }}">
+        <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="#fff" stroke="#16233A"/><g transform="translate(13 13) scale(.105) translate(-100 -100)"><path d="M182 100 L115 115 L100 100 L115 85 Z M100 182 L85 115 L100 100 L115 115 Z M18 100 L85 85 L100 100 L85 115 Z" fill="#16233A"/><path d="M100 18 L115 85 L100 100 L85 85 Z" fill="#C62828"/></g></svg>
+        <span class="nb"><span class="label">{{ n.date_txt }} · {{ n.corridor }}</span><b>{{ n.title }}</b><span class="fx {{ n.fx_dir }}">{{ n.fx_txt }}</span></span>
+      </a>
+      {% else %}
+      <p style="margin:0;color:var(--sea-text);font-size:14px">{{ L('No note yet.', 'Pas encore de fiche.') }}</p>
+      {% endfor %}
     </div>
 
     <div class="card">

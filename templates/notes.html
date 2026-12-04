@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% import "_macros.html" as m with context %}
+{% block title %}{{ L('News notes', 'Fiches news') }}{% endblock %}
+{% block body %}
+{{ m.head(L('News notes', 'Fiches news'), L('One note per alert and for each major event: what happened, what it did to traffic, what to expect for freight.', 'Une fiche par alerte et par événement majeur : ce qui s’est passé, l’effet sur le trafic, l’effet attendu sur le fret.'), '<span class="tag">' ~ notes|length ~ ' ' ~ L('notes', 'fiches') ~ '</span>') }}
+<div class="tbox"><table class="stack">
+  <thead><tr><th>{{ L('Date', 'Date') }}</th><th>{{ L('Note', 'Fiche') }}</th><th>{{ L('Corridor', 'Corridor') }}</th><th>{{ L('Type', 'Type') }}</th><th>{{ L('Freight', 'Fret') }}</th></tr></thead>
+  <tbody>
+  {% for n in notes %}
+  <tr><td class="num" style="white-space:nowrap">{{ n.date_txt }}</td>
+      <td><a href="{{ n.url }}"><b>{{ n.title }}</b></a><div style="color:var(--sea-text);font-size:14px">{{ n.summary }}</div></td>
+      <td>{{ n.corridor }}</td><td>{{ n.type }}</td><td><span class="fx {{ n.fx_dir }}">{{ n.fx_txt }}</span></td></tr>
+  {% endfor %}
+  </tbody></table></div>
+{% endblock %}

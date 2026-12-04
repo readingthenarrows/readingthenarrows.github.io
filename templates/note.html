@@ -1,0 +1,41 @@
+{% extends "base.html" %}{% import "_macros.html" as m with context %}
+{% block title %}{{ n.title }}{% endblock %}
+{% block body %}
+<nav class="crumbs label"><a href="{{ up }}index.html">{{ t.nav.map }}</a> › <a href="{{ up }}notes.html">{{ L('News notes', 'Fiches news') }}</a></nav>
+<div class="phead">
+  <div class="l">
+    <div class="ntags"><span class="tag">{{ n.date_txt }}</span><span class="tag">{{ n.corridor }}</span><span class="tag">{{ n.type }}</span></div>
+    <h1>{{ n.title }}</h1>
+    <p class="lede">{{ n.summary }}</p>
+  </div>
+</div>
+<div class="split">
+  <div class="main" style="gap:28px">
+    <div class="mapcard">
+      <div id="map" class="mapbox"></div>
+      <script type="application/json" id="map-data">{{ map_json | safe }}</script>
+    </div>
+    <section class="sec"><h2>{{ L('What happened', 'Ce qui s’est passé') }}</h2><p class="prose">{{ n.happened }}</p></section>
+    <section class="sec"><h2>{{ L('Effect on traffic', 'Effet sur le trafic') }}</h2><p class="prose">{{ n.traffic_fx }}</p><div id="map-detail" class="chartcard" hidden></div></section>
+    <section class="sec"><h2>{{ L('Expected effect on freight', 'Effet attendu sur le fret') }}</h2>
+      <div class="fxrow">
+        <div class="kpi"><span class="label">{{ L('Direction', 'Direction') }}</span><span class="fx big {{ n.fx_dir }}">{{ n.fx_txt }}</span></div>
+        <div class="kpi"><span class="label">{{ L('Strength', 'Force') }}</span><span class="v sm">{{ n.fx_strength }}</span></div>
+        <div class="kpi"><span class="label">{{ L('Expected delay', 'Délai attendu') }}</span><span class="v sm">{{ n.fx_delay }}</span></div>
+      </div>
+      <p class="prose">{{ n.freight_fx }}</p>
+      {{ m.plain(L('A note gives a direction, a strength and a delay. Figures are kept for the weekly forecasts.', 'Une fiche donne une direction, une force et un délai. Les chiffres sont réservés aux prévisions de la semaine.')) }}
+    </section>
+  </div>
+  <aside>
+    <div class="card"><h2>{{ L('Goods affected', 'Marchandises touchées') }}</h2><div class="goods">{% for g in n.goods %}<span class="tag">{{ g }}</span>{% endfor %}</div></div>
+    <div class="card"><h2>{{ L('Sources', 'Sources') }}</h2>
+      {% for src in n.sources %}<p class="src"><a href="{{ src.url }}" rel="noopener">{{ src.name }}</a><span class="label">{{ src.date }}</span></p>{% endfor %}
+    </div>
+    <div class="card"><h2>{{ L('Other notes', 'Autres fiches') }}</h2>
+      {% for o in notes if o.id != n.id %}<a class="nrow" href="{{ o.id }}.html"><span class="nb"><span class="label">{{ o.date_txt }} · {{ o.corridor }}</span><b>{{ o.title }}</b></span></a>{% endfor %}
+    </div>
+  </aside>
+</div>
+{% endblock %}
+{% block scripts %}<script src="/assets/map.js" defer></script>{% endblock %}
