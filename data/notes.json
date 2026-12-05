@@ -16,15 +16,15 @@
   },
   "summary": {
    "en": "Attacks on merchant ships in the Strait of Hormuz became almost daily this autumn. The maritime security centre JMIC counted 17 tankers hit between 1 and 26 November, with more than 200 ships waiting east of the strait.",
-   "fr": "Les attaques contre les navires marchands à Ormuz sont devenues presque quotidiennes cet automne. Le centre de sécurité maritime JMIC compte 17 pétroliers touchés entre le 1er et le 26 novembre, et plus de 200 navires en attente à l'est du détroit."
+   "fr": "Les attaques contre les navires marchands à Ormuz sont devenues presque quotidiennes cet automne. Le centre de sécurité maritime JMIC compte 17 pétroliers touchés entre le 1er et le 26 novembre, et plus de 200 navires en attente à l’est du détroit."
   },
   "happened": {
-   "en": "Since the war began at the end of February, Iran has kept up a campaign against shipping in the strait while the United States enforces a naval blockade of Iranian ports. October set a record, with at least 34 commercial vessels attacked in Hormuz and the Gulf. In November the strikes turned to tankers: 17 were hit by 26 November, according to the Joint Maritime Information Center, which also warned of attempts to lay mines near the shipping lanes. Traffic has not stopped: escorted ships still cross, many with their transponders switched off.",
-   "fr": "Depuis le début de la guerre fin février, l'Iran mène une campagne contre la navigation dans le détroit, pendant que les États-Unis imposent un blocus naval des ports iraniens. Octobre a marqué un record, avec au moins 34 navires de commerce attaqués à Ormuz et dans le Golfe. En novembre, les frappes ont visé les pétroliers : 17 touchés au 26 novembre selon le Joint Maritime Information Center, qui signale aussi des tentatives de pose de mines près des voies de navigation. Le trafic ne s'est pas arrêté : des navires escortés passent encore, beaucoup avec leur transpondeur éteint."
+   "en": "Since the war began at the end of February, Iran has kept up a campaign against shipping in the strait while the United States enforces a naval blockade of Iranian ports. October set a record, with at least 34 commercial vessels attacked in Hormuz and the Gulf. In November the strikes turned to tankers: 17 were hit by 26 November, according to the Joint Maritime Information Center, which also warned of attempts to lay mines near the shipping lanes. Traffic has not stopped: US-assisted crossings go on, about 32 a day from 22 to 25 November.",
+   "fr": "Depuis le début de la guerre fin février, l’Iran mène une campagne contre la navigation dans le détroit, pendant que les États-Unis imposent un blocus naval des ports iraniens. Octobre a marqué un record, avec au moins 34 navires de commerce attaqués à Ormuz et dans le Golfe. En novembre, les frappes ont visé les pétroliers : 17 touchés au 26 novembre selon le Joint Maritime Information Center, qui signale aussi des tentatives de pose de mines près des voies de navigation. Le trafic ne s’est pas arrêté : les passages assistés par les États-Unis continuent, environ 32 par jour du 22 au 25 novembre."
   },
   "traffic_fx": {
    "en": "Ships visible on AIS fell from 4.4 a day in the week to 1 November to 1.7 in the week to 29 November, 97 % below a normal week. This is a floor: ships crossing with transponders off are not counted.",
-   "fr": "Les navires visibles par AIS passent de 4,4 par jour (semaine au 1er novembre) à 1,7 (semaine au 29 novembre), 97 % sous une semaine normale. C'est un plancher : les navires qui passent transpondeur éteint ne sont pas comptés."
+   "fr": "Les navires visibles par AIS passent de 4,4 par jour (semaine au 1er novembre) à 1,7 (semaine au 29 novembre), 97 % sous une semaine normale. C’est un plancher : les navires qui passent transpondeur éteint ne sont pas comptés."
   },
   "freight_fx": {
    "dir": "up",
@@ -37,7 +37,7 @@
     "fr": "1 à 4 semaines"
    },
    "en": "Little direct effect on Asia–Europe container rates: the main container lane does not enter the Gulf. The pressure comes through fuel and war-risk insurance, and through the Gulf ports that feed Asia–Europe services.",
-   "fr": "Peu d'effet direct sur les taux conteneurs Asie–Europe : la grande route conteneurs n'entre pas dans le Golfe. La pression passe par le carburant, l'assurance risque de guerre et les ports du Golfe reliés aux services Asie–Europe."
+   "fr": "Peu d’effet direct sur les taux conteneurs Asie–Europe : la grande route conteneurs n’entre pas dans le Golfe. La pression passe par le carburant, l’assurance risque de guerre et les ports du Golfe reliés aux services Asie–Europe."
   },
   "goods": {
    "en": [
@@ -82,16 +82,16 @@
   ],
   "brief": [
    {
-    "en": "17 tankers hit in Hormuz between 1 and 26 November (JMIC).",
-    "fr": "17 pétroliers touchés à Ormuz entre le 1er et le 26 novembre (JMIC)."
+    "en": "17 tankers struck in the strait between 1 and 26 November (JMIC).",
+    "fr": "17 pétroliers touchés dans le détroit entre le 1er et le 26 novembre (JMIC)."
    },
    {
-    "en": "Over 200 ships waiting east of the strait; attempts to lay mines reported.",
-    "fr": "Plus de 200 navires en attente à l’est du détroit ; tentatives de pose de mines signalées."
+    "en": "About 218 merchant ships at anchor east of the strait; JMIC warns of attempts to lay mines.",
+    "fr": "Environ 218 navires de commerce à l’ancre à l’est du détroit ; le JMIC signale des tentatives de pose de mines."
    },
    {
-    "en": "Escorted ships still cross, many with transponders off.",
-    "fr": "Des navires escortés passent encore, souvent transpondeur éteint."
+    "en": "US-assisted crossings go on, about 32 a day from 22 to 25 November.",
+    "fr": "Les passages assistés par les États-Unis continuent, environ 32 par jour du 22 au 25 novembre."
    }
   ],
   "impacts": [
@@ -138,7 +138,7 @@
   "lat": -37.2,
   "type": {
    "en": "Carrier decision",
-   "fr": "Décision d'un armateur"
+   "fr": "Décision d’un armateur"
   },
   "title": {
    "en": "Gemini brings four more services back to Suez",
@@ -150,7 +150,7 @@
   },
   "happened": {
    "en": "On 14 September the two Gemini partners announced that the AE5, AE11, AE12 and ME2 services, to North Europe and the Mediterranean, would sail again through Bab el-Mandeb and the Suez Canal, joining the AE15 and AE19 already on that route. The carriers pointed to congestion in Asian and European ports. Other lines followed: by mid-October, container ship transits through the Red Sea had passed half of their pre-war level, according to Bimco.",
-   "fr": "Le 14 septembre, les deux partenaires de Gemini ont annoncé que les services AE5, AE11, AE12 et ME2, vers l'Europe du Nord et la Méditerranée, repasseraient par Bab el-Mandeb et le canal de Suez, rejoignant l'AE15 et l'AE19 déjà sur cette route. Les armateurs ont mis en avant la congestion des ports en Asie et en Europe. D'autres lignes ont suivi : mi-octobre, les passages de porte-conteneurs en mer Rouge dépassaient la moitié de leur niveau d'avant-guerre, selon Bimco."
+   "fr": "Le 14 septembre, les deux partenaires de Gemini ont annoncé que les services AE5, AE11, AE12 et ME2, vers l’Europe du Nord et la Méditerranée, repasseraient par Bab el-Mandeb et le canal de Suez, rejoignant l’AE15 et l’AE19 déjà sur cette route. Les armateurs ont mis en avant la congestion des ports en Asie et en Europe. D’autres lignes ont suivi : mi-octobre, les passages de porte-conteneurs en mer Rouge dépassaient la moitié de leur niveau d’avant-guerre, selon Bimco."
   },
   "traffic_fx": {
    "en": "Container ships rounding the Cape fell from 15.7 a day (week to 13 September) to about 11 at the end of November, while those crossing Suez rose from 10.1 to about 14. The Cape still carries more ships than normal (+59 %): tankers and bulk carriers have not come back.",
@@ -266,16 +266,16 @@
    "fr": "Menace sur un détroit"
   },
   "title": {
-   "en": "The Houthis take control of Bab el-Mandeb",
-   "fr": "Les Houthis prennent le contrôle de Bab el-Mandeb"
+   "en": "The Houthis take Perim, in the middle of Bab el-Mandeb",
+   "fr": "Les Houthis prennent Perim, au cœur de Bab el-Mandeb"
   },
   "summary": {
    "en": "In a two-day offensive the Houthis seized the port of Mokha and Perim Island, in the middle of the strait. Traffic dipped for a week, then came back: so far they target Saudi-linked ships only.",
-   "fr": "En deux jours d'offensive, les Houthis ont pris le port de Mokha et l'île de Perim, au milieu du détroit. Le trafic a baissé une semaine, puis il est revenu : pour l'instant, ils ne visent que les navires liés à l'Arabie saoudite."
+   "fr": "En deux jours d’offensive, les Houthis ont pris le port de Mokha et l’île de Perim, au cœur du détroit. Le trafic a baissé une semaine, puis il est revenu : pour l’instant, ils ne visent que les navires liés à l’Arabie saoudite."
   },
   "happened": {
-   "en": "On 10 and 11 September Houthi forces captured Mokha and Perim (Mayun) Island from Saudi-backed government forces, completing their hold on Yemen's Red Sea coast. Since July they have declared a blockade of Saudi-linked shipping and say other ships can pass freely. The strait had become more important since the Hormuz crisis, as Saudi crude was rerouted through the Red Sea.",
-   "fr": "Les 10 et 11 septembre, les forces houthies ont pris Mokha et l'île de Perim (Mayun) aux forces gouvernementales soutenues par Riyad, achevant leur contrôle de la côte yéménite de la mer Rouge. Depuis juillet, elles déclarent un blocus des navires liés à l'Arabie saoudite et affirment que les autres peuvent passer. Le détroit avait pris de l'importance avec la crise d'Ormuz, une partie du brut saoudien passant désormais par la mer Rouge."
+   "en": "On 10 and 11 September Houthi forces captured Mokha and Perim (Mayun) Island from Saudi-backed government forces. Since July they have declared a blockade of Saudi-linked shipping and say other ships can pass freely. The strait had become more important since the Hormuz crisis, as Saudi crude was rerouted through the Red Sea.",
+   "fr": "Les 10 et 11 septembre, les forces houthies ont pris Mokha et l’île de Perim (Mayun) aux forces gouvernementales soutenues par Riyad. Depuis juillet, elles déclarent un blocus des navires liés à l’Arabie saoudite et affirment que les autres peuvent passer. Le détroit avait pris de l’importance avec la crise d’Ormuz, une partie du brut saoudien passant désormais par la mer Rouge."
   },
   "traffic_fx": {
    "en": "Traffic was already about 60 % below normal. It fell to its low point, 24.7 ships a day in the week to 20 September, then returned to 28–29 in October. Container ships held at about 5 a day.",
@@ -292,7 +292,7 @@
     "fr": "2 à 4 semaines"
    },
    "en": "A higher risk premium and a possible pause in the return to Suez push Asia–Europe rates up. The effect stays weak while container ships keep crossing.",
-   "fr": "Une prime de risque plus élevée et une pause possible du retour vers Suez poussent les taux Asie–Europe à la hausse. L'effet reste faible tant que les porte-conteneurs continuent de passer."
+   "fr": "Une prime de risque plus élevée et une pause possible du retour vers Suez poussent les taux Asie–Europe à la hausse. L’effet reste faible tant que les porte-conteneurs continuent de passer."
   },
   "goods": {
    "en": [
@@ -341,8 +341,8 @@
     "fr": "Les 10 et 11 sept., les Houthis prennent le port de Mokha et l’île de Perim, au milieu du détroit."
    },
    {
-    "en": "They now control Yemen’s whole Red Sea coast.",
-    "fr": "Ils contrôlent désormais toute la côte yéménite de la mer Rouge."
+    "en": "Their forces now stand at the entrance of the strait.",
+    "fr": "Leurs forces se tiennent désormais à l’entrée du détroit."
    },
    {
     "en": "They say they only target ships linked to Saudi Arabia.",

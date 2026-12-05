@@ -24,9 +24,9 @@
       scL: (s) => `\u25a0 ${s} traffic vs 2019 (%), left`, scR: 'Shanghai \u2192 Rotterdam ($/40ft), right \u25a0', scTip: (s) => `${s} vs 2019` },
     fr: { week: 'Semaine du', value: 'Valeur', corrWord: 'Corrélation', weeksN: 'Semaines utilisées',
       lagLabel: (l) => (l === 0 ? 'Même semaine' : l > 0 ? `Série en avance de ${l} sem.` : `Série en retard de ${-l} sem.`),
-      llTake: (s, t, l, c, c0) => (l > 0 ? `${s} bouge en premier : son lien le plus fort avec ${t} est à ${l} semaine${l > 1 ? 's' : ''} d'avance (corrélation ${c}, contre ${c0} la même semaine).` : l === 0 ? `${s} et ${t} bougent la même semaine (corrélation ${c}) ; pas d'avance.` : `${s} suit ${t} avec ${-l} semaine${l < -1 ? 's' : ''} de retard (corrélation ${c}).`),
+      llTake: (s, t, l, c, c0) => (l > 0 ? `${s} bouge en premier : son lien le plus fort avec ${t} est à ${l} semaine${l > 1 ? 's' : ''} d’avance (corrélation ${c}, contre ${c0} la même semaine).` : l === 0 ? `${s} et ${t} bougent la même semaine (corrélation ${c}) ; pas d’avance.` : `${s} suit ${t} avec ${-l} semaine${l < -1 ? 's' : ''} de retard (corrélation ${c}).`),
       scTake: (s, r, c) => (r < 0 ? `Depuis 2023 : moins il passe de navires par ${s}, plus le fret Asie–Europe est cher (corrélation ${c}).` : `Depuis 2023 : plus il passe de navires par ${s}, plus le fret Asie–Europe est cher (corrélation ${c}).`), contract: 'Contrat front', rolled: 'relais de', wow: 'vs semaine précédente', yoy: 'vs un an plus tôt', since: (d) => `Depuis le ${d}`, sinceLow: (d) => `depuis le ${d}`, vsStart: 'variation depuis le départ', interp: 'interpolée', na: 'n.d.', during: 'Pendant', period: 'sur la période', from: 'du', to: 'au', start: 'Début de période\u00a0', asof: 'Dernière publication Drewry\u00a0', noData: 'Pas de données sur cette période', ecSince: 'Le contrat EC démarre en août 2023', pick: 'Choisissez au moins une série', dashed: 'pointillés', twoMax: '2 unités maximum en mode 2 axes ; masqué : ', shown: (n, t) => `${n} semaines affichées sur ${t}`, ongoing: 'en cours',
-      llAria: (t) => `Signaux avanc\u00e9s pour ${t}`, llVal: (c, l, n) => (n ? `${c} \u00b7 ${l} sem.` : `${c} \u00b7 ${l} sem. d\'avance`), llNone: 'pas de signal avanc\u00e9',
+      llAria: (t) => `Signaux avanc\u00e9s pour ${t}`, llVal: (c, l, n) => (n ? `${c} \u00b7 ${l} sem.` : `${c} \u00b7 ${l} sem. d’avance`), llNone: 'pas de signal avanc\u00e9',
       cxTake: (t, o, ro, rb, re) => `${t} bouge avec ${o} (${ro}) mais pas avec le Brent (${rb}) ; pendant le d\u00e9tour par la mer Rouge, le contrat EC le suivait \u00e0 ${re}.`,
       scL: (s) => `\u25a0 Trafic ${s} vs 2019 (%), gauche`, scR: 'Shanghai \u2192 Rotterdam ($/40ft), droite \u25a0', scTip: (s) => `${s} vs 2019` },
   };
@@ -69,13 +69,12 @@
   };
   const UNIT_FR = { '$/bbl': '$/baril', 'ships/day': 'nav./jour' };
   const CMP = ['rotterdam', 'genoa', 'los_angeles', 'shanghai_new_york', 'composite', 'rotterdam_shanghai', 'los_angeles_shanghai', 'new_york_rotterdam', 'rotterdam_new_york', 'ec_front', 'brent', 'heating_oil', 'eurusd', 'maersk', 'hapag'];
-  const ST = ['suez', 'bab_el_mandeb', 'cape', 'hormuz', 'malacca', 'gibraltar', 'bosporus', 'taiwan'];
+  const ST = ['suez', 'bab_el_mandeb', 'cape', 'hormuz', 'malacca', 'gibraltar', 'taiwan'];
   const TCOLS = [
     ['rotterdam', 'freight', 'val'], ['rotterdam_wow', 'freight', 'pct'], ['genoa', 'freight', 'val'], ['genoa_wow', 'freight', 'pct'],
-    ['los_angeles', 'freight', 'val'], ['los_angeles_wow', 'freight', 'pct'], ['ec_front', 'freight', 'val'], ['ec_front_wow', 'freight', 'pct'],
+    ['ec_front', 'freight', 'val'], ['ec_front_wow', 'freight', 'pct'],
     ['rotterdam_4w', 'trend', 'pct'], ['rotterdam_13w', 'trend', 'pct'], ['genoa_4w', 'trend', 'pct'], ['genoa_13w', 'trend', 'pct'],
     ['rotterdam_eur', 'eur', 'val'], ['genoa_eur', 'eur', 'val'],
-    ['composite', 'routes', 'val'], ['shanghai_new_york', 'routes', 'val'], ['rotterdam_shanghai', 'routes', 'val'], ['los_angeles_shanghai', 'routes', 'val'], ['new_york_rotterdam', 'routes', 'val'], ['rotterdam_new_york', 'routes', 'val'],
     ['brent', 'markets', 'val'], ['heating_oil', 'markets', 'val'], ['eurusd', 'markets', 'val'], ['maersk', 'markets', 'val'], ['hapag', 'markets', 'val'],
     ['suez', 'straits', 'val'], ['suez_yoy', 'straits', 'npct'], ['bab_el_mandeb', 'straits', 'val'], ['bab_el_mandeb_yoy', 'straits', 'npct'], ['cape', 'straits', 'val'], ['cape_yoy', 'straits', 'npct'],
     ['event_en', 'events', 'txt'],
@@ -751,7 +750,7 @@
 
   // 2. Crisis by crisis: correlation of weekly changes with the chosen freight index, one column per period.
   const CXP = ['pre', 'covid', 'post', 'redsea', 'all'];
-  const CXK = ['rotterdam', 'genoa', 'los_angeles', 'ec_front', 'brent', 'heating_oil', 'maersk', 'hapag'];
+  const CXK = ['rotterdam', 'genoa', 'ec_front', 'brent', 'heating_oil', 'maersk', 'hapag'];
   const cxColor = (r) => (r === null || r === undefined ? 'transparent' : r >= 0 ? d3.interpolateRgb(COL.card, SAME)(Math.min(1, r) * 0.85) : d3.interpolateRgb(COL.card, OPP)(Math.min(1, -r) * 0.85));
   dash.draw('cx_body', (tb) => {
     const d = dash.data('corr_matrix');

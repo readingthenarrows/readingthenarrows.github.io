@@ -5,7 +5,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{% block title %}{% endblock %} · Narrows</title>
-<meta name="description" content="{{ L('Narrows reads ship traffic through six maritime chokepoints to anticipate Asia–Europe container freight, before prices move.', 'Narrows lit le trafic de six détroits maritimes pour anticiper le fret conteneur Asie–Europe, avant les prix.') }}">
+{% set descs = {
+  'map': L('Ship traffic through six maritime chokepoints this week, against a normal week: the early signal for Asia–Europe container freight.', 'Le trafic de six détroits maritimes cette semaine, face à une semaine normale : le signal avancé du fret conteneur Asie–Europe.'),
+  'data': L('Drewry WCI Asia–Europe, EC futures, Brent and chokepoint traffic since 2019, in charts and tables.', 'WCI Drewry Asie–Europe, contrat EC, Brent et trafic des détroits depuis 2019, en graphiques et tableaux.'),
+  'outlook': L('This week’s Asia–Europe freight forecasts, prediction-market odds and the public track record of Narrows.', 'Les prévisions du fret Asie–Europe de la semaine, les cotes des marchés de prédiction et le score public de Narrows.'),
+  'glossary': L('12 words to read freight like a buyer: WCI, transit, Cape share, EC futures, RPS and more.', '12 mots pour lire le fret comme un acheteur : WCI, transit, part du Cap, contrat EC, RPS et plus.'),
+  'method': L('How Narrows works: normal week, alerts, routes, model, scores, versions and limits.', 'Comment marche Narrows : semaine normale, alertes, routes, modèle, scores, versions et limites.'),
+  'about': L('Narrows, a supply chain student’s project that reads chokepoint traffic to anticipate Asia–Europe freight.', 'Narrows, le projet d’un étudiant en supply chain qui lit le trafic des détroits pour anticiper le fret Asie–Europe.')} %}
+{% set desc = descs.get(page, L('Narrows reads ship traffic through six maritime chokepoints to anticipate Asia–Europe container freight, before prices move.', 'Narrows lit le trafic de six détroits maritimes pour anticiper le fret conteneur Asie–Europe, avant les prix.')) %}
+{% if g is defined and g.short %}{% set desc = g.short %}{% elif n is defined and n.summary %}{% set desc = n.summary %}{% endif %}
+<meta name="description" content="{{ desc }}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Narrows">
+<meta property="og:title" content="{{ self.title() }} · Narrows">
+<meta property="og:description" content="{{ desc }}">
+<meta property="og:image" content="https://readingthenarrows.github.io/assets/og-{{ lang }}.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="{{ 'fr_FR' if lang == 'fr' else 'en_GB' }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F1ECE3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F1A2C" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='14 14 172 172'%3E%3Cpath d='M182 100 L115 115 L100 100 L115 85 Z M100 182 L85 115 L100 100 L115 115 Z M18 100 L85 85 L100 100 L85 115 Z' fill='%2316233A'/%3E%3Cpath d='M100 18 L115 85 L100 100 L85 85 Z' fill='%23C62828'/%3E%3C/svg%3E">
 <link rel="alternate" hreflang="{{ t.lang_other }}" href="{{ other_prefix }}{{ file }}">

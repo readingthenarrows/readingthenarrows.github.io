@@ -185,7 +185,7 @@ def build_data(code: Path, private: Path | None) -> dict:
         if not e.get("date"):
             continue
         d = pd.Timestamp(e["date"])
-        idx = {"all": ["rotterdam", "genoa", "los_angeles", "ec_front"], "la": ["los_angeles"], "eu": ["rotterdam", "genoa", "ec_front"]}[e["scope"]]
+        idx = {"all": ["rotterdam", "genoa", "ec_front"], "la": [], "eu": ["rotterdam", "genoa", "ec_front"]}[e["scope"]]  # Asia–Europe only
         pos = int(np.searchsorted(weeks, d, side='right')) - 1  # last Drewry week before the event
         if pos < 0:
             continue

@@ -3,7 +3,7 @@
 {% set icon = {'below': '▼', 'normal': '●', 'above': '▲'} %}
 {% block body %}
 {{ m.head(L('What the chokepoints signal to freight this week', 'Ce que les détroits annoncent au fret cette semaine'),
-          L('Ship traffic through six chokepoints, compared with a normal week. Traffic moves before freight prices.', 'Le trafic de six détroits, comparé à une semaine normale. Le trafic bouge avant les prix du fret.')) }}
+          L('Read the straits before freight prices move: ship traffic through six chokepoints, against a normal week.', 'Lire les détroits avant que le fret bouge : le trafic de six détroits, face à une semaine normale.')) }}
 <div class="split mapsplit">
   <div class="main">
     <div class="mapcard">
@@ -28,7 +28,7 @@
         <div class="lg"><span class="lgt">{{ L('Routes', 'Routes') }}</span>
           <span><i class="rl below"></i>{{ L('fewer ships than normal', 'moins de navires que la normale') }}</span><span><i class="rl above"></i>{{ L('more ships', 'plus de navires') }}</span></div>
         <div class="lg"><span class="lgt">{{ L('Ships', 'Navires') }}</span>
-          <span><svg width="16" height="8" viewBox="0 0 16 8" aria-hidden="true"><path d="M15 4 L11 1 L1 1 L1 7 L11 7 Z" fill="#16233A"/><path d="M15 4 L11 1 L11 7 Z" fill="#C62828"/></svg>{{ L('≈ 25 ships heading for Europe', '≈ 25 navires en route vers l’Europe') }}</span></div>
+          <span><svg width="16" height="8" viewBox="0 0 16 8" aria-hidden="true"><path d="M15 4 L11 1 L1 1 L1 7 L11 7 Z" fill="#16233A"/><path d="M15 4 L11 1 L11 7 Z" fill="#C62828"/></svg>{{ L('1 symbol ≈ 25 ships heading for Europe', '1 symbole ≈ 25 navires en route vers l’Europe') }}</span></div>
         <div class="lg"><span class="lgt">{{ L('News', 'Actualité') }}</span>
           <span><svg width="14" height="14" viewBox="14 14 172 172" aria-hidden="true"><path d="M182 100 L115 115 L100 100 L115 85 Z M100 182 L85 115 L100 100 L115 115 Z M18 100 L85 85 L100 100 L85 115 Z" fill="#16233A"/><path d="M100 18 L115 85 L100 100 L85 85 Z" fill="#C62828"/></svg>{{ L('news note: click to open', 'fiche news : cliquer pour l’ouvrir') }}</span></div>
       </div>

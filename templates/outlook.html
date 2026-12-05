@@ -10,7 +10,7 @@
   <div class="perf-grid">
     {% for r in pf.rows %}
     <div class="pcell{% if loop.last %} main{% endif %}"><span class="label">{{ r.lab }}</span><span class="fig {{ r.cls }}">{{ r.gain }}</span>
-      <span class="u">{{ L('better score', 'de score en mieux') }}</span><span class="u">{{ r.hit }} {{ L('right direction', 'bonne direction') }} · {{ r.n }} {{ L('forecasts', 'prév.') }}</span></div>
+      <span class="u">{{ L('less error', 'd’erreur en moins') }}</span><span class="u">{{ r.hit }} {{ L('right directions', 'de bonnes directions') }} · {{ r.n }} {{ L('forecasts', 'prév.') }}</span></div>
     {% endfor %}
   </div>
   <p class="perf-n">{{ L('Gain = how much lower the Narrows RPS error is than a forecaster who always says “nothing changes”. WCI Rotterdam and Genoa, 1 and 4 weeks ahead.', 'Gain = de combien l’erreur RPS de Narrows est plus basse que celle d’un prévisionniste qui dirait toujours « rien ne change ». WCI Rotterdam et Gênes, à 1 et 4 semaines.') }} <a href="#scores">{{ L('Details', 'Détails') }} →</a></p>
@@ -25,7 +25,7 @@
 
 <section class="sec" id="week">
   <div class="sec-h"><h2>{{ L('This week’s forecasts', 'Les prévisions de la semaine') }}</h2>
-    {% if ol.live %}<span class="tag trial">{{ L('Trial', 'Essai') }} · {{ L('data of Thursday', 'données du jeudi') }} {{ ol.live[0].data_week }}</span>{% endif %}</div>
+    {% if ol.live %}<span class="tag trial">{{ L('Trial', 'Essai') }} · {{ L('Thursday data,', 'données du jeudi') }} {{ ol.live[0].data_week }}</span>{% endif %}</div>
   <div class="fc-grid">
     {% for f in ol.live %}
     <article class="fc {{ f.dir }}">
@@ -76,7 +76,7 @@
     {{ ol.bars | safe }}
   </div>
   <div class="twrap"><table class="stable">
-    <thead><tr><th>{{ L('Variable', 'Variable') }}</th><th>{{ L('Horizon', 'Horizon') }}</th><th class="r">{{ L('Weeks', 'Semaines') }}</th><th class="r">Narrows</th><th class="r">{{ L('Nothing changes', 'Rien ne change') }}</th><th class="r">{{ L('Gain', 'Gain') }}</th><th class="r">{{ L('Right direction', 'Bonne direction') }}</th></tr></thead>
+    <thead><tr><th>{{ L('Variable', 'Variable') }}</th><th>{{ L('Horizon', 'Horizon') }}</th><th class="r">{{ L('Weeks', 'Semaines') }}</th><th class="r">{{ L('RPS Narrows', 'RPS Narrows') }}</th><th class="r">{{ L('RPS nothing changes', 'RPS rien ne change') }}</th><th class="r">{{ L('Gain', 'Gain') }}</th><th class="r">{{ L('Right direction', 'Bonne direction') }}</th></tr></thead>
     <tbody>{% for r in ol.hist.rows if not r.ctrl %}
       <tr><td>{{ r.name }}</td><td>{{ r.h }} {{ L('wk', 'sem.') }}</td><td class="r mono">{{ r.n }}</td><td class="r mono">{{ r.rps_txt }}</td><td class="r mono">{{ r.ref_txt }}</td><td class="r mono {{ r.cls }}">{{ r.gain_txt }}</td><td class="r mono">{{ r.hit_txt }}</td></tr>
     {% endfor %}</tbody>
