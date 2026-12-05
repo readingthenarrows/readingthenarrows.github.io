@@ -26,7 +26,9 @@ jobs:
         with:
           repository: readingthenarrows/Narrows
           path: _narrows
-          sparse-checkout: data
+          sparse-checkout: |
+            data
+            config
       - name: Check out the Drewry data (private repo, read only)
         uses: actions/checkout@v5
         with:
