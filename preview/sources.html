@@ -3,15 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sources · Narrows</title>
+<title>Sources and terms · Narrows</title>
 <meta name="description" content="Narrows reads ship traffic through six maritime chokepoints to anticipate Asia–Europe container freight, before prices move.">
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='14 14 172 172'%3E%3Cpath d='M182 100 L115 115 L100 100 L115 85 Z M100 182 L85 115 L100 100 L115 115 Z M18 100 L85 85 L100 100 L85 115 Z' fill='%2316233A'/%3E%3Cpath d='M100 18 L115 85 L100 100 L85 85 Z' fill='%23C62828'/%3E%3C/svg%3E">
 <link rel="alternate" hreflang="fr" href="fr/sources.html">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Inter+Tight:wght@700&display=swap">
-<link rel="stylesheet" href="/assets/narrows.css?v=71bfa1ca">
+<link rel="preload" href="/assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/narrows.css?v=024eb6bb">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -43,9 +41,32 @@
 
 <main id="main">
 <div class="wrap page">
-<div class="phead"><div class="l"><h1>Sources</h1><p class="lede">Free data first; paid figures are only quoted, with their source and date.</p></div></div>
-<div class="slot" style="min-height:240px">Table of sources and terms of use · next step</div>
-<div class="card"><h2>Notice</h2><p style="margin:0">Information only. Not investment advice. Narrows offers no betting and links to no betting platform.</p></div>
+<div class="phead"><div class="l"><h1>Sources and terms</h1><p class="lede">Where every figure comes from, and under which terms it is shown.</p></div></div>
+<div class="twrap"><table class="stable srct">
+  <thead><tr><th>Source</th><th>What Narrows takes</th><th>Where</th><th>Terms</th></tr></thead>
+  <tbody>    <tr><td data-l=""><a href="https://portwatch.imf.org" rel="noopener">IMF PortWatch</a></td><td data-l="What Narrows takes">Daily ship transits through the chokepoints, from AIS data</td><td data-l="Where">Map, Data, Outlook</td><td data-l="Terms">Open data published by the International Monetary Fund; reused with credit.</td></tr>
+    <tr><td data-l=""><a href="https://www.drewry.co.uk/supply-chain-advisors/supply-chain-expertise/world-container-index-assessed-by-drewry" rel="noopener">Drewry World Container Index</a></td><td data-l="What Narrows takes">Weekly spot prices per 40-foot container</td><td data-l="Where">Data, Outlook, ticker</td><td data-l="Terms">Figures published by Drewry, quoted with credit for non-commercial research. Not available for download; removed on request.</td></tr>
+    <tr><td data-l=""><a href="https://www.ine.cn" rel="noopener">INE Shanghai (via Sina Finance)</a></td><td data-l="What Narrows takes">Daily settlement of the EC container freight futures</td><td data-l="Where">Data, ticker</td><td data-l="Terms">Public exchange prices, shown for information.</td></tr>
+    <tr><td data-l=""><a href="https://finance.yahoo.com" rel="noopener">Yahoo Finance</a></td><td data-l="What Narrows takes">Brent, heating oil, EUR/USD, Maersk and Hapag-Lloyd shares</td><td data-l="Where">Data, ticker</td><td data-l="Terms">Public market prices, shown for information.</td></tr>
+    <tr><td data-l="">Kalshi · Polymarket</td><td data-l="What Narrows takes">Odds of prediction markets on the chokepoints</td><td data-l="Where">Outlook</td><td data-l="Terms">Public odds, shown for information only. Narrows takes no bet and links to no betting platform.</td></tr>
+    <tr><td data-l=""><a href="https://www.naturalearthdata.com" rel="noopener">Natural Earth</a></td><td data-l="What Narrows takes">Coastlines and borders of the map</td><td data-l="Where">Map</td><td data-l="Terms">Public domain.</td></tr>
+    <tr><td data-l=""><a href="https://github.com/vercel/geist-font" rel="noopener">Geist, Inter</a></td><td data-l="What Narrows takes">Typefaces, hosted on this site</td><td data-l="Where">Whole site</td><td data-l="Terms">SIL Open Font License.</td></tr>
+</tbody>
+</table></div>
+
+<div class="grid g2 legalg">
+  <section class="card"><h2>Notice</h2>
+    <p>Information only. Not investment advice. Narrows offers no betting and links to no betting platform.</p>
+    <p>Narrows is an independent student research project. It is not affiliated with any of the sources above, which do not endorse it.</p></section>
+  <section class="card" id="legal"><h2>Legal notice</h2>
+    <dl class="idc">
+      <dt>Publisher</dt><dd>Ethan Breysse, individual, non-commercial site</dd>
+      <dt>Contact</dt><dd><a href="https://github.com/readingthenarrows/Narrows/issues" rel="noopener">GitHub issues</a></dd>
+      <dt>Host</dt><dd>GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA · github.com</dd>
+      <dt>Personal data</dt><dd>No cookies, no tracking, no form, no outside request: fonts and scripts are served from this site. The host, GitHub, may log visitors’ IP addresses for security, under its own privacy statement.</dd>
+      <dt>Content</dt><dd>Texts and charts © 2026 Ethan Breysse. Code under the licence of the GitHub repository.</dd>
+    </dl></section>
+</div>
 </div>
 </main>
 
@@ -73,6 +94,6 @@
   </div>
   <div class="legal"><div class="wrap"><span>© 2026 Narrows · readingthenarrows.github.io</span></div></div>
 </footer>
-<script src="/assets/ticker.js?v=71bfa1ca" defer></script>
+<script src="/assets/ticker.js?v=024eb6bb" defer></script>
 </body>
 </html>

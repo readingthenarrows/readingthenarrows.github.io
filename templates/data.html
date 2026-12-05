@@ -3,6 +3,9 @@
 {% block body %}
 <link rel="stylesheet" href="/assets/datapage.css?v={{ v }}">
 {{ data_body | safe }}
+<div class="dl"><div class="dlbox"><div><b>{{ L('Download the traffic data', 'Télécharger les données de trafic') }}</b>
+<span>{{ L('Weekly ships per day and gap to 2019 for the six chokepoints, CSV. Freight prices are not included: Drewry data may not be redistributed.', 'Navires par jour et écart à 2019 pour les six détroits, chaque semaine, en CSV. Les prix du fret n’y sont pas : les données Drewry ne peuvent pas être redistribuées.') }}</span></div>
+<a class="btn" href="{{ '../' if lang == 'fr' else '' }}downloads/narrows_traffic_weekly.csv" download>CSV ↓</a></div></div>
 <script type="application/json" id="data-json">{{ data_json | safe }}</script>
 {% endblock %}
 {% block scripts %}

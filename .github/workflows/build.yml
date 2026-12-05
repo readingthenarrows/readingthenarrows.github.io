@@ -21,14 +21,14 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
+      - uses: actions/checkout@v5
         with:
           repository: readingthenarrows/Narrows
           path: _narrows
           sparse-checkout: data
       - name: Check out the Drewry data (private repo, read only)
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           repository: readingthenarrows/narrows-data
           path: _private
@@ -36,7 +36,7 @@ jobs:
           sparse-checkout: |
             data/clean
             data/model
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - run: pip install jinja2==3.1.6 pandas==2.2.3 numpy==2.1.3

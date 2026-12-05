@@ -47,7 +47,7 @@
         </a>
         {% endfor %}
       </div>
-      <p class="def">{{ L('A normal week is the average of the same week in 2019 and 2023, two years without a crisis. A strong gap is beyond 3 times the usual week-to-week variation, a marked gap beyond 2 times.', 'Une semaine normale, c’est la moyenne de la même semaine en 2019 et en 2023, deux années sans crise. Un écart fort dépasse 3 fois la variation habituelle d’une semaine à l’autre, un écart marqué 2 fois.') }}</p>
+      <p class="def">{{ L('A normal week is the average of the same week in 2019 and 2023, two years without a crisis; in November and December it rests on 2019 alone. A strong gap is beyond 3 times the usual week-to-week variation, a marked gap beyond 2 times.', 'Une semaine normale, c’est la moyenne de la même semaine en 2019 et en 2023, deux années sans crise ; en novembre et décembre, elle repose sur 2019 seule. Un écart fort dépasse 3 fois la variation habituelle d’une semaine à l’autre, un écart marqué 2 fois.') }}</p>
     </section>
 
     <a class="cta" href="outlook.html"><span><span class="label">{{ L('Next', 'Et ensuite') }}</span><b>{{ L('What Narrows expects for freight in 1 and 4 weeks', 'Ce que Narrows prévoit pour le fret à 1 et 4 semaines') }}</b></span><span class="arrow">→</span></a>
@@ -68,8 +68,8 @@
 
     <div class="card">
       <div class="sec-h"><h2>{{ L('News notes', 'Fiches news') }}</h2><a class="label" href="notes.html">{{ L('All notes', 'Toutes les fiches') }} →</a></div>
-      {% for n in notes %}
-      <a class="nrow" href="#map" data-select="n{{ loop.index0 }}" data-hover="n{{ loop.index0 }}">
+      {% for n in notes[:5] %}
+      {% if n.rose %}<a class="nrow" href="#map" data-select="n{{ loop.index0 }}" data-hover="n{{ loop.index0 }}">{% else %}<a class="nrow" href="{{ n.url }}">{% endif %}
         <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="#fff" stroke="#16233A"/><g transform="translate(13 13) scale(.105) translate(-100 -100)"><path d="M182 100 L115 115 L100 100 L115 85 Z M100 182 L85 115 L100 100 L115 115 Z M18 100 L85 85 L100 100 L85 115 Z" fill="#16233A"/><path d="M100 18 L115 85 L100 100 L85 85 Z" fill="#C62828"/></g></svg>
         <span class="nb"><span class="label">{{ n.date_txt }} · {{ n.corridor }}</span><b>{{ n.title }}</b><span class="fx {{ n.fx_dir }}">{{ n.fx_txt }}</span></span>
       </a>

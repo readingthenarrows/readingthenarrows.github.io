@@ -15,7 +15,7 @@
   <a class="gcard" href="{{ g.url }}" data-type="{{ g.type }}" data-name="{{ g.name|lower }}">
     <span class="gh"><b>{{ g.name }}</b><span class="tag">{{ g.type_txt }}</span></span>
     <span class="gs">{{ g.short }}</span>
-    {% if g.live %}<span class="glive"><span class="label">{{ g.live.label }}</span><span class="num">{{ g.live.value }}</span><span class="c {{ g.live.cls }}">{{ g.live.chg }}</span></span>{% endif %}
+    {% if g.live %}<span class="glive"><span class="label">{{ g.live.label }}</span><span class="num">{{ g.live.value }}</span>{% if g.live.chg %}<span class="c {{ g.live.cls }}">{{ g.live.chg }}</span>{% endif %}</span>{% endif %}
   </a>
   {% else %}
   <div class="gcard soon" data-type="{{ g.type }}" data-name="{{ g.name|lower }}">

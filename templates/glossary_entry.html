@@ -1,9 +1,9 @@
 {% extends "base.html" %}
 {% block title %}{{ g.name }}{% endblock %}
-{% set seen_lbl = {'data': (L('Data', 'Données'), 'data.html'), 'outlook': (L('Outlook', 'Prévisions'), 'outlook.html'), 'ticker': (L('Market ticker', 'Bandeau des marchés'), 'index.html')} %}
+{% set seen_lbl = {'map': (L('Map', 'Carte'), 'index.html'), 'method': (L('Method', 'Méthode'), 'method.html'), 'data': (L('Data', 'Données'), 'data.html'), 'outlook': (L('Outlook', 'Prévisions'), 'outlook.html'), 'ticker': (L('Market ticker', 'Bandeau des marchés'), 'index.html')} %}
 {% block body %}
 <nav class="crumbs label"><a href="{{ up }}glossary.html">{{ t.nav.glossary }}</a> › {{ g.type_txt }}</nav>
-<div class="phead"><div class="l"><span class="tag">{{ g.type_txt }}</span><h1>{{ g.name }}</h1><p class="lede">{{ g.short }}</p></div></div>
+<div class="phead"><div class="l"><span class="gtags"><span class="tag">{{ g.type_txt }}</span>{% if g.course %}<span class="tag course">{{ g.course }}</span>{% endif %}</span><h1>{{ g.name }}</h1><p class="lede">{{ g.short }}</p></div></div>
 <div class="split">
   <div class="main" style="gap:28px">
     <section class="sec"><h2>{{ L('Definition', 'Définition') }}</h2><p class="prose">{{ g.definition }}</p></section>
@@ -17,7 +17,7 @@
     <div class="card">
       <div class="sec-h"><h2>{{ L('Latest value', 'Dernière valeur') }}</h2><span class="label">{{ g.live.date }}</span></div>
       <span class="label">{{ g.live.label }}</span>
-      <div class="kpi"><span class="v">{{ g.live.value }}</span><span class="c {{ g.live.cls }}">{{ g.live.chg }} {{ L('vs last week', 'vs semaine préc.') }}</span></div>
+      <div class="kpi"><span class="v">{{ g.live.value }}</span><span class="c {{ g.live.cls }}">{{ g.live.chg }}</span></div>
       {{ g.chart | safe }}
     </div>
     {% endif %}
@@ -33,7 +33,7 @@
     <div class="card">
       <h2>{{ L('Related entries', 'Fiches liées') }}</h2>
       {% for r in g.related %}{% set o = gnames.get(r) %}{% if o %}
-      {% if o.status == 'live' %}<a class="nrow" href="{{ r }}.html"><span class="nb"><b>{{ o.name }}</b></span></a>{% else %}<div class="nrow"><span class="nb"><b>{{ o.name }}</b><span class="label">{{ L('Coming soon', 'Bientôt') }}</span></span></div>{% endif %}
+      {% if o.status == 'live' %}<a class="nrow" href="{{ r }}.html"><span class="nb"><b>{{ o.name }}</b><span class="label">{{ o.type_txt }}</span></span></a>{% endif %}
       {% endif %}{% endfor %}
     </div>
   </aside>

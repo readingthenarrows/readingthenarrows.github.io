@@ -1,7 +1,33 @@
 {% extends "base.html" %}{% import "_macros.html" as m with context %}
-{% block title %}{{ L('Sources', 'Sources') }}{% endblock %}
+{% block title %}{{ L('Sources and terms', 'Sources et conditions') }}{% endblock %}
+{% set rows = [
+  ('IMF PortWatch', 'https://portwatch.imf.org', L('Daily ship transits through the chokepoints, from AIS data', 'Transits quotidiens de navires dans les détroits, à partir des données AIS'), L('Map, Data, Outlook', 'Carte, Données, Prévisions'), L('Open data published by the International Monetary Fund; reused with credit.', 'Données ouvertes publiées par le Fonds monétaire international ; réutilisées avec la source.')),
+  ('Drewry World Container Index', 'https://www.drewry.co.uk/supply-chain-advisors/supply-chain-expertise/world-container-index-assessed-by-drewry', L('Weekly spot prices per 40-foot container', 'Prix spot hebdomadaires par conteneur de 40 pieds'), L('Data, Outlook, ticker', 'Données, Prévisions, bandeau'), L('Figures published by Drewry, quoted with credit for non-commercial research. Not available for download; removed on request.', 'Chiffres publiés par Drewry, cités avec la source dans un cadre de recherche non commercial. Non téléchargeables ; retirés sur demande.')),
+  ('INE Shanghai (via Sina Finance)', 'https://www.ine.cn', L('Daily settlement of the EC container freight futures', 'Cours de règlement quotidien du contrat à terme EC sur le fret conteneur'), L('Data, ticker', 'Données, bandeau'), L('Public exchange prices, shown for information.', 'Prix publics de la bourse, affichés à titre d’information.')),
+  ('Yahoo Finance', 'https://finance.yahoo.com', L('Brent, heating oil, EUR/USD, Maersk and Hapag-Lloyd shares', 'Brent, fioul domestique, EUR/USD, actions Maersk et Hapag-Lloyd'), L('Data, ticker', 'Données, bandeau'), L('Public market prices, shown for information.', 'Prix de marché publics, affichés à titre d’information.')),
+  ('Kalshi · Polymarket', '', L('Odds of prediction markets on the chokepoints', 'Cotes des marchés de prédiction sur les détroits'), L('Outlook', 'Prévisions'), L('Public odds, shown for information only. Narrows takes no bet and links to no betting platform.', 'Cotes publiques, affichées à titre d’information. Narrows ne parie pas et ne renvoie vers aucune plateforme de paris.')),
+  ('Natural Earth', 'https://www.naturalearthdata.com', L('Coastlines and borders of the map', 'Côtes et frontières de la carte'), L('Map', 'Carte'), L('Public domain.', 'Domaine public.')),
+  ('Geist, Inter', 'https://github.com/vercel/geist-font', L('Typefaces, hosted on this site', 'Polices de caractères, hébergées sur ce site'), L('Whole site', 'Tout le site'), L('SIL Open Font License.', 'Licence SIL Open Font.'))] %}
 {% block body %}
-{{ m.head(L('Sources', 'Sources'), L('Free data first; paid figures are only quoted, with their source and date.', 'Le maximum de données gratuites ; les chiffres payants sont seulement cités, avec leur source et leur date.')) }}
-{{ m.slot(L('Table of sources and terms of use · next step', 'Tableau des sources et conditions d’utilisation · prochaine étape'), 240) }}
-<div class="card"><h2>{{ t.foot_notice }}</h2><p style="margin:0">{{ t.foot_notice_txt }}</p></div>
+{{ m.head(L('Sources and terms', 'Sources et conditions'), L('Where every figure comes from, and under which terms it is shown.', 'D’où vient chaque chiffre, et à quelles conditions il est affiché.')) }}
+<div class="twrap"><table class="stable srct">
+  <thead><tr><th>{{ L('Source', 'Source') }}</th><th>{{ L('What Narrows takes', 'Ce que Narrows en prend') }}</th><th>{{ L('Where', 'Où') }}</th><th>{{ L('Terms', 'Conditions') }}</th></tr></thead>
+  <tbody>{% for n, url, what, where, terms in rows %}
+    <tr><td data-l="">{% if url %}<a href="{{ url }}" rel="noopener">{{ n }}</a>{% else %}{{ n }}{% endif %}</td><td data-l="{{ L('What Narrows takes', 'Ce que Narrows en prend') }}">{{ what }}</td><td data-l="{{ L('Where', 'Où') }}">{{ where }}</td><td data-l="{{ L('Terms', 'Conditions') }}">{{ terms }}</td></tr>
+  {% endfor %}</tbody>
+</table></div>
+
+<div class="grid g2 legalg">
+  <section class="card"><h2>{{ t.foot_notice }}</h2>
+    <p>{{ t.foot_notice_txt }}</p>
+    <p>{{ L('Narrows is an independent student research project. It is not affiliated with any of the sources above, which do not endorse it.', 'Narrows est un projet de recherche étudiant indépendant. Il n’est affilié à aucune des sources ci-dessus, qui ne le cautionnent pas.') }}</p></section>
+  <section class="card" id="legal"><h2>{{ L('Legal notice', 'Mentions légales') }}</h2>
+    <dl class="idc">
+      <dt>{{ L('Publisher', 'Éditeur') }}</dt><dd>Ethan Breysse, {{ L('individual, non-commercial site', 'particulier, site non commercial') }}</dd>
+      <dt>{{ L('Contact', 'Contact') }}</dt><dd><a href="https://github.com/readingthenarrows/Narrows/issues" rel="noopener">{{ L('GitHub issues', 'GitHub (issues)') }}</a></dd>
+      <dt>{{ L('Host', 'Hébergeur') }}</dt><dd>GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, {{ L('USA', 'États-Unis') }} · github.com</dd>
+      <dt>{{ L('Personal data', 'Données personnelles') }}</dt><dd>{{ L('No cookies, no tracking, no form, no outside request: fonts and scripts are served from this site. The host, GitHub, may log visitors’ IP addresses for security, under its own privacy statement.', 'Aucun cookie, aucun traceur, aucun formulaire, aucune requête vers un autre site : polices et scripts sont servis par ce site. L’hébergeur, GitHub, peut enregistrer l’adresse IP des visiteurs pour la sécurité, selon sa propre déclaration de confidentialité.') }}</dd>
+      <dt>{{ L('Content', 'Contenus') }}</dt><dd>{{ L('Texts and charts © 2026 Ethan Breysse. Code under the licence of the GitHub repository.', 'Textes et graphiques © 2026 Ethan Breysse. Code sous la licence du dépôt GitHub.') }}</dd>
+    </dl></section>
+</div>
 {% endblock %}

@@ -132,6 +132,7 @@
       // news roses
       const perStrait = {};
       (D.notes || []).forEach((n, i) => {
+        if (!n.rose) return;
         const sp = S[n.strait], kk = perStrait[n.strait] = (perStrait[n.strait] || 0) + 1;
         const side = sp && (sp.anchor === 'start' || (small && (sp.key === 'suez' || sp.key === 'hormuz'))) ? -1 : 1;
         const [sx, sy] = sp ? P(sp.lon, sp.lat) : P(n.lon, n.lat), x = sx + side * (15 + (kk - 1) * 22), y = sy - 15;
