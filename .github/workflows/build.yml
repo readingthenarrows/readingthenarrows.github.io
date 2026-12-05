@@ -27,11 +27,20 @@ jobs:
           repository: readingthenarrows/Narrows
           path: _narrows
           sparse-checkout: data
+      - name: Check out the Drewry data (private repo, read only)
+        uses: actions/checkout@v4
+        with:
+          repository: readingthenarrows/narrows-data
+          path: _private
+          token: ${{ secrets.DATA_REPO_TOKEN }}
+          sparse-checkout: |
+            data/clean
+            data/model
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install jinja2==3.1.6
-      - run: python scripts/build.py --data _narrows --out preview
+      - run: pip install jinja2==3.1.6 pandas==2.2.3 numpy==2.1.3
+      - run: python scripts/build.py --data _narrows --private _private --out preview
       - name: Commit if pages changed
         run: |
           git config user.name "narrows-bot"
