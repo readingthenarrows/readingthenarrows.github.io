@@ -190,7 +190,7 @@
       });
       if (zoomed && !detail && !detailWanted) {
         detailWanted = true;
-        fetch('/assets/geo/detail.json').then((r) => (r.ok ? r.json() : Promise.reject(r.status))).then((g) => { detail = g; render(); }).catch(() => {});
+        fetch('/assets/geo/detail.json?v=' + (D.v || '')).then((r) => (r.ok ? r.json() : Promise.reject(r.status))).then((g) => { detail = g; render(); }).catch(() => {});
       }
     }
 
@@ -389,7 +389,7 @@
 
     size(); render();
     new ResizeObserver(() => { if (Math.abs(box.clientWidth - W) > 1) { size(); render(); } }).observe(box);
-    fetch('/assets/geo/basemap.json').then((r) => (r.ok ? r.json() : Promise.reject(r.status))).then((g) => { base = g; render(); }).catch(() => {});
+    fetch('/assets/geo/basemap.json?v=' + (D.v || '')).then((r) => (r.ok ? r.json() : Promise.reject(r.status))).then((g) => { base = g; render(); }).catch(() => {});
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(render);
     if (D.start) select(D.start);
   }

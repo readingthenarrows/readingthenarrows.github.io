@@ -469,6 +469,8 @@ def build(data_dir: Path, out: Path, today: dt.date | None = None, private: Path
         lr = dt.datetime.fromisoformat(last_run.replace("Z", "+00:00"))
     except ValueError:
         lr = None
+    import hashlib
+    ver = hashlib.sha1(b"".join(f.read_bytes() for f in sorted((ROOT / "assets").rglob("*")) if f.is_file())).hexdigest()[:8]
     if out.exists():
         shutil.rmtree(out)
     for lang in ("en", "fr"):
@@ -492,8 +494,9 @@ def build(data_dir: Path, out: Path, today: dt.date | None = None, private: Path
             "compare_title": compare_title(d, lang),
             "minis": {k: mini_chart(history(alert_rows, k), traffic_state(d["straits"][k]["gap_pct"], d["straits"][k]["level"]), lang) for k in STRAIT_ORDER if k in d["straits"]},
             "alerts": alert_view(d, alert_rows, lang),
-            "map_json": json.dumps(map_payload(d, lang, alert_rows), ensure_ascii=False).replace("</", "<\\/"),
+            "map_json": json.dumps(dict(map_payload(d, lang, alert_rows), v=ver), ensure_ascii=False).replace("</", "<\\/"),
             "up": "",
+            "v": ver,
             "L": (lambda en, fr, _l=lang: fr if _l == "fr" else en),
             "straits": [dict(d["straits"][k], key=k, name=t["straits"][k], state=traffic_state(d["straits"][k]["gap_pct"], d["straits"][k]["level"]),
                              gap_txt=fmt_pct(d["straits"][k]["gap_pct"], lang, 0), n_txt=fmt_num(d["straits"][k]["n_total"], lang, 1))
@@ -513,6 +516,7 @@ def build(data_dir: Path, out: Path, today: dt.date | None = None, private: Path
             mp["compact"] = True
             mp["start"] = f"n{i}"
             mp["up"] = "../"
+            mp["v"] = ver
             nctx = dict(ctx, file=f"notes/{n['id']}.html", other_prefix=("../fr/" if lang == "en" else "../../"), up="../",
                         map_json=json.dumps(mp, ensure_ascii=False).replace("</", "<\\/"))
             html = env.get_template("note.html").render(page="map", n=n, **nctx)

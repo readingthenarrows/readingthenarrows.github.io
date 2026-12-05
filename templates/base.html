@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Inter+Tight:wght@700&display=swap">
-<link rel="stylesheet" href="/assets/narrows.css">
+<link rel="stylesheet" href="/assets/narrows.css?v={{ v }}">
 </head>
 <body>
 <a class="skip" href="#main">{{ t.skip }}</a>
@@ -76,7 +76,7 @@
   </div>
   <div class="legal"><div class="wrap"><span>© 2026 Narrows · readingthenarrows.github.io</span>{% if t.translated %}<span>{{ t.translated }}</span>{% endif %}</div></div>
 </footer>
-<script src="/assets/ticker.js" defer></script>
+<script src="/assets/ticker.js?v={{ v }}" defer></script>
 {% block scripts %}{% endblock %}
 </body>
 </html>
