@@ -1,0 +1,110 @@
+[
+ {
+  "date": "2020-07-01",
+  "end_date": "2022-06-30",
+  "scope": "all",
+  "short_en": "Covid boom",
+  "short_fr": "Boom Covid",
+  "text_en": "Covid regime: record demand and congested ports (treated separately in the model)",
+  "text_fr": "Régime Covid : demande record et ports saturés (traité à part dans le modèle)"
+ },
+ {
+  "date": "2020-10-15",
+  "end_date": "2022-11-22",
+  "scope": "la",
+  "short_en": "San Pedro Bay queue",
+  "short_fr": "File de San Pedro",
+  "text_en": "Ships queue off Los Angeles and Long Beach; peak of 109 waiting in January 2022",
+  "text_fr": "Les navires attendent devant Los Angeles et Long Beach ; jusqu'à 109 en janvier 2022"
+ },
+ {
+  "date": "2021-03-23",
+  "end_date": "2021-03-29",
+  "scope": "eu",
+  "short_en": "Ever Given",
+  "short_fr": "Ever Given",
+  "text_en": "The Ever Given blocks the Suez Canal for six days",
+  "text_fr": "L'Ever Given bloque le canal de Suez pendant six jours"
+ },
+ {
+  "date": "2022-02-24",
+  "end_date": null,
+  "scope": "all",
+  "short_en": "Ukraine",
+  "short_fr": "Ukraine",
+  "text_en": "Russia invades Ukraine; oil prices jump",
+  "text_fr": "La Russie envahit l'Ukraine ; le pétrole s'envole"
+ },
+ {
+  "date": "2022-03-28",
+  "end_date": "2022-06-01",
+  "scope": "all",
+  "short_en": "Shanghai lockdown",
+  "short_fr": "Confinement Shanghai",
+  "text_en": "Shanghai lockdown slows factories and trucking around the world's largest container port",
+  "text_fr": "Le confinement de Shanghai ralentit usines et camions autour du premier port à conteneurs mondial"
+ },
+ {
+  "date": "2023-07-30",
+  "end_date": "2024-08-05",
+  "scope": "la",
+  "short_en": "Panama drought",
+  "short_fr": "Sécheresse Panama",
+  "text_en": "Drought cuts Panama Canal transits until slots are restored in August 2024",
+  "text_fr": "La sécheresse limite les passages du canal de Panama jusqu'au retour des créneaux en août 2024"
+ },
+ {
+  "date": "2023-12-15",
+  "end_date": "2026-08-24",
+  "scope": "eu",
+  "short_en": "Red Sea detour",
+  "short_fr": "Détour mer Rouge",
+  "text_en": "After Houthi attacks began on 19 Nov 2023 Maersk and Hapag-Lloyd pause the Red Sea; Asia–Europe ships sail around the Cape",
+  "text_fr": "Après le début des attaques houthies le 19 nov. 2023 Maersk et Hapag-Lloyd quittent la mer Rouge ; les navires Asie–Europe contournent par le Cap"
+ },
+ {
+  "date": "2024-10-01",
+  "end_date": "2024-10-03",
+  "scope": "la",
+  "short_en": "US port strike",
+  "short_fr": "Grève ports US",
+  "text_en": "Dockworkers strike at US East and Gulf Coast ports for three days",
+  "text_fr": "Grève des dockers sur les ports de la côte Est et du Golfe des États-Unis pendant trois jours"
+ },
+ {
+  "date": "2025-04-02",
+  "end_date": "2025-05-12",
+  "scope": "all",
+  "short_en": "US tariff shock",
+  "short_fr": "Choc tarifaire US",
+  "text_en": "US tariffs announced on 2 April escalate with China until the Geneva truce of 12 May",
+  "text_fr": "Les droits de douane américains du 2 avril s'envolent avec la Chine jusqu'à la trêve de Genève du 12 mai"
+ },
+ {
+  "date": "2025-05-12",
+  "end_date": "2025-07-15",
+  "scope": "la",
+  "short_en": "Truce rush",
+  "short_fr": "Ruée post-trêve",
+  "text_en": "Importers rush cargo during the tariff truce; transpacific rates double by June",
+  "text_fr": "Les importateurs se précipitent pendant la trêve ; les taux transpacifiques doublent en juin"
+ },
+ {
+  "date": "2026-02-28",
+  "end_date": "ongoing",
+  "scope": "all",
+  "short_en": "Iran war · Hormuz",
+  "short_fr": "Guerre Iran · Ormuz",
+  "text_en": "War with Iran; the Strait of Hormuz is closed or restricted to shipping",
+  "text_fr": "Guerre avec l'Iran ; le détroit d'Ormuz est fermé ou restreint aux navires"
+ },
+ {
+  "date": "2026-08-24",
+  "end_date": null,
+  "scope": "eu",
+  "short_en": "MSC back to Suez",
+  "short_fr": "Retour MSC à Suez",
+  "text_en": "MSC resumes Suez Canal transits on selected Asia–Europe services",
+  "text_fr": "MSC reprend le canal de Suez sur une partie de ses services Asie–Europe"
+ }
+]

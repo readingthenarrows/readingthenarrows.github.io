@@ -459,6 +459,11 @@ def build(data_dir: Path, out: Path, today: dt.date | None = None, private: Path
     today = today or dt.date.today()
     d = load(data_dir)
     d["drewry"] = load_drewry(private)
+    import sys as _sys
+    _sys.path.insert(0, str(ROOT / "scripts"))
+    from datapage import build_data
+    data_json = json.dumps(build_data(data_dir, private), ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    data_body = (ROOT / "templates" / "_data_body.html").read_text(encoding="utf-8")
     alert_rows = read_csv(data_dir / "data" / "clean" / "alerts.csv")
     env = Environment(loader=FileSystemLoader(ROOT / "templates"), autoescape=select_autoescape(["html"]),
                       trim_blocks=True, lstrip_blocks=True)
@@ -496,7 +501,7 @@ def build(data_dir: Path, out: Path, today: dt.date | None = None, private: Path
             "alerts": alert_view(d, alert_rows, lang),
             "map_json": json.dumps(dict(map_payload(d, lang, alert_rows), v=ver), ensure_ascii=False).replace("</", "<\\/"),
             "up": "",
-            "v": ver,
+            "v": ver, "data_json": data_json, "data_body": data_body,
             "L": (lambda en, fr, _l=lang: fr if _l == "fr" else en),
             "straits": [dict(d["straits"][k], key=k, name=t["straits"][k], state=traffic_state(d["straits"][k]["gap_pct"], d["straits"][k]["level"]),
                              gap_txt=fmt_pct(d["straits"][k]["gap_pct"], lang, 0), n_txt=fmt_num(d["straits"][k]["n_total"], lang, 1))

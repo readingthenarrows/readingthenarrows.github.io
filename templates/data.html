@@ -1,10 +1,13 @@
-{% extends "base.html" %}{% import "_macros.html" as m with context %}
-{% block title %}{{ t.nav.data }}{% endblock %}
+{% extends "base.html" %}
+{% block title %}{{ L('Data', 'Données') }}{% endblock %}
 {% block body %}
-{{ m.head(L('The three corridors', 'Les trois corridors'), L('A chokepoint is a gate; a corridor is a full route from port to port.', 'Un détroit est un point de passage ; un corridor est une route complète d’un port à l’autre.')) }}
-<div class="grid g3">
-  {% for c in [L('Red Sea–Suez','Mer Rouge–Suez'), L('Cape of Good Hope','Cap de Bonne-Espérance'), L('Gulf–Hormuz','Golfe–Ormuz')] %}
-  <div class="card">{{ m.slot(c, 180, True) }}<h2>{{ c }}</h2><p class="label" style="margin:0">{{ L('Page in progress', 'Page en construction') }}</p></div>
-  {% endfor %}
-</div>
+<link rel="stylesheet" href="/assets/datapage.css?v={{ v }}">
+{{ data_body | safe }}
+<script type="application/json" id="data-json">{{ data_json | safe }}</script>
+{% endblock %}
+{% block scripts %}
+<script src="/assets/d3.v7.9.0.min.js?v={{ v }}"></script>
+<script src="/assets/datadash.js?v={{ v }}"></script>
+<script src="/assets/datapage.js?v={{ v }}"></script>
+<script>window.__narrowsStart();</script>
 {% endblock %}

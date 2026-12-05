@@ -1,0 +1,288 @@
+<div id="dash-root">
+
+<div class="nr">
+  <header class="nr-top" id="top">
+    <div>
+      <p class="nr-kicker">Narrows · <span data-l="en">market data</span><span data-l="fr" hidden>données de marché</span></p>
+      <h1 class="nr-title"><span data-l="en">Asia–Europe Freight Monitor</span><span data-l="fr" hidden>Observatoire du fret Asie–Europe</span></h1>
+      <p class="nr-sub"><span data-l="en">Container spot rates, freight futures and chokepoint traffic since 2019: the data behind every Narrows forecast.</span><span data-l="fr" hidden>Taux de fret conteneurs, contrats à terme et trafic des détroits depuis 2019 : les données derrière chaque prévision Narrows.</span></p>
+      <p class="nr-asof" data-draw="asof">—</p>
+    </div>
+  </header>
+
+  <div class="nr-ticker" id="ticker" role="list">
+    <div class="nr-tk" role="listitem" id="tk-rotterdam">
+      <div class="nr-tk-n">Shanghai → Rotterdam</div>
+      <div class="nr-tk-row"><div><div class="nr-tk-v" data-draw="kpi_value" data-source="kpi" data-field="value" data-where="series=rotterdam">—</div><div class="nr-tk-c" data-draw="kpi_chg" data-source="kpi" data-field="chg1w_pct" data-where="series=rotterdam">—</div></div><div class="nr-tk-sp" data-draw="tk_spark" data-k="rotterdam" data-source="weekly_wide"></div></div>
+      <div class="nr-tk-d">$/40ft · <span data-draw="kpi_date" data-k="rotterdam">—</span></div>
+    </div>
+    <div class="nr-tk" role="listitem" id="tk-genoa">
+      <div class="nr-tk-n"><span data-l="en">Shanghai → Genoa</span><span data-l="fr" hidden>Shanghai → Gênes</span></div>
+      <div class="nr-tk-row"><div><div class="nr-tk-v" data-draw="kpi_value" data-source="kpi" data-field="value" data-where="series=genoa">—</div><div class="nr-tk-c" data-draw="kpi_chg" data-source="kpi" data-field="chg1w_pct" data-where="series=genoa">—</div></div><div class="nr-tk-sp" data-draw="tk_spark" data-k="genoa" data-source="weekly_wide"></div></div>
+      <div class="nr-tk-d">$/40ft · <span data-draw="kpi_date" data-k="genoa">—</span></div>
+    </div>
+    <div class="nr-tk" role="listitem" id="tk-los-angeles">
+      <div class="nr-tk-n">Shanghai → Los Angeles</div>
+      <div class="nr-tk-row"><div><div class="nr-tk-v" data-draw="kpi_value" data-source="kpi" data-field="value" data-where="series=los_angeles">—</div><div class="nr-tk-c" data-draw="kpi_chg" data-source="kpi" data-field="chg1w_pct" data-where="series=los_angeles">—</div></div><div class="nr-tk-sp" data-draw="tk_spark" data-k="los_angeles" data-source="weekly_wide"></div></div>
+      <div class="nr-tk-d">$/40ft · <span data-draw="kpi_date" data-k="los_angeles">—</span></div>
+    </div>
+    <div class="nr-tk" role="listitem" id="tk-ec">
+      <div class="nr-tk-n"><span data-l="en">EC futures (front)</span><span data-l="fr" hidden>Contrat EC (front)</span></div>
+      <div class="nr-tk-row"><div><div class="nr-tk-v" data-draw="kpi_value" data-source="kpi" data-field="value" data-where="series=ec_front">—</div><div class="nr-tk-c" data-draw="kpi_chg" data-source="kpi" data-field="chg1w_pct" data-where="series=ec_front">—</div></div><div class="nr-tk-sp" data-draw="tk_spark" data-k="ec_front" data-source="weekly_wide"></div></div>
+      <div class="nr-tk-d">points · <span data-draw="kpi_date" data-k="ec_front">—</span></div>
+    </div>
+    <div class="nr-tk" role="listitem" id="tk-brent">
+      <div class="nr-tk-n">Brent</div>
+      <div class="nr-tk-row"><div><div class="nr-tk-v" data-draw="kpi_value" data-source="kpi" data-field="value" data-where="series=brent">—</div><div class="nr-tk-c" data-draw="kpi_chg" data-source="kpi" data-field="chg1w_pct" data-where="series=brent">—</div></div><div class="nr-tk-sp" data-draw="tk_spark" data-k="brent" data-source="weekly_wide"></div></div>
+      <div class="nr-tk-d"><span data-l="en">$/bbl</span><span data-l="fr" hidden>$/baril</span> · <span data-draw="kpi_date" data-k="brent">—</span></div>
+    </div>
+  </div>
+  <ul class="nr-legend" id="how-to-read">
+    <li><span data-l="en"><b>$/40ft</b>: spot price to ship one 40-foot container (the standard box, about 67 m³) on the route, all charges included.</span><span data-l="fr" hidden><b>$/40ft</b> : prix spot pour expédier un conteneur de 40 pieds (la boîte standard, environ 67 m³) sur la route, frais compris.</span></li>
+    <li><span data-l="en"><b>Drewry WCI</b>: weekly spot-rate index on 8 East–West routes (Shanghai → Rotterdam, → Genoa, → Los Angeles, → New York, the Rotterdam → Shanghai and Los Angeles → Shanghai return legs, and New York ⇄ Rotterdam), plus their average, the composite. Narrows forecasts the two Asia–Europe routes; Los Angeles is the control; the others are in Compare. <b>EC futures</b>: Shanghai-listed futures on Asia–Europe rates, in points; they price what the market expects. <b>Brent</b>: crude oil benchmark, a proxy for fuel costs.</span><span data-l="fr" hidden><b>Drewry WCI</b> : indice hebdomadaire des taux spot sur 8 routes Est–Ouest (Shanghai → Rotterdam, → Gênes, → Los Angeles, → New York, les retours Rotterdam → Shanghai et Los Angeles → Shanghai, et New York ⇄ Rotterdam), plus leur moyenne, le composite. Narrows prévoit les deux routes Asie–Europe ; Los Angeles sert de contrôle ; les autres sont dans Comparer. <b>Contrat EC</b> : contrat à terme coté à Shanghai sur les taux Asie–Europe, en points ; il reflète ce que le marché anticipe. <b>Brent</b> : pétrole de référence, indicateur du coût du carburant.</span></li>
+    <li><span data-l="en">Figures show the change vs one week earlier. <b class="nr-up">Red</b> = more expensive for a buyer, <b class="nr-dn">green</b> = cheaper.</span><span data-l="fr" hidden>Les chiffres donnent la variation sur une semaine. <b class="nr-up">Rouge</b> = plus cher pour un acheteur, <b class="nr-dn">vert</b> = moins cher.</span></li>
+  </ul>
+
+  <div class="nr-ctrl" id="period">
+    <div class="nr-bar">
+      <span class="nr-bar-label"><span data-l="en">Period</span><span data-l="fr" hidden>Période</span></span>
+      <button type="button" class="nr-btn" data-period="all" aria-pressed="false"><span data-l="en">All time</span><span data-l="fr" hidden>Tout</span></button>
+      <button type="button" class="nr-btn" data-period="2019" aria-pressed="false"><span data-l="en">Since 2019</span><span data-l="fr" hidden>Depuis 2019</span></button>
+      <button type="button" class="nr-btn" data-period="2023" aria-pressed="true"><span data-l="en">Since 2023</span><span data-l="fr" hidden>Depuis 2023</span></button>
+      <button type="button" class="nr-btn" data-period="1y" aria-pressed="false"><span data-l="en">1 year</span><span data-l="fr" hidden>12 mois</span></button>
+      <button type="button" class="nr-btn" data-period="6m" aria-pressed="false"><span data-l="en">6 months</span><span data-l="fr" hidden>6 mois</span></button>
+    </div>
+    <div class="nr-range" id="slider" data-draw="range" data-source="weekly_wide"></div>
+  </div>
+
+  <section class="nr-sec" id="indices">
+    <h2 class="nr-h2"><span data-l="en">Freight indices</span><span data-l="fr" hidden>Indices de fret</span></h2>
+    <h3 class="nr-sub-h"><span data-l="en">Followed by Narrows: the two forecast routes, the Los Angeles control and EC futures</span><span data-l="fr" hidden>Suivis par Narrows : les deux routes prévues, le témoin Los Angeles et le contrat EC</span></h3>
+    <div class="nr-duo">
+      <div class="nr-panel nr-tile" id="ix-rotterdam">
+        <div class="nr-tile-h"><h3 class="nr-tile-n">Shanghai → Rotterdam</h3><span class="nr-tile-d" data-draw="ix_date" data-k="rotterdam">—</span></div>
+        <div class="nr-main-head"><span class="nr-main-v" data-draw="ix_value" data-k="rotterdam" data-source="weekly_wide" data-field="rotterdam">—</span><span class="nr-main-u">$/40ft</span><span class="nr-main-c" data-draw="ix_chg" data-k="rotterdam">—</span></div>
+        <div class="nr-chart nr-chart-ix" data-draw="ix_chart" data-k="rotterdam" data-source="weekly_wide events"></div>
+      </div>
+      <div class="nr-panel nr-tile" id="ix-genoa">
+        <div class="nr-tile-h"><h3 class="nr-tile-n"><span data-l="en">Shanghai → Genoa</span><span data-l="fr" hidden>Shanghai → Gênes</span></h3><span class="nr-tile-d" data-draw="ix_date" data-k="genoa">—</span></div>
+        <div class="nr-main-head"><span class="nr-main-v" data-draw="ix_value" data-k="genoa" data-source="weekly_wide" data-field="genoa">—</span><span class="nr-main-u">$/40ft</span><span class="nr-main-c" data-draw="ix_chg" data-k="genoa">—</span></div>
+        <div class="nr-chart nr-chart-ix" data-draw="ix_chart" data-k="genoa" data-source="weekly_wide events"></div>
+      </div>
+      <div class="nr-panel nr-tile" id="ix-los-angeles">
+        <div class="nr-tile-h"><h3 class="nr-tile-n">Shanghai → Los Angeles</h3><span class="nr-tile-d" data-draw="ix_date" data-k="los_angeles">—</span></div>
+        <div class="nr-main-head"><span class="nr-main-v" data-draw="ix_value" data-k="los_angeles" data-source="weekly_wide" data-field="los_angeles">—</span><span class="nr-main-u">$/40ft</span><span class="nr-main-c" data-draw="ix_chg" data-k="los_angeles">—</span></div>
+        <div class="nr-chart nr-chart-ix" data-draw="ix_chart" data-k="los_angeles" data-source="weekly_wide events"></div>
+      </div>
+      <div class="nr-panel nr-tile" id="ix-ec-front">
+        <div class="nr-tile-h"><h3 class="nr-tile-n"><span data-l="en">EC futures (front contract)</span><span data-l="fr" hidden>Contrat EC (front)</span></h3><span class="nr-tile-d" data-draw="ix_date" data-k="ec_front">—</span></div>
+        <div class="nr-main-head"><span class="nr-main-v" data-draw="ix_value" data-k="ec_front" data-source="weekly_wide" data-field="ec_front">—</span><span class="nr-main-u">pts</span><span class="nr-main-c" data-draw="ix_chg" data-k="ec_front">—</span></div>
+        <div class="nr-chart nr-chart-ix" data-draw="ix_chart" data-k="ec_front" data-source="weekly_wide events"></div>
+      </div>
+    </div>
+    <h3 class="nr-sub-h"><span data-l="en">The rest of the Drewry WCI: composite, New York, return legs and transatlantic</span><span data-l="fr" hidden>Le reste du Drewry WCI : composite, New York, retours vers l'Asie et transatlantique</span></h3>
+    <div class="nr-duo">
+      <div class="nr-panel nr-tile" id="ix-composite">
+        <div class="nr-tile-h"><h3 class="nr-tile-n">WCI composite (8 routes)</h3><span class="nr-tile-d" data-draw="ix_date" data-k="composite">—</span></div>
+        <div class="nr-main-head"><span class="nr-main-v" data-draw="ix_value" data-k="composite" data-source="weekly_wide" data-field="composite">—</span><span class="nr-main-u">$/40ft</span><span class="nr-main-c" data-draw="ix_chg" data-k="composite">—</span></div>
+        <div class="nr-chart nr-chart-ix" data-draw="ix_chart" data-k="composite" data-source="weekly_wide events"></div>
+      </div>
+      <div class="nr-panel nr-tile" id="ix-shanghai-new-york">
+        <div class="nr-tile-h"><h3 class="nr-tile-n">Shanghai → New York</h3><span class="nr-tile-d" data-draw="ix_date" data-k="shanghai_new_york">—</span></div>
+        <div class="nr-main-head"><span class="nr-main-v" data-draw="ix_value" data-k="shanghai_new_york" data-source="weekly_wide" data-field="shanghai_new_york">—</span><span class="nr-main-u">$/40ft</span><span class="nr-main-c" data-draw="ix_chg" data-k="shanghai_new_york">—</span></div>
+        <div class="nr-chart nr-chart-ix" data-draw="ix_chart" data-k="shanghai_new_york" data-source="weekly_wide events"></div>
+      </div>
+      <div class="nr-panel nr-tile" id="ix-rotterdam-shanghai">
+        <div class="nr-tile-h"><h3 class="nr-tile-n">Rotterdam → Shanghai</h3><span class="nr-tile-d" data-draw="ix_date" data-k="rotterdam_shanghai">—</span></div>
+        <div class="nr-main-head"><span class="nr-main-v" data-draw="ix_value" data-k="rotterdam_shanghai" data-source="weekly_wide" data-field="rotterdam_shanghai">—</span><span class="nr-main-u">$/40ft</span><span class="nr-main-c" data-draw="ix_chg" data-k="rotterdam_shanghai">—</span></div>
+        <div class="nr-chart nr-chart-ix" data-draw="ix_chart" data-k="rotterdam_shanghai" data-source="weekly_wide events"></div>
+      </div>
+      <div class="nr-panel nr-tile" id="ix-los-angeles-shanghai">
+        <div class="nr-tile-h"><h3 class="nr-tile-n">Los Angeles → Shanghai</h3><span class="nr-tile-d" data-draw="ix_date" data-k="los_angeles_shanghai">—</span></div>
+        <div class="nr-main-head"><span class="nr-main-v" data-draw="ix_value" data-k="los_angeles_shanghai" data-source="weekly_wide" data-field="los_angeles_shanghai">—</span><span class="nr-main-u">$/40ft</span><span class="nr-main-c" data-draw="ix_chg" data-k="los_angeles_shanghai">—</span></div>
+        <div class="nr-chart nr-chart-ix" data-draw="ix_chart" data-k="los_angeles_shanghai" data-source="weekly_wide events"></div>
+      </div>
+      <div class="nr-panel nr-tile" id="ix-new-york-rotterdam">
+        <div class="nr-tile-h"><h3 class="nr-tile-n">New York → Rotterdam</h3><span class="nr-tile-d" data-draw="ix_date" data-k="new_york_rotterdam">—</span></div>
+        <div class="nr-main-head"><span class="nr-main-v" data-draw="ix_value" data-k="new_york_rotterdam" data-source="weekly_wide" data-field="new_york_rotterdam">—</span><span class="nr-main-u">$/40ft</span><span class="nr-main-c" data-draw="ix_chg" data-k="new_york_rotterdam">—</span></div>
+        <div class="nr-chart nr-chart-ix" data-draw="ix_chart" data-k="new_york_rotterdam" data-source="weekly_wide events"></div>
+      </div>
+      <div class="nr-panel nr-tile" id="ix-rotterdam-new-york">
+        <div class="nr-tile-h"><h3 class="nr-tile-n">Rotterdam → New York</h3><span class="nr-tile-d" data-draw="ix_date" data-k="rotterdam_new_york">—</span></div>
+        <div class="nr-main-head"><span class="nr-main-v" data-draw="ix_value" data-k="rotterdam_new_york" data-source="weekly_wide" data-field="rotterdam_new_york">—</span><span class="nr-main-u">$/40ft</span><span class="nr-main-c" data-draw="ix_chg" data-k="rotterdam_new_york">—</span></div>
+        <div class="nr-chart nr-chart-ix" data-draw="ix_chart" data-k="rotterdam_new_york" data-source="weekly_wide events"></div>
+      </div>
+    </div>
+    <p class="nr-cap"><span data-l="en">Red where the price rose that week, green where it fell; the dotted line is the price at the start of the period you picked, and the date next to each name is its latest value. Each chart names the events that hit its route. Point at a chart for the exact weekly value and the event behind it. Shanghai → New York is rebuilt from Drewry's weekly releases (see Definitions) and starts in November 2021; gaps longer than four weeks are left empty. The four routes back to Asia and across the Atlantic stop at 17 Sep 2026: Drewry no longer publishes them openly.</span><span data-l="fr" hidden>Rouge quand le prix a monté dans la semaine, vert quand il a baissé ; les pointillés donnent le prix au début de la période choisie, et la date à côté de chaque nom est celle de sa dernière valeur. Chaque graphique nomme les événements qui touchent sa route. Pointez un graphique pour la valeur exacte de la semaine et l'événement en cours. Shanghai → New York est reconstitué à partir des communiqués hebdomadaires de Drewry (voir Définitions) et démarre en novembre 2021 ; les trous de plus de quatre semaines restent vides. Les quatre routes de retour vers l'Asie et transatlantiques s'arrêtent au 17 sept. 2026 : Drewry ne les publie plus en accès libre.</span></p>
+  </section>
+
+  <section class="nr-sec" id="compare">
+    <h2 class="nr-h2"><span data-l="en">Compare series</span><span data-l="fr" hidden>Comparer les séries</span></h2>
+    <div class="nr-panel">
+      <div class="nr-chiprow"><span class="nr-bar-label">Drewry WCI</span><div class="nr-chips" role="group" aria-label="Drewry routes"><button type="button" class="nr-chip" data-cmp="rotterdam" aria-pressed="true"><i class="nr-sw"></i>Shanghai → Rotterdam</button><button type="button" class="nr-chip" data-cmp="genoa" aria-pressed="true"><i class="nr-sw"></i><span data-l="en">Shanghai → Genoa</span><span data-l="fr" hidden>Shanghai → Gênes</span></button><button type="button" class="nr-chip" data-cmp="los_angeles" aria-pressed="false"><i class="nr-sw"></i>Shanghai → Los Angeles</button><button type="button" class="nr-chip" data-cmp="shanghai_new_york" aria-pressed="false"><i class="nr-sw"></i>Shanghai → New York</button><button type="button" class="nr-chip" data-cmp="composite" aria-pressed="false"><i class="nr-sw"></i><span data-l="en">Composite (8 routes)</span><span data-l="fr" hidden>Composite (8 routes)</span></button><button type="button" class="nr-chip" data-cmp="rotterdam_shanghai" aria-pressed="false"><i class="nr-sw"></i>Rotterdam → Shanghai</button><button type="button" class="nr-chip" data-cmp="los_angeles_shanghai" aria-pressed="false"><i class="nr-sw"></i>Los Angeles → Shanghai</button><button type="button" class="nr-chip" data-cmp="new_york_rotterdam" aria-pressed="false"><i class="nr-sw"></i>New York → Rotterdam</button><button type="button" class="nr-chip" data-cmp="rotterdam_new_york" aria-pressed="false"><i class="nr-sw"></i>Rotterdam → New York</button></div></div>
+      <div class="nr-chiprow"><span class="nr-bar-label"><span data-l="en">Markets</span><span data-l="fr" hidden>Marchés</span></span><div class="nr-chips" role="group" aria-label="Markets"><button type="button" class="nr-chip" data-cmp="ec_front" aria-pressed="true"><i class="nr-sw"></i><span data-l="en">EC futures</span><span data-l="fr" hidden>Contrat EC</span></button><button type="button" class="nr-chip" data-cmp="brent" aria-pressed="false"><i class="nr-sw"></i>Brent</button><button type="button" class="nr-chip" data-cmp="heating_oil" aria-pressed="false"><i class="nr-sw"></i><span data-l="en">Gasoil</span><span data-l="fr" hidden>Gazole</span></button><button type="button" class="nr-chip" data-cmp="eurusd" aria-pressed="false"><i class="nr-sw"></i>EUR/USD</button><button type="button" class="nr-chip" data-cmp="maersk" aria-pressed="false"><i class="nr-sw"></i>Maersk B</button><button type="button" class="nr-chip" data-cmp="hapag" aria-pressed="false"><i class="nr-sw"></i>Hapag-Lloyd</button></div></div>
+      <div class="nr-bar">
+        <span class="nr-bar-label"><span data-l="en">Scale</span><span data-l="fr" hidden>Échelle</span></span>
+        <button type="button" class="nr-btn" data-cmpmode="pct" aria-pressed="true"><span data-l="en">% change</span><span data-l="fr" hidden>Variation en %</span></button>
+        <button type="button" class="nr-btn" data-cmpmode="dual" aria-pressed="false"><span data-l="en">Two axes</span><span data-l="fr" hidden>2 axes</span></button>
+      </div>
+      <div class="nr-chart" id="compare-chart" data-draw="cmp_chart" data-source="weekly_wide events"></div>
+    </div>
+    <p class="nr-cap"><span data-l="en">"% change" starts every series at 0% at the beginning of the period, so different units share one scale. "Two axes" shows real values: first unit on the left, second on the right (dashed). Shanghai → New York starts in November 2021. The four routes back to Asia and across the Atlantic stop at 17 Sep 2026: Drewry no longer publishes them openly.</span><span data-l="fr" hidden>« Variation en % » part de 0 % au début de la période pour chaque série : des unités différentes partagent une même échelle. « 2 axes » montre les vraies valeurs : 1re unité à gauche, 2e à droite (pointillés). Shanghai → New York démarre en novembre 2021. Les quatre routes de retour vers l'Asie et transatlantiques s'arrêtent au 17 sept. 2026 : Drewry ne les publie plus en accès libre.</span></p>
+  </section>
+
+  <section class="nr-sec" id="straits">
+    <h2 class="nr-h2"><span data-l="en">Chokepoint traffic</span><span data-l="fr" hidden>Trafic des détroits</span></h2>
+    <div class="nr-panel">
+      <div class="nr-chips" role="group" aria-label="Straits">
+        <button type="button" class="nr-chip" data-st="suez" aria-pressed="true"><i class="nr-sw"></i>Suez</button>
+        <button type="button" class="nr-chip" data-st="bab_el_mandeb" aria-pressed="true"><i class="nr-sw"></i>Bab el-Mandeb</button>
+        <button type="button" class="nr-chip" data-st="cape" aria-pressed="true"><i class="nr-sw"></i><span data-l="en">Cape of Good Hope</span><span data-l="fr" hidden>Cap de Bonne-Espérance</span></button>
+        <button type="button" class="nr-chip" data-st="hormuz" aria-pressed="false"><i class="nr-sw"></i><span data-l="en">Hormuz</span><span data-l="fr" hidden>Ormuz</span></button>
+        <button type="button" class="nr-chip" data-st="malacca" aria-pressed="false"><i class="nr-sw"></i>Malacca</button>
+        <button type="button" class="nr-chip" data-st="gibraltar" aria-pressed="false"><i class="nr-sw"></i>Gibraltar</button>
+        <button type="button" class="nr-chip" data-st="bosporus" aria-pressed="false"><i class="nr-sw"></i><span data-l="en">Bosporus</span><span data-l="fr" hidden>Bosphore</span></button>
+        <button type="button" class="nr-chip" data-st="taiwan" aria-pressed="false"><i class="nr-sw"></i><span data-l="en">Taiwan Strait</span><span data-l="fr" hidden>Détroit de Taïwan</span></button>
+      </div>
+      <div class="nr-bar">
+        <span class="nr-bar-label"><span data-l="en">Show</span><span data-l="fr" hidden>Afficher</span></span>
+        <button type="button" class="nr-btn" data-stmode="yoy" aria-pressed="true"><span data-l="en">vs a year earlier (%)</span><span data-l="fr" hidden>vs N-1 (%)</span></button>
+        <button type="button" class="nr-btn" data-stmode="vs19" aria-pressed="false"><span data-l="en">vs 2019 (%)</span><span data-l="fr" hidden>vs 2019 (%)</span></button>
+        <button type="button" class="nr-btn" data-stmode="ships" aria-pressed="false"><span data-l="en">Ships per day</span><span data-l="fr" hidden>Navires par jour</span></button>
+      </div>
+      <div class="nr-chart" id="straits-chart" data-draw="st_chart" data-source="weekly_wide events"></div>
+    </div>
+    <p class="nr-cap"><span data-l="en">Ships per day through each strait, 7-day average (IMF PortWatch, satellite AIS). "vs a year earlier" shows the change vs the same week of the previous year; "vs 2019" compares with 2019, the last normal year before Covid and the Red Sea crisis.</span><span data-l="fr" hidden>Navires par jour dans chaque détroit, moyenne sur 7 jours (FMI PortWatch, AIS satellite). « vs N-1 » donne la variation par rapport à la même semaine de l'année précédente ; « vs 2019 » compare à 2019, dernière année normale avant le Covid et la crise de la mer Rouge.</span></p>
+  </section>
+
+  <section class="nr-sec" id="drivers">
+    <h2 class="nr-h2"><span data-l="en">What moves freight</span><span data-l="fr" hidden>Ce qui fait bouger le fret</span></h2>
+    <p class="nr-cap"><span data-l="en">Four views of the links between freight, markets and traffic, computed on Narrows data since 2019 (Covid regime excluded unless stated). A correlation runs from −1 (opposite moves) to +1 (same moves); it shows a link, not a cause.</span><span data-l="fr" hidden>Quatre vues des liens entre le fret, les marchés et le trafic, calculées sur les données Narrows depuis 2019 (hors régime Covid sauf mention). Une corrélation va de −1 (mouvements opposés) à +1 (mêmes mouvements) ; elle montre un lien, pas une cause.</span></p>
+    <div class="nr-duo">
+    <div class="nr-panel" id="lead-lag">
+      <h3 class="nr-h3"><span data-l="en">1. Which indicator gives an early signal?</span><span data-l="fr" hidden>1. Quel indicateur donne un signal en avance ?</span></h3>
+      <div class="nr-bar"><span class="nr-bar-label"><span data-l="en">Freight</span><span data-l="fr" hidden>Fret</span></span><button type="button" class="nr-btn" data-llt="rotterdam" aria-pressed="true">Rotterdam</button><button type="button" class="nr-btn" data-llt="genoa" aria-pressed="false"><span data-l="en">Genoa</span><span data-l="fr" hidden>Gênes</span></button></div>
+      <p class="nr-take2" data-draw="ll_take" data-source="leadlag">—</p>
+      <div class="nr-chart nr-chart-sm" data-draw="ll_chart" data-source="leadlag"></div>
+      <p class="nr-cap"><span data-l="en">Bar: the strongest correlation between the indicator's weekly change and freight's weekly change 1 to 8 weeks later. Black tick: the same week, for reference. A bar well past its tick means the indicator moves first. <b class="nr-same">Blue</b>: same direction; <b class="nr-opp">orange</b>: opposite.</span><span data-l="fr" hidden>Barre : la plus forte corrélation entre la variation hebdomadaire de l'indicateur et celle du fret 1 à 8 semaines plus tard. Trait noir : la même semaine, pour comparer. Une barre qui dépasse nettement son trait signifie que l'indicateur bouge en premier. <b class="nr-same">Bleu</b> : même sens ; <b class="nr-opp">orange</b> : sens inverse.</span></p>
+    </div>
+    <div class="nr-panel" id="crisis-table">
+      <h3 class="nr-h3"><span data-l="en">2. What moves with freight, crisis by crisis</span><span data-l="fr" hidden>2. Ce qui bouge avec le fret, crise par crise</span></h3>
+      <div class="nr-bar"><span class="nr-bar-label"><span data-l="en">Freight</span><span data-l="fr" hidden>Fret</span></span><button type="button" class="nr-btn" data-cxt="rotterdam" aria-pressed="true">Rotterdam</button><button type="button" class="nr-btn" data-cxt="genoa" aria-pressed="false"><span data-l="en">Genoa</span><span data-l="fr" hidden>Gênes</span></button><button type="button" class="nr-btn" data-cxt="los_angeles" aria-pressed="false">Los Angeles</button></div>
+      <p class="nr-take2" data-draw="cx_take" data-source="corr_matrix">—</p>
+      <div class="nr-tablewrap">
+        <table class="nr-table nr-table-cx" data-source="corr_matrix">
+          <thead><tr>
+            <th><span data-l="en">Correlation with</span><span data-l="fr" hidden>Corrélation avec</span></th>
+            <th><span data-l="en">Before Covid</span><span data-l="fr" hidden>Avant Covid</span><small>2019–20</small></th>
+            <th>Covid<small>2020–22</small></th>
+            <th><span data-l="en">After Covid</span><span data-l="fr" hidden>Après Covid</span><small>2022–23</small></th>
+            <th><span data-l="en">Red Sea</span><span data-l="fr" hidden>Mer Rouge</span><small>2023–26</small></th>
+            <th><span data-l="en">All</span><span data-l="fr" hidden>Tout</span><small><span data-l="en">ex-Covid</span><span data-l="fr" hidden>hors Covid</span></small></th>
+          </tr></thead>
+          <tbody data-draw="cx_body"></tbody>
+        </table>
+      </div>
+      <p class="nr-cap"><span data-l="en">Correlation of weekly changes, from −1 to +1. <b class="nr-same">Blue</b>: moves the same way; <b class="nr-opp">orange</b>: opposite; pale: no clear link. — : no data (EC futures start in August 2023).</span><span data-l="fr" hidden>Corrélation des variations hebdomadaires, de −1 à +1. <b class="nr-same">Bleu</b> : même sens ; <b class="nr-opp">orange</b> : sens inverse ; pâle : pas de lien net. — : pas de données (le contrat EC démarre en août 2023).</span></p>
+    </div>
+    </div>
+    <div class="nr-panel" id="traffic-price">
+      <h3 class="nr-h3"><span data-l="en">3. Fewer ships through Suez, dearer freight</span><span data-l="fr" hidden>3. Moins de navires à Suez, fret plus cher</span></h3>
+      <div class="nr-bar"><span class="nr-bar-label"><span data-l="en">Strait</span><span data-l="fr" hidden>Détroit</span></span><button type="button" class="nr-btn" data-scx="suez" aria-pressed="true">Suez</button><button type="button" class="nr-btn" data-scx="bab_el_mandeb" aria-pressed="false">Bab el-Mandeb</button><button type="button" class="nr-btn" data-scx="cape" aria-pressed="false"><span data-l="en">Cape of Good Hope</span><span data-l="fr" hidden>Cap de Bonne-Espérance</span></button></div>
+      <p class="nr-take2" data-draw="sc_take" data-source="traffic_price">—</p>
+      <div class="nr-chart" data-draw="sc_chart" data-source="weekly_wide traffic_price events"></div>
+      <p class="nr-cap"><span data-l="en">Since January 2023. Shaded blue: ships per day through the strait compared with the same week of 2019 (left axis, 0 % = a normal year). Red line: the Shanghai → Rotterdam rate (right axis).</span><span data-l="fr" hidden>Depuis janvier 2023. Zone bleue : navires par jour dans le détroit comparés à la même semaine de 2019 (axe de gauche, 0 % = une année normale). Ligne rouge : le taux Shanghai → Rotterdam (axe de droite).</span></p>
+    </div>
+    <div class="nr-panel" id="event-moves">
+      <h3 class="nr-h3"><span data-l="en">4. What each shock did to freight</span><span data-l="fr" hidden>4. Ce que chaque choc a fait au fret</span></h3>
+      <div class="nr-tablewrap">
+        <table class="nr-table nr-table-ev" data-source="event_moves" data-row-key="id">
+          <thead><tr>
+            <th data-field="event_en"><span data-l="en">Event</span><span data-l="fr" hidden>Événement</span></th>
+            <th data-field="date"><span data-l="en">Start</span><span data-l="fr" hidden>Début</span></th>
+            <th data-field="index"><span data-l="en">Index</span><span data-l="fr" hidden>Indice</span></th>
+            <th data-field="base"><span data-l="en">Value at start</span><span data-l="fr" hidden>Valeur au départ</span></th>
+            <th data-field="h1" class="nr-wow"><span data-l="en">+1 week</span><span data-l="fr" hidden>+1 sem.</span></th>
+            <th data-field="h4" class="nr-wow"><span data-l="en">+4 weeks</span><span data-l="fr" hidden>+4 sem.</span></th>
+            <th data-field="h12" class="nr-wow"><span data-l="en">+12 weeks</span><span data-l="fr" hidden>+12 sem.</span></th>
+          </tr></thead>
+          <tbody data-draw="ev_body"></tbody>
+        </table>
+      </div>
+      <p class="nr-cap"><span data-l="en">Change of each index from the week the event starts. Red: freight got dearer; green: cheaper.</span><span data-l="fr" hidden>Variation de chaque indice depuis la semaine où l'événement commence. Rouge : le fret a renchéri ; vert : il a baissé.</span></p>
+    </div>
+  </section>
+
+  <section class="nr-sec" id="history">
+    <h2 class="nr-h2"><span data-l="en">Weekly history</span><span data-l="fr" hidden>Historique hebdomadaire</span></h2>
+    <div class="nr-bar"><span class="nr-bar-label"><span data-l="en">Columns</span><span data-l="fr" hidden>Colonnes</span></span><button type="button" class="nr-chip" data-tg="freight" aria-pressed="true"><span data-l="en">Freight</span><span data-l="fr" hidden>Fret</span></button><button type="button" class="nr-chip" data-tg="trend" aria-pressed="false"><span data-l="en">4 & 13-week change</span><span data-l="fr" hidden>Variation 4 et 13 sem.</span></button><button type="button" class="nr-chip" data-tg="eur" aria-pressed="false"><span data-l="en">Prices in €</span><span data-l="fr" hidden>Prix en €</span></button><button type="button" class="nr-chip" data-tg="routes" aria-pressed="false"><span data-l="en">Other Drewry routes</span><span data-l="fr" hidden>Autres routes Drewry</span></button><button type="button" class="nr-chip" data-tg="markets" aria-pressed="false"><span data-l="en">Markets</span><span data-l="fr" hidden>Marchés</span></button><button type="button" class="nr-chip" data-tg="straits" aria-pressed="false"><span data-l="en">Straits</span><span data-l="fr" hidden>Détroits</span></button><button type="button" class="nr-chip" data-tg="events" aria-pressed="true"><span data-l="en">Events</span><span data-l="fr" hidden>Événements</span></button></div>
+    <div class="nr-tablewrap">
+      <table class="nr-table" data-source="weekly_table" data-row-key="week">
+        <thead>
+          <tr>
+            <th data-field="week" tabindex="0"><span data-l="en">Week (Thu)</span><span data-l="fr" hidden>Semaine (jeu.)</span></th>
+            <th data-field="rotterdam" data-g="freight" tabindex="0">Rotterdam $/40ft</th>
+            <th data-field="rotterdam_wow" data-g="freight" class="nr-wow" tabindex="0"><span data-l="en">w/w</span><span data-l="fr" hidden>sem.</span></th>
+            <th data-field="genoa" data-g="freight" tabindex="0"><span data-l="en">Genoa $/40ft</span><span data-l="fr" hidden>Gênes $/40ft</span></th>
+            <th data-field="genoa_wow" data-g="freight" class="nr-wow" tabindex="0"><span data-l="en">w/w</span><span data-l="fr" hidden>sem.</span></th>
+            <th data-field="los_angeles" data-g="freight" tabindex="0">Los Angeles $/40ft</th>
+            <th data-field="los_angeles_wow" data-g="freight" class="nr-wow" tabindex="0"><span data-l="en">w/w</span><span data-l="fr" hidden>sem.</span></th>
+            <th data-field="ec_front" data-g="freight" tabindex="0">EC pts</th>
+            <th data-field="ec_front_wow" data-g="freight" class="nr-wow" tabindex="0"><span data-l="en">w/w</span><span data-l="fr" hidden>sem.</span></th>
+            <th data-field="rotterdam_4w" data-g="trend" class="nr-wow" tabindex="0"><span data-l="en">Rotterdam 4 wks</span><span data-l="fr" hidden>Rotterdam 4 sem.</span></th>
+            <th data-field="rotterdam_13w" data-g="trend" class="nr-wow" tabindex="0"><span data-l="en">Rotterdam 13 wks</span><span data-l="fr" hidden>Rotterdam 13 sem.</span></th>
+            <th data-field="genoa_4w" data-g="trend" class="nr-wow" tabindex="0"><span data-l="en">Genoa 4 wks</span><span data-l="fr" hidden>Gênes 4 sem.</span></th>
+            <th data-field="genoa_13w" data-g="trend" class="nr-wow" tabindex="0"><span data-l="en">Genoa 13 wks</span><span data-l="fr" hidden>Gênes 13 sem.</span></th>
+            <th data-field="rotterdam_eur" data-g="eur" tabindex="0">Rotterdam €/40ft</th>
+            <th data-field="genoa_eur" data-g="eur" tabindex="0"><span data-l="en">Genoa €/40ft</span><span data-l="fr" hidden>Gênes €/40ft</span></th>
+            <th data-field="composite" data-g="routes" tabindex="0">Composite $/40ft</th>
+            <th data-field="shanghai_new_york" data-g="routes" tabindex="0">Shanghai → New York</th>
+            <th data-field="rotterdam_shanghai" data-g="routes" tabindex="0">Rotterdam → Shanghai</th>
+            <th data-field="los_angeles_shanghai" data-g="routes" tabindex="0">LA → Shanghai</th>
+            <th data-field="new_york_rotterdam" data-g="routes" tabindex="0">New York → Rotterdam</th>
+            <th data-field="rotterdam_new_york" data-g="routes" tabindex="0">Rotterdam → New York</th>
+            <th data-field="brent" data-g="markets" tabindex="0"><span data-l="en">Brent $/bbl</span><span data-l="fr" hidden>Brent $/baril</span></th>
+            <th data-field="heating_oil" data-g="markets" tabindex="0"><span data-l="en">Gasoil $/gal</span><span data-l="fr" hidden>Gazole $/gal</span></th>
+            <th data-field="eurusd" data-g="markets" tabindex="0">EUR/USD</th>
+            <th data-field="maersk" data-g="markets" tabindex="0">Maersk DKK</th>
+            <th data-field="hapag" data-g="markets" tabindex="0">Hapag €</th>
+            <th data-field="suez" data-g="straits" tabindex="0"><span data-l="en">Suez ships/d</span><span data-l="fr" hidden>Suez nav./j</span></th>
+            <th data-field="suez_yoy" data-g="straits" class="nr-wow" tabindex="0">N-1</th>
+            <th data-field="bab_el_mandeb" data-g="straits" tabindex="0">Bab el-Mandeb</th>
+            <th data-field="bab_el_mandeb_yoy" data-g="straits" class="nr-wow" tabindex="0">N-1</th>
+            <th data-field="cape" data-g="straits" tabindex="0"><span data-l="en">Cape ships/d</span><span data-l="fr" hidden>Cap nav./j</span></th>
+            <th data-field="cape_yoy" data-g="straits" class="nr-wow" tabindex="0">N-1</th>
+            <th data-field="event_en" data-g="events" class="nr-evh" tabindex="0"><span data-l="en">Events under way</span><span data-l="fr" hidden>Événements en cours</span></th>
+          </tr>
+        </thead>
+        <tbody data-draw="table_body"></tbody>
+      </table>
+    </div>
+    <div class="nr-more">
+      <span class="nr-count" data-draw="table_count">—</span>
+      <button type="button" class="nr-btn" data-more="52"><span data-l="en">Show 52 more weeks</span><span data-l="fr" hidden>52 semaines de plus</span></button>
+      <button type="button" class="nr-btn" data-more="all"><span data-l="en">Show all since 2019</span><span data-l="fr" hidden>Tout depuis 2019</span></button>
+      <button type="button" class="nr-btn" data-more="reset" hidden><span data-l="en">Show less</span><span data-l="fr" hidden>Réduire</span></button>
+    </div>
+    <p class="nr-cap"><span data-l="en">Full history, newest first, whatever the period above. Pick column groups above; click a header to sort. Italics: no Drewry release that week, value interpolated.</span><span data-l="fr" hidden>Tout l'historique, le plus récent en haut, quelle que soit la période choisie. Choisissez les groupes de colonnes au-dessus ; cliquez sur un en-tête pour trier. En italique : pas de publication Drewry cette semaine-là, valeur interpolée.</span></p>
+  </section>
+
+  <details id="notes">
+    <summary><span data-l="en">Definitions and sources</span><span data-l="fr" hidden>Définitions et sources</span></summary>
+    <ul>
+      <li><span data-l="en">Drewry WCI: average spot price of a 40ft container on the route, published every Thursday. Missing weeks (mostly Christmas) are interpolated.</span><span data-l="fr" hidden>Drewry WCI : prix spot moyen d'un conteneur 40 pieds sur la route, publié chaque jeudi. Les semaines manquantes (surtout Noël) sont interpolées.</span></li>
+      <li><span data-l="en">EC futures: futures on the Shanghai → Europe container freight index (INE, Shanghai), in points; each day we keep the most traded contract. Available since 18 August 2023.</span><span data-l="fr" hidden>Contrat EC : contrat à terme sur l'indice de fret Shanghai → Europe (INE, Shanghai), en points ; chaque jour on garde le contrat le plus traité. Disponible depuis le 18 août 2023.</span></li>
+      <li><span data-l="en">Every series is aligned on Thursday; for EC futures, Brent and shares this is the last price known that day.</span><span data-l="fr" hidden>Toutes les séries sont ramenées au jeudi ; pour l'EC, le Brent et les actions, c'est le dernier cours connu ce jour-là.</span></li>
+      <li><span data-l="en">Events: the 12 shocks that moved freight most since 2019, dated from carrier advisories and press reports. Each chart shows only those that hit its route (Europe or the US West Coast).</span><span data-l="fr" hidden>Événements : les 12 chocs qui ont le plus fait bouger le fret depuis 2019, datés d'après les avis des armateurs et la presse. Chaque graphique ne montre que ceux qui touchent sa route (Europe ou côte ouest des États-Unis).</span></li>
+      <li><span data-l="en">Rebuilt weeks: Drewry's open chart has no Shanghai → New York and misses some weeks. Those values come from 281 reprints of Drewry's weekly release (2021–2026). A release is used if every value that can be checked against Drewry's chart matches to $1 (254 releases), or, for weeks the chart misses, if the weekly % changes it states fit the previous week (10 releases; this check agrees with Drewry's chart 99% of the time). 17 releases were rejected for a typo. Where two releases give the same New York week, they agree every time.</span><span data-l="fr" hidden>Semaines reconstituées : le graphique ouvert de Drewry n'a pas Shanghai → New York et manque certaines semaines. Ces valeurs viennent de 281 reprises du communiqué hebdomadaire de Drewry (2021–2026). Un communiqué est retenu si chaque valeur vérifiable contre le graphique Drewry correspond à 1 $ près (254 communiqués), ou, pour les semaines absentes du graphique, si les variations en % qu'il annonce collent à la semaine précédente (10 communiqués ; ce contrôle concorde avec le graphique Drewry dans 99 % des cas). 17 communiqués ont été rejetés pour une coquille. Quand deux communiqués donnent la même semaine pour New York, ils concordent à chaque fois.</span></li>
+      <li><span data-l="en">Snapshot of the Narrows data collection of 17 November 2026.</span><span data-l="fr" hidden>Copie de la collecte Narrows du 17 novembre 2026.</span></li>
+    </ul>
+  </details>
+
+  <footer class="nr-foot" id="credits">
+    <span><span data-l="en">Narrows: a side project by Ethan Breysse. Forecasts are locked every Thursday on GitHub before the outcome is known.</span><span data-l="fr" hidden>Narrows : projet personnel d'Ethan Breysse. Les prévisions sont figées chaque jeudi sur GitHub avant de connaître le résultat.</span></span>
+    <span><span data-l="en">Sources: Drewry WCI, INE (via Sina), IMF PortWatch, Yahoo Finance.</span><span data-l="fr" hidden>Sources : Drewry WCI, INE (via Sina), FMI PortWatch, Yahoo Finance.</span></span>
+  </footer>
+</div>
+
+</div>
