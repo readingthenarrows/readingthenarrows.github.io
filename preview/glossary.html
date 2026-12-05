@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Inter+Tight:wght@700&display=swap">
-<link rel="stylesheet" href="/assets/narrows.css?v=c852ad2b">
+<link rel="stylesheet" href="/assets/narrows.css?v=71bfa1ca">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -43,9 +43,64 @@
 
 <main id="main">
 <div class="wrap page">
-<div class="phead"><div class="l"><h1>Glossary</h1><p class="lede">Every value Narrows follows, explained for a buyer: what it is, its unit, source and frequency, and why it matters.</p></div></div>
-<div class="slot" style="min-height:60px">Search and filters: traffic · freight · markets · concepts</div>
-<div class="grid g4"><div class="slot" style="min-height:120px">Entry 1</div><div class="slot" style="min-height:120px">Entry 2</div><div class="slot" style="min-height:120px">Entry 3</div><div class="slot" style="min-height:120px">Entry 4</div><div class="slot" style="min-height:120px">Entry 5</div><div class="slot" style="min-height:120px">Entry 6</div><div class="slot" style="min-height:120px">Entry 7</div><div class="slot" style="min-height:120px">Entry 8</div></div>
+<div class="phead"><div class="l"><h1>Glossary</h1><p class="lede">Every value Narrows follows, explained for a buyer: what it is, its unit, its source and why it matters.</p></div></div>
+<div class="gtools">
+  <label class="gsearch"><span class="label">Search</span><input id="gq" type="search" placeholder="e.g. WCI, transit…" autocomplete="off"></label>
+  <div class="seg" role="group" aria-label="Type">
+    <button type="button" data-gt="all" aria-pressed="true">All</button>
+<button type="button" data-gt="traffic" aria-pressed="false">Traffic</button><button type="button" data-gt="freight" aria-pressed="false">Freight</button><button type="button" data-gt="markets" aria-pressed="false">Markets</button><button type="button" data-gt="concepts" aria-pressed="false">Concepts</button>  </div>
+</div>
+<div class="gl" id="gl">
+  <a class="gcard" href="glossary/wci.html" data-type="freight" data-name="drewry world container index (wci)">
+    <span class="gh"><b>Drewry World Container Index (WCI)</b><span class="tag">Freight</span></span>
+    <span class="gs">The weekly spot price to ship one 40-foot container on the main East–West routes.</span>
+<span class="glive"><span class="label">Shanghai → Rotterdam</span><span class="num">$3,994</span><span class="c dearer">+14.6 %</span></span>  </a>
+  <div class="gcard soon" data-type="traffic" data-name="transit">
+    <span class="gh"><b>Transit</b><span class="tag">Traffic</span></span>
+    <span class="label">Coming soon</span>
+  </div>
+  <div class="gcard soon" data-type="traffic" data-name="chokepoint">
+    <span class="gh"><b>Chokepoint</b><span class="tag">Traffic</span></span>
+    <span class="label">Coming soon</span>
+  </div>
+  <div class="gcard soon" data-type="traffic" data-name="ais">
+    <span class="gh"><b>AIS</b><span class="tag">Traffic</span></span>
+    <span class="label">Coming soon</span>
+  </div>
+  <div class="gcard soon" data-type="concepts" data-name="normal week">
+    <span class="gh"><b>Normal week</b><span class="tag">Concepts</span></span>
+    <span class="label">Coming soon</span>
+  </div>
+  <div class="gcard soon" data-type="traffic" data-name="cape share">
+    <span class="gh"><b>Cape share</b><span class="tag">Traffic</span></span>
+    <span class="label">Coming soon</span>
+  </div>
+  <div class="gcard soon" data-type="freight" data-name="40-foot container (feu)">
+    <span class="gh"><b>40-foot container (FEU)</b><span class="tag">Freight</span></span>
+    <span class="label">Coming soon</span>
+  </div>
+  <div class="gcard soon" data-type="freight" data-name="spot rate">
+    <span class="gh"><b>Spot rate</b><span class="tag">Freight</span></span>
+    <span class="label">Coming soon</span>
+  </div>
+  <div class="gcard soon" data-type="markets" data-name="ec futures">
+    <span class="gh"><b>EC futures</b><span class="tag">Markets</span></span>
+    <span class="label">Coming soon</span>
+  </div>
+  <div class="gcard soon" data-type="freight" data-name="general rate increase (gri)">
+    <span class="gh"><b>General rate increase (GRI)</b><span class="tag">Freight</span></span>
+    <span class="label">Coming soon</span>
+  </div>
+  <div class="gcard soon" data-type="markets" data-name="prediction market">
+    <span class="gh"><b>Prediction market</b><span class="tag">Markets</span></span>
+    <span class="label">Coming soon</span>
+  </div>
+  <div class="gcard soon" data-type="concepts" data-name="rps score">
+    <span class="gh"><b>RPS score</b><span class="tag">Concepts</span></span>
+    <span class="label">Coming soon</span>
+  </div>
+</div>
+<p class="def" id="gnone" hidden>No entry matches.</p>
 </div>
 </main>
 
@@ -73,6 +128,20 @@
   </div>
   <div class="legal"><div class="wrap"><span>© 2026 Narrows · readingthenarrows.github.io</span></div></div>
 </footer>
-<script src="/assets/ticker.js?v=c852ad2b" defer></script>
-</body>
+<script src="/assets/ticker.js?v=71bfa1ca" defer></script>
+<script>
+{
+  const q = document.getElementById('gq'), cards = [...document.querySelectorAll('#gl > *')], none = document.getElementById('gnone');
+  let type = 'all';
+  const apply = () => {
+    const s = (q.value || '').trim().toLowerCase(); let n = 0;
+    cards.forEach((c) => { const ok = (type === 'all' || c.dataset.type === type) && (!s || c.dataset.name.includes(s) || c.textContent.toLowerCase().includes(s)); c.hidden = !ok; if (ok) n++; });
+    none.hidden = n > 0;
+  };
+  q.addEventListener('input', apply);
+  document.querySelectorAll('[data-gt]').forEach((b) => b.addEventListener('click', () => {
+    type = b.dataset.gt; document.querySelectorAll('[data-gt]').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); apply();
+  }));
+}
+</script></body>
 </html>

@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Inter+Tight:wght@700&display=swap">
-<link rel="stylesheet" href="/assets/narrows.css?v=c852ad2b">
+<link rel="stylesheet" href="/assets/narrows.css?v=71bfa1ca">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -43,13 +43,84 @@
 
 <main id="main">
 <div class="wrap page">
-<div class="phead"><div class="l"><h1>Method</h1><p class="lede">Every rule, published in plain words with a small diagram.</p></div></div>
-<section class="sec"><h2>Normal</h2><div class="slot" style="min-height:120px">Text and diagram · in progress</div></section>
-<section class="sec"><h2>Alerts</h2><div class="slot" style="min-height:120px">Text and diagram · in progress</div></section>
-<section class="sec"><h2>Corridors</h2><div class="slot" style="min-height:120px">Text and diagram · in progress</div></section>
-<section class="sec"><h2>Model</h2><div class="slot" style="min-height:120px">Text and diagram · in progress</div></section>
-<section class="sec"><h2>Scores</h2><div class="slot" style="min-height:120px">Text and diagram · in progress</div></section>
-<section class="sec"><h2>Versions</h2><div class="slot" style="min-height:120px">Text and diagram · in progress</div></section>
+<div class="phead"><div class="l"><h1>Method</h1><p class="lede">Every rule Narrows uses, in plain words, with what it can and cannot say.</p></div></div>
+<nav class="toc" aria-label="Sections"><a href="#normal">Normal</a><a href="#alerts">Alerts</a><a href="#routes">Routes</a><a href="#model">Model</a><a href="#scores">Scores</a><a href="#versions">Versions</a><a href="#limits">Limits</a></nav>
+
+<section class="msec" id="normal">
+  <div class="mt"><span class="label">01 · Normal</span><h2>A normal week is the same week in 2019 and 2023, two years without a crisis</h2>
+  <p>For each week of the year, Narrows averages the traffic of the same week in 2019 and in 2023. 2020 to 2022 are left out (Covid, port congestion) and so is 2023 after October, when the Red Sea crisis began: for November and December the normal therefore rests on 2019 alone.</p></div>
+  <figure class="mfig"><svg viewBox="0 0 360 150" role="img" aria-label="Normal week: average of 2019 and 2023">
+    <g font-family="Geist Mono, monospace" font-size="11" fill="#3D5270">
+      <rect x="30" y="40" width="60" height="80" fill="#BFCEDC"/><text x="60" y="138" text-anchor="middle">2019</text>
+      <rect x="120" y="30" width="60" height="90" fill="#BFCEDC"/><text x="150" y="138" text-anchor="middle">2023</text>
+      <text x="215" y="85" text-anchor="middle" font-size="16" fill="#16233A">→</text>
+      <rect x="250" y="35" width="60" height="85" fill="#16233A"/><text x="280" y="138" text-anchor="middle" fill="#16233A">normal</text>
+      <line x1="20" x2="330" y1="120.5" y2="120.5" stroke="#16233A"/>
+    </g></svg></figure>
+</section>
+
+<section class="msec" id="alerts">
+  <div class="mt"><span class="label">02 · Alerts</span><h2>A gap counts when it is far larger than the usual week-to-week variation</h2>
+  <p>Traffic always moves a little. Narrows measures that usual variation for each chokepoint. A gap beyond 2 times the usual variation is marked; beyond 3 times it is strong. The reader sees the gap in %: “Suez: −21 % vs normal”. Limit: only two reference years.</p></div>
+  <figure class="mfig"><svg viewBox="0 0 360 150" role="img" aria-label="Usual range and alert thresholds">
+    <g font-family="Geist Mono, monospace" font-size="10.5">
+      <rect x="20" y="20" width="250" height="110" fill="#FAF8F4" stroke="#DCD5C8"/>
+      <rect x="20" y="57" width="250" height="36" fill="#DCD5C8" fill-opacity=".6"/>
+      <line x1="20" x2="270" y1="75" y2="75" stroke="#737D8C" stroke-dasharray="4 3"/>
+      <line x1="20" x2="270" y1="45" y2="45" stroke="#16233A" stroke-dasharray="2 3"/><line x1="20" x2="270" y1="105" y2="105" stroke="#16233A" stroke-dasharray="2 3"/>
+      <line x1="20" x2="270" y1="30" y2="30" stroke="#C62828"/><line x1="20" x2="270" y1="120" y2="120" stroke="#C62828"/>
+      <text x="278" y="78" fill="#5B6474">normal</text><text x="278" y="48" fill="#16233A">marked</text><text x="278" y="33" fill="#C62828">strong</text>
+      <text x="278" y="108" fill="#16233A">marked</text><text x="278" y="123" fill="#C62828">strong</text>
+    </g></svg></figure>
+</section>
+
+<section class="msec" id="routes">
+  <div class="mt"><span class="label">03 · Routes</span><h2>A chokepoint is a gate; a route is the whole trip from an Asian to a European port</h2>
+  <p>Narrows follows six chokepoints grouped into three routes: the Suez route (Bab el-Mandeb, Suez, Gibraltar), the Cape route (the detour around Africa) and the Gulf route (Hormuz, oil and gas). Malacca is the entry common to all three. Each route shows its chokepoint furthest from normal.</p></div>
+  <figure class="mfig"><svg viewBox="0 0 400 150" role="img" aria-label="The three routes">
+    <g font-family="Geist, sans-serif" font-size="11" fill="#16233A">
+      <path d="M330 75 H250" stroke="#737D8C" stroke-width="2"/><path d="M250 75 C200 75 190 35 140 35 H30" stroke="#C62828" stroke-width="2" fill="none"/>
+      <path d="M250 75 C200 75 190 120 140 120 C90 120 60 100 30 100" stroke="#16233A" stroke-width="2" fill="none"/>
+      <path d="M250 75 C230 75 225 60 205 60" stroke="#C62828" stroke-width="2" fill="none" stroke-dasharray="4 3"/>
+      <rect x="244" y="69" width="12" height="12" transform="rotate(45 250 75)" fill="#16233A"/><text x="262" y="95">Malacca</text>
+      <text x="335" y="79">Shanghai</text><text x="30" y="27">Rotterdam</text>
+      <text x="100" y="27" fill="#C62828">Suez route</text><text x="70" y="137">Cape route</text><text x="160" y="56" fill="#C62828">Gulf</text>
+    </g></svg></figure>
+</section>
+
+<section class="msec" id="model">
+  <div class="mt"><span class="label">04 · Model</span><h2>A simple logistic regression gives a direction and its probability</h2>
+  <p>Every Thursday, after Drewry publishes, the model reads the data known that day and gives, for each variable, the probability that it goes up, stays stable or goes down, 1 and 4 weeks ahead. “Stable” means a move smaller than a band fixed in advance for each series. Narrows measures a lead, not a cause: traffic moves before prices, it does not prove it moves them.</p></div>
+  <figure class="mfig"><div class="flow">
+    <span>Data known on Thursday</span><i>→</i><span>Logistic regression</span><i>→</i><span class="pr"><b class="up">▲ 62 %</b><b>= 25 %</b><b class="dn">▼ 13 %</b></span><i>→</i><span>Locked Thu 18:00 UTC, published Friday</span>
+  </div><figcaption class="label">Example of output, not a forecast</figcaption></figure>
+</section>
+
+<section class="msec" id="scores">
+  <div class="mt"><span class="label">05 · Scores</span><h2>Narrows is scored in public against “nothing changes”</h2>
+  <p>Each forecast is compared with what happened. The main score, the RPS, rewards probabilities that were both right and confident; lower is better. Narrows must beat a forecaster who always says “nothing changes”, and is also compared with Drewry’s own forecast and with prediction markets when one exists. No forecast is ever deleted.</p></div>
+  <figure class="mfig"><div class="scorebars">
+    <div><span class="label">Narrows</span><i style="width:58.449999999999996%"></i><b>0.167</b></div>
+    <div><span class="label">Nothing changes</span><i class="ref" style="width:84.0%"></i><b>0.240</b></div>
+  </div><figcaption class="label">RPS on the 2024–2026 test, WCI routes · lower is better</figcaption></figure>
+</section>
+
+<section class="msec" id="versions">
+  <div class="mt"><span class="label">06 · Versions</span><h2>Each model change gets a version number; old versions keep running</h2>
+  <p>The settings of v0.1 were fixed on 10 November 2026, before any forecast. The next versions are scored side by side with it, and every change is logged on GitHub.</p></div>
+  <figure class="mfig"><div class="timeline"><span><b>v0.1</b>10 Nov 2026 · settings fixed</span><span><b>1 Jan 2027</b>first official forecasts</span><span class="soon"><b>v0.2</b>end of Feb 2027 · compared with v0.1</span></div></figure>
+</section>
+
+<section class="msec" id="limits">
+  <div class="mt"><span class="label">07 · Limits</span><h2>What the data cannot see</h2>
+  <ul class="lim">
+    <li>Traffic is counted from ship transponders (AIS). In Hormuz many ships cross with transponders off: the figure is a floor.</li>
+    <li>PortWatch publishes a few days late, so nothing on Narrows is real time.</li>
+    <li>The normal rests on two reference years, and on 2019 alone for November and December.</li>
+    <li>Drewry publishes weekly values only; weeks without a release are interpolated and shown in italics.</li>
+    <li>A correlation shows a link, not a cause.</li>
+  </ul></div>
+</section>
 </div>
 </main>
 
@@ -77,6 +148,6 @@
   </div>
   <div class="legal"><div class="wrap"><span>© 2026 Narrows · readingthenarrows.github.io</span></div></div>
 </footer>
-<script src="/assets/ticker.js?v=c852ad2b" defer></script>
+<script src="/assets/ticker.js?v=71bfa1ca" defer></script>
 </body>
 </html>

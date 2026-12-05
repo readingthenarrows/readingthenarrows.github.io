@@ -1,8 +1,31 @@
 {% extends "base.html" %}{% import "_macros.html" as m with context %}
 {% block title %}{{ t.nav.about }}{% endblock %}
+{% set courses = [
+  ('MITx SC0x · Supply Chain Analytics', L('Normal, alerts, logistic regression, out-of-sample test', 'Normale, alertes, régression logistique, test hors échantillon')),
+  ('MITx SC1x · Supply Chain Fundamentals', L('The “nothing changes” baseline, forecast errors, 7-day averages', 'La référence « rien ne change », les erreurs de prévision, les moyennes sur 7 jours')),
+  ('MITx SC3x · Supply Chain Dynamics', L('Traffic moves before prices: measuring the delay', 'Le trafic bouge avant le prix : mesurer ce délai')),
+  ('SKEMA · Advanced Supply Chain Risk Management', L('Chokepoint map, early-warning alerts, news notes as a risk register', 'Carte des détroits, alertes précoces, fiches news comme registre des risques')),
+  ('SKEMA · Strategic Procurement', L('Why a buyer follows spot rates and freight futures', 'Pourquoi un acheteur suit les taux spot et le contrat EC')),
+  ('SKEMA · Research Methods', L('Forecasts locked before the outcome, none ever deleted', 'Prévisions verrouillées avant le résultat, aucune jamais effacée'))] %}
 {% block body %}
-{{ m.head(L('About', 'À propos'), L('Narrows is an independent research project by Ethan Breysse, MSc student in supply chain and procurement.', 'Narrows est un projet de recherche indépendant d’Ethan Breysse, étudiant en MSc supply chain et achats.')) }}
-<div class="card"><b>{{ L('Looking for a procurement internship from May 2027.', 'En recherche de stage en achats à partir de mai 2027.') }}</b></div>
-{{ m.slot(L('About text · to be written', 'Texte À propos · à rédiger'), 200) }}
-<p><a href="sources.html">{{ t.foot_all_sources }} →</a></p>
+<div class="about">
+  <div class="ab-main">
+    <span class="label">{{ L('About', 'À propos') }}</span>
+    <h1>Ethan Breysse</h1>
+    <p class="lede">{{ L('MSc Global Supply Chain Management & Procurement, SKEMA Business School · MITx MicroMasters in Supply Chain Management', 'MSc Global Supply Chain Management & Procurement, SKEMA Business School · MicroMasters MITx en Supply Chain Management') }}</p>
+    <div class="ab-cta"><b>{{ L('Looking for a procurement role from May 2027, in Europe.', 'En recherche d’un poste en achats à partir de mai 2027, en Europe.') }}</b>
+      <a class="btn" href="https://www.linkedin.com/" rel="noopener">LinkedIn →</a></div>
+    <section class="sec"><h2>{{ L('Why Narrows', 'Pourquoi Narrows') }}</h2>
+      <p class="prose">{{ L('Freight prices react to what happens at a few narrow passages: Suez, Bab el-Mandeb, Hormuz, the Cape. Narrows reads the traffic through those chokepoints every week, forecasts Asia–Europe container freight one and four weeks ahead, and scores itself in public against the market. It is built for buyers who need to know what moving goods from Asia will cost, before prices move.', 'Les prix du fret réagissent à ce qui se passe dans quelques passages étroits : Suez, Bab el-Mandeb, Ormuz, le Cap. Narrows lit chaque semaine le trafic de ces détroits, prévoit le fret conteneur Asie–Europe à une et quatre semaines, et se note en public face au marché. Il est pensé pour les acheteurs qui ont besoin de savoir ce que coûtera le transport depuis l’Asie, avant que les prix bougent.') }}</p></section>
+    <section class="sec"><h2>{{ L('Link with my thesis', 'Lien avec ma thèse') }}</h2>
+      <p class="prose">{{ L('Narrows feeds my master’s thesis, “Reading the Narrows”: does chokepoint traffic improve freight forecasts? The historical test, the measured lead of traffic over prices and the scores against the markets are its material.', 'Narrows nourrit ma thèse de master, « Reading the Narrows » : le trafic des détroits améliore-t-il la prévision du fret ? Le test historique, l’avance mesurée du trafic sur les prix et les scores face aux marchés en sont la matière.') }}</p></section>
+    <section class="sec"><h2>{{ L('Built on my coursework', 'Construit sur mes cours') }}</h2>
+      <div class="courses">{% for c, w in courses %}<div><b>{{ c }}</b><span>{{ w }}</span></div>{% endfor %}</div></section>
+  </div>
+  <aside class="ab-side">
+    <div class="card"><h2>{{ L('The project', 'Le projet') }}</h2>
+      <dl class="idc"><dt>{{ L('Started', 'Début') }}</dt><dd>{{ L('October 2026', 'Octobre 2026') }}</dd><dt>{{ L('Forecasts', 'Prévisions') }}</dt><dd>{{ L('Every Friday from 1 Jan 2027', 'Chaque vendredi dès le 1er janv. 2027') }}</dd><dt>{{ L('Cost', 'Coût') }}</dt><dd>{{ L('Free data, free hosting', 'Données et hébergement gratuits') }}</dd></dl>
+      <p class="ablinks"><a href="https://github.com/readingthenarrows/Narrows" rel="noopener">{{ L('Code on GitHub', 'Code sur GitHub') }} →</a><br><a href="method.html">{{ t.nav.method }} →</a><br><a href="sources.html">{{ L('Sources and terms', 'Sources et conditions') }} →</a></p></div>
+  </aside>
+</div>
 {% endblock %}

@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Inter+Tight:wght@700&display=swap">
-<link rel="stylesheet" href="/assets/narrows.css?v=c852ad2b">
+<link rel="stylesheet" href="/assets/narrows.css?v=71bfa1ca">
 </head>
 <body>
 <a class="skip" href="#main">Aller au contenu</a>
@@ -43,9 +43,64 @@
 
 <main id="main">
 <div class="wrap page">
-<div class="phead"><div class="l"><h1>Lexique</h1><p class="lede">Chaque valeur suivie par Narrows, expliquée pour un acheteur : ce que c’est, son unité, sa source, sa fréquence et pourquoi elle compte.</p></div></div>
-<div class="slot" style="min-height:60px">Recherche et filtres : trafic · fret · marchés · notions</div>
-<div class="grid g4"><div class="slot" style="min-height:120px">Fiche 1</div><div class="slot" style="min-height:120px">Fiche 2</div><div class="slot" style="min-height:120px">Fiche 3</div><div class="slot" style="min-height:120px">Fiche 4</div><div class="slot" style="min-height:120px">Fiche 5</div><div class="slot" style="min-height:120px">Fiche 6</div><div class="slot" style="min-height:120px">Fiche 7</div><div class="slot" style="min-height:120px">Fiche 8</div></div>
+<div class="phead"><div class="l"><h1>Lexique</h1><p class="lede">Chaque valeur suivie par Narrows, expliquée pour un acheteur : ce que c’est, son unité, sa source et pourquoi elle compte.</p></div></div>
+<div class="gtools">
+  <label class="gsearch"><span class="label">Rechercher</span><input id="gq" type="search" placeholder="ex. WCI, transit…" autocomplete="off"></label>
+  <div class="seg" role="group" aria-label="Type">
+    <button type="button" data-gt="all" aria-pressed="true">Tous</button>
+<button type="button" data-gt="traffic" aria-pressed="false">Trafic</button><button type="button" data-gt="freight" aria-pressed="false">Fret</button><button type="button" data-gt="markets" aria-pressed="false">Marchés</button><button type="button" data-gt="concepts" aria-pressed="false">Notions</button>  </div>
+</div>
+<div class="gl" id="gl">
+  <a class="gcard" href="glossary/wci.html" data-type="freight" data-name="world container index de drewry (wci)">
+    <span class="gh"><b>World Container Index de Drewry (WCI)</b><span class="tag">Fret</span></span>
+    <span class="gs">Le prix spot hebdomadaire pour expédier un conteneur de 40 pieds sur les grandes routes Est–Ouest.</span>
+<span class="glive"><span class="label">Shanghai → Rotterdam</span><span class="num">3 994 $</span><span class="c dearer">+14,6 %</span></span>  </a>
+  <div class="gcard soon" data-type="traffic" data-name="transit">
+    <span class="gh"><b>Transit</b><span class="tag">Trafic</span></span>
+    <span class="label">Bientôt</span>
+  </div>
+  <div class="gcard soon" data-type="traffic" data-name="détroit">
+    <span class="gh"><b>Détroit</b><span class="tag">Trafic</span></span>
+    <span class="label">Bientôt</span>
+  </div>
+  <div class="gcard soon" data-type="traffic" data-name="ais">
+    <span class="gh"><b>AIS</b><span class="tag">Trafic</span></span>
+    <span class="label">Bientôt</span>
+  </div>
+  <div class="gcard soon" data-type="concepts" data-name="semaine normale">
+    <span class="gh"><b>Semaine normale</b><span class="tag">Notions</span></span>
+    <span class="label">Bientôt</span>
+  </div>
+  <div class="gcard soon" data-type="traffic" data-name="part du cap">
+    <span class="gh"><b>Part du Cap</b><span class="tag">Trafic</span></span>
+    <span class="label">Bientôt</span>
+  </div>
+  <div class="gcard soon" data-type="freight" data-name="conteneur de 40 pieds (feu)">
+    <span class="gh"><b>Conteneur de 40 pieds (FEU)</b><span class="tag">Fret</span></span>
+    <span class="label">Bientôt</span>
+  </div>
+  <div class="gcard soon" data-type="freight" data-name="taux spot">
+    <span class="gh"><b>Taux spot</b><span class="tag">Fret</span></span>
+    <span class="label">Bientôt</span>
+  </div>
+  <div class="gcard soon" data-type="markets" data-name="contrat ec">
+    <span class="gh"><b>Contrat EC</b><span class="tag">Marchés</span></span>
+    <span class="label">Bientôt</span>
+  </div>
+  <div class="gcard soon" data-type="freight" data-name="hausse générale de tarif (gri)">
+    <span class="gh"><b>Hausse générale de tarif (GRI)</b><span class="tag">Fret</span></span>
+    <span class="label">Bientôt</span>
+  </div>
+  <div class="gcard soon" data-type="markets" data-name="marché de prédiction">
+    <span class="gh"><b>Marché de prédiction</b><span class="tag">Marchés</span></span>
+    <span class="label">Bientôt</span>
+  </div>
+  <div class="gcard soon" data-type="concepts" data-name="score rps">
+    <span class="gh"><b>Score RPS</b><span class="tag">Notions</span></span>
+    <span class="label">Bientôt</span>
+  </div>
+</div>
+<p class="def" id="gnone" hidden>Aucune fiche ne correspond.</p>
 </div>
 </main>
 
@@ -73,6 +128,20 @@
   </div>
   <div class="legal"><div class="wrap"><span>© 2026 Narrows · readingthenarrows.github.io</span><span>Version française traduite automatiquement à partir de l&#39;anglais, relue en cas de doute.</span></div></div>
 </footer>
-<script src="/assets/ticker.js?v=c852ad2b" defer></script>
-</body>
+<script src="/assets/ticker.js?v=71bfa1ca" defer></script>
+<script>
+{
+  const q = document.getElementById('gq'), cards = [...document.querySelectorAll('#gl > *')], none = document.getElementById('gnone');
+  let type = 'all';
+  const apply = () => {
+    const s = (q.value || '').trim().toLowerCase(); let n = 0;
+    cards.forEach((c) => { const ok = (type === 'all' || c.dataset.type === type) && (!s || c.dataset.name.includes(s) || c.textContent.toLowerCase().includes(s)); c.hidden = !ok; if (ok) n++; });
+    none.hidden = n > 0;
+  };
+  q.addEventListener('input', apply);
+  document.querySelectorAll('[data-gt]').forEach((b) => b.addEventListener('click', () => {
+    type = b.dataset.gt; document.querySelectorAll('[data-gt]').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); apply();
+  }));
+}
+</script></body>
 </html>

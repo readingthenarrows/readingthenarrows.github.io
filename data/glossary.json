@@ -1,0 +1,40 @@
+[
+  {
+    "id": "wci",
+    "status": "live",
+    "type": "freight",
+    "name": {"en": "Drewry World Container Index (WCI)", "fr": "World Container Index de Drewry (WCI)"},
+    "short": {"en": "The weekly spot price to ship one 40-foot container on the main East–West routes.", "fr": "Le prix spot hebdomadaire pour expédier un conteneur de 40 pieds sur les grandes routes Est–Ouest."},
+    "definition": {
+      "en": "The World Container Index is published every Thursday by Drewry, a maritime research firm based in London. It gives the spot price, in US dollars, to ship one 40-foot container on eight East–West routes, all charges included, plus their average, the composite. A spot price is the price paid for a box booked now, as opposed to a contract rate agreed for a year.",
+      "fr": "Le World Container Index est publié chaque jeudi par Drewry, un cabinet d'études maritimes basé à Londres. Il donne le prix spot, en dollars, pour expédier un conteneur de 40 pieds sur huit routes Est–Ouest, frais compris, ainsi que leur moyenne, le composite. Un prix spot est le prix payé pour un conteneur réservé maintenant, par opposition à un tarif contractuel fixé pour un an."
+    },
+    "why": {
+      "en": "For a buyer, the WCI is the quickest public read of what moving goods from Asia costs this week. Contract rates follow it with a delay, and carriers use its moves to justify surcharges. Narrows forecasts the two Asia–Europe routes: Shanghai → Rotterdam and Shanghai → Genoa.",
+      "fr": "Pour un acheteur, le WCI est la lecture publique la plus rapide de ce que coûte cette semaine le transport depuis l'Asie. Les tarifs contractuels le suivent avec retard, et les armateurs s'appuient sur ses hausses pour justifier des surcharges. Narrows prévoit les deux routes Asie–Europe : Shanghai → Rotterdam et Shanghai → Gênes."
+    },
+    "example": {
+      "en": "A 40-foot container holds about 67 m³. At {rtm} per box, a shipment of 10,000 items in one container carries a freight cost of about {per_item} per item.",
+      "fr": "Un conteneur de 40 pieds contient environ 67 m³. À {rtm} le conteneur, un envoi de 10 000 articles dans un conteneur porte un coût de fret d'environ {per_item} par article."
+    },
+    "unit": {"en": "US dollars per 40-foot container ($/40ft)", "fr": "Dollars par conteneur de 40 pieds ($/40ft)"},
+    "source": {"en": "Drewry, published figures", "fr": "Drewry, chiffres publiés"},
+    "frequency": {"en": "Weekly, on Thursday", "fr": "Hebdomadaire, le jeudi"},
+    "lag": {"en": "None: published the same day", "fr": "Aucun : publié le jour même"},
+    "since": "2019",
+    "live": "shanghai_rotterdam",
+    "related": ["feu", "spot-rate", "ec-futures", "gri"],
+    "seen": ["data", "outlook", "ticker"]
+  },
+  {"id": "transit", "status": "planned", "type": "traffic", "name": {"en": "Transit", "fr": "Transit"}},
+  {"id": "chokepoint", "status": "planned", "type": "traffic", "name": {"en": "Chokepoint", "fr": "Détroit"}},
+  {"id": "ais", "status": "planned", "type": "traffic", "name": {"en": "AIS", "fr": "AIS"}},
+  {"id": "normal-week", "status": "planned", "type": "concepts", "name": {"en": "Normal week", "fr": "Semaine normale"}},
+  {"id": "cape-share", "status": "planned", "type": "traffic", "name": {"en": "Cape share", "fr": "Part du Cap"}},
+  {"id": "feu", "status": "planned", "type": "freight", "name": {"en": "40-foot container (FEU)", "fr": "Conteneur de 40 pieds (FEU)"}},
+  {"id": "spot-rate", "status": "planned", "type": "freight", "name": {"en": "Spot rate", "fr": "Taux spot"}},
+  {"id": "ec-futures", "status": "planned", "type": "markets", "name": {"en": "EC futures", "fr": "Contrat EC"}},
+  {"id": "gri", "status": "planned", "type": "freight", "name": {"en": "General rate increase (GRI)", "fr": "Hausse générale de tarif (GRI)"}},
+  {"id": "prediction-market", "status": "planned", "type": "markets", "name": {"en": "Prediction market", "fr": "Marché de prédiction"}},
+  {"id": "rps", "status": "planned", "type": "concepts", "name": {"en": "RPS score", "fr": "Score RPS"}}
+]

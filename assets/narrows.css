@@ -260,3 +260,39 @@ td a{text-decoration:none}td a:hover{text-decoration:underline}
 [hidden]{display:none!important}
 .maptools{flex-wrap:nowrap}.maptools .mt{flex:1}
 @media(max-width:600px){.maptools{flex-wrap:wrap}.maptools h2{font-size:17px}}
+/* glossary */
+.gtools{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:flex-end;justify-content:space-between}
+.gsearch{display:grid;gap:6px;flex:1 1 280px;max-width:420px}
+.gsearch input{font:400 16px/1.2 var(--sans);padding:11px 12px;border:1px solid var(--ink);background:#fff;color:var(--ink);min-height:44px}
+.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:12px}
+.gcard{display:grid;gap:8px;align-content:start;background:var(--card);border:1px solid var(--rule);padding:16px;text-decoration:none;color:var(--ink);min-height:120px}
+a.gcard:hover{border-color:var(--ink)}a.gcard:hover b{text-decoration:underline}
+.gcard .gh{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.gcard b{font-weight:600;line-height:1.3}
+.gcard .gs{font-size:14px;color:var(--sea-text)}
+.gcard.soon{background:transparent;border-style:dashed;color:var(--sea-text)}
+.glive{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;border-top:1px solid var(--rule);padding-top:8px}.glive .num{font:500 18px/1 var(--mono)}
+.glive .c,.kpi .c{font:500 13px/1 var(--mono)}
+.example{background:var(--card);border-left:0;border:1px solid var(--rule);padding:14px;display:grid;gap:6px}.example p{margin:0}
+.idc{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;margin:0;font-size:14px}.idc dt{font:500 11px/1.6 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--sea-text)}.idc dd{margin:0}
+.lchart{width:100%;height:auto;display:block}
+/* method */
+.toc{display:flex;flex-wrap:wrap;gap:6px 18px;border-bottom:1px solid var(--rule);padding-bottom:12px;font:500 12px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.06em}
+.toc a{text-decoration:none;color:var(--sea-text)}.toc a:hover{color:var(--ink)}
+.msec{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 40px;align-items:start;border-top:1px solid var(--ink);padding-top:18px;scroll-margin-top:90px}
+.msec .mt{display:grid;gap:10px}.msec h2{font-size:21px;line-height:1.3}.msec p{margin:0;font-size:15.5px;max-width:68ch}
+.mfig{margin:0;background:var(--card);border:1px solid var(--rule);padding:14px;display:grid;gap:8px}.mfig svg{width:100%;height:auto}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px}.flow span{border:1px solid var(--ink);padding:8px 10px;background:#fff}.flow i{font-style:normal}
+.flow .pr{display:grid;gap:2px;font:500 12px var(--mono)}.flow .up{color:var(--up)}.flow .dn{color:var(--down)}
+.scorebars{display:grid;gap:10px}.scorebars div{display:grid;grid-template-columns:110px 1fr auto;gap:10px;align-items:center}.scorebars i{display:block;height:14px;background:var(--ink)}.scorebars i.ref{background:var(--normal)}.scorebars b{font:500 14px var(--mono)}
+.timeline{display:grid;gap:10px;border-left:2px solid var(--ink);padding-left:14px}.timeline span{display:grid;font-size:13px;color:var(--sea-text)}.timeline b{color:var(--ink);font:500 14px var(--mono)}.timeline .soon b{color:var(--sea-text)}
+.lim{margin:0;padding-left:18px;display:grid;gap:8px;font-size:15px;max-width:70ch}
+@media(max-width:820px){.msec{grid-template-columns:1fr}}
+/* about */
+.about{display:flex;flex-wrap:wrap;gap:28px 40px;align-items:flex-start}
+.ab-main{flex:999 1 560px;display:grid;gap:22px}.ab-side{flex:1 1 280px;display:grid;gap:16px}
+.ab-cta{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;border:1px solid var(--ink);border-top-width:3px;background:var(--card);padding:16px 18px}
+.courses{display:grid;gap:0;border-top:1px solid var(--rule)}.courses div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px;padding:10px 0;border-bottom:1px solid var(--rule);font-size:14px}.courses span{color:var(--sea-text)}
+@media(max-width:640px){.courses div{grid-template-columns:1fr;gap:2px}}
+.phead .tag{justify-self:start;width:max-content}
+.idc{grid-template-columns:minmax(0,110px) minmax(0,1fr)}.idc dt{overflow-wrap:anywhere}
+.ablinks{line-height:2;margin:12px 0 0}

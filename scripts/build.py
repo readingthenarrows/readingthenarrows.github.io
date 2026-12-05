@@ -447,6 +447,58 @@ def mini_chart(hist: list[dict], state: str, lang: str) -> str:
             f'</svg>')
 
 
+GLOSSARY_FILE = ROOT / "data" / "glossary.json"
+GTYPES = {"traffic": ("Traffic", "Trafic"), "freight": ("Freight", "Fret"), "markets": ("Markets", "Marchés"), "concepts": ("Concepts", "Notions")}
+
+
+def line_chart(rows: list[dict], key: str, lang: str, n: int = 26, unit: str = "$") -> str:
+    pts = [(r["week"], r[key]) for r in rows if r.get(key) is not None][-n:]
+    if len(pts) < 2:
+        return ""
+    W, H, l, r_, t, b = 300, 130, 40, 6, 8, 20
+    vals = [v for _, v in pts]
+    lo, hi = min(vals) * 0.95, max(vals) * 1.05
+    X = lambda i: l + (W - l - r_) * i / (len(pts) - 1)
+    Y = lambda v: t + (H - t - b) * (1 - (v - lo) / (hi - lo or 1))
+    path = " ".join(f"{'M' if i == 0 else 'L'}{X(i):.1f},{Y(v):.1f}" for i, (_, v) in enumerate(pts))
+    g = [f'<svg viewBox="0 0 {W} {H}" class="lchart" role="img" aria-label="{L_(lang, "Last 26 weeks", "26 dernières semaines")}">']
+    for v in (lo, (lo + hi) / 2, hi):
+        g.append(f'<line x1="{l}" x2="{W - r_}" y1="{Y(v):.1f}" y2="{Y(v):.1f}" stroke="#DCD5C8"/><text x="{l - 6}" y="{Y(v) + 3:.1f}" text-anchor="end" font-size="10" font-family="Geist Mono, monospace" fill="#5B6474">{fmt_num(v, lang, 0)}</text>')
+    for i in (0, len(pts) - 1):
+        d = dt.date.fromisoformat(pts[i][0])
+        g.append(f'<text x="{X(i):.1f}" y="{H - 5}" text-anchor="{"start" if i == 0 else "end"}" font-size="10" font-family="Geist Mono, monospace" fill="#5B6474">{fmt_date(d, lang, False)} {d.year}</text>')
+    g.append(f'<path d="{path}" fill="none" stroke="#16233A" stroke-width="2" stroke-linejoin="round"/><circle cx="{X(len(pts) - 1):.1f}" cy="{Y(vals[-1]):.1f}" r="3.5" fill="#16233A"/></svg>')
+    return "".join(g)
+
+
+def glossary_view(lang: str, dpd: dict, d: dict) -> list[dict]:
+    if not GLOSSARY_FILE.exists():
+        return []
+    out = []
+    for e in json.loads(GLOSSARY_FILE.read_text(encoding="utf-8")):
+        v = {"id": e["id"], "status": e["status"], "type": e["type"], "type_txt": GTYPES[e["type"]][1 if lang == "fr" else 0],
+             "name": e["name"][lang], "url": f"glossary/{e['id']}.html"}
+        if e["status"] == "live":
+            for k in ("short", "definition", "why", "unit", "source", "frequency", "lag"):
+                v[k] = e[k][lang]
+            live = d.get("drewry", {}).get(e.get("live"))
+            if live:
+                last, prev, date = live
+                chg = 100 * (last / prev - 1)
+                v["live"] = {"value": (fmt_num(last, lang, 0) + "\u00a0$") if lang == "fr" else ("$" + fmt_num(last, lang, 0)),
+                             "chg": fmt_pct(chg, lang, 1), "cls": "dearer" if chg > 0 else "cheaper",
+                             "date": fmt_date(dt.date.fromisoformat(date), lang, False) + " " + date[:4],
+                             "label": L_(lang, "Shanghai → Rotterdam", "Shanghai → Rotterdam")}
+                per_item = last / 10000
+                rtm = v["live"]["value"]
+                v["example"] = e["example"][lang].replace("{rtm}", rtm).replace("{per_item}", (fmt_num(per_item, lang, 2) + "\u00a0$") if lang == "fr" else ("$" + fmt_num(per_item, lang, 2)))
+            v["chart"] = line_chart(dpd.get("weekly_wide", []), "rotterdam", lang)
+            v["related"] = e.get("related", [])
+            v["seen"] = e.get("seen", [])
+        out.append(v)
+    return out
+
+
 def next_forecast(today: dt.date) -> dt.date:
     d = max(today, LAUNCH_FIRST_FORECAST)
     while d.weekday() != 4:
@@ -462,7 +514,8 @@ def build(data_dir: Path, out: Path, today: dt.date | None = None, private: Path
     import sys as _sys
     _sys.path.insert(0, str(ROOT / "scripts"))
     from datapage import build_data
-    data_json = json.dumps(build_data(data_dir, private), ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    dpd = build_data(data_dir, private)
+    data_json = json.dumps(dpd, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     data_body = (ROOT / "templates" / "_data_body.html").read_text(encoding="utf-8")
     alert_rows = read_csv(data_dir / "data" / "clean" / "alerts.csv")
     env = Environment(loader=FileSystemLoader(ROOT / "templates"), autoescape=select_autoescape(["html"]),
@@ -509,6 +562,9 @@ def build(data_dir: Path, out: Path, today: dt.date | None = None, private: Path
         }
         notes = notes_payload(lang, alert_rows)
         ctx["notes"] = notes
+        gl = glossary_view(lang, dpd, d)
+        ctx["glossary"] = gl
+        ctx["gtypes"] = [(k, v[1 if lang == "fr" else 0]) for k, v in GTYPES.items()]
         for key, fname, tpl in PAGES:
             html = env.get_template(tpl).render(page=key, file=fname, **ctx)
             (base / fname).write_text(html, encoding="utf-8")
@@ -526,6 +582,14 @@ def build(data_dir: Path, out: Path, today: dt.date | None = None, private: Path
                         map_json=json.dumps(mp, ensure_ascii=False).replace("</", "<\\/"))
             html = env.get_template("note.html").render(page="map", n=n, **nctx)
             (base / "notes" / f"{n['id']}.html").write_text(html, encoding="utf-8")
+        (base / "glossary").mkdir(exist_ok=True)
+        gnames = {g["id"]: g for g in gl}
+        for g in gl:
+            if g["status"] != "live":
+                continue
+            gctx = dict(ctx, file=f"glossary/{g['id']}.html", other_prefix=("../fr/" if lang == "en" else "../../"), up="../")
+            html = env.get_template("glossary_entry.html").render(page="glossary", g=g, gnames=gnames, **gctx)
+            (base / "glossary" / f"{g['id']}.html").write_text(html, encoding="utf-8")
     print(f"built {len(PAGES)} pages x 2 languages into {out}")
 
 

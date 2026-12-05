@@ -1,7 +1,44 @@
 {% extends "base.html" %}{% import "_macros.html" as m with context %}
 {% block title %}{{ t.nav.glossary }}{% endblock %}
 {% block body %}
-{{ m.head(L('Glossary', 'Lexique'), L('Every value Narrows follows, explained for a buyer: what it is, its unit, source and frequency, and why it matters.', 'Chaque valeur suivie par Narrows, expliquée pour un acheteur : ce que c’est, son unité, sa source, sa fréquence et pourquoi elle compte.')) }}
-{{ m.slot(L('Search and filters: traffic · freight · markets · concepts', 'Recherche et filtres : trafic · fret · marchés · notions'), 60) }}
-<div class="grid g4">{% for i in range(8) %}{{ m.slot(L('Entry', 'Fiche') ~ ' ' ~ (i + 1), 120) }}{% endfor %}</div>
+{{ m.head(L('Glossary', 'Lexique'), L('Every value Narrows follows, explained for a buyer: what it is, its unit, its source and why it matters.', 'Chaque valeur suivie par Narrows, expliquée pour un acheteur : ce que c’est, son unité, sa source et pourquoi elle compte.')) }}
+<div class="gtools">
+  <label class="gsearch"><span class="label">{{ L('Search', 'Rechercher') }}</span><input id="gq" type="search" placeholder="{{ L('e.g. WCI, transit…', 'ex. WCI, transit…') }}" autocomplete="off"></label>
+  <div class="seg" role="group" aria-label="{{ L('Type', 'Type') }}">
+    <button type="button" data-gt="all" aria-pressed="true">{{ L('All', 'Tous') }}</button>
+    {% for k, lab in gtypes %}<button type="button" data-gt="{{ k }}" aria-pressed="false">{{ lab }}</button>{% endfor %}
+  </div>
+</div>
+<div class="gl" id="gl">
+  {% for g in glossary %}
+  {% if g.status == 'live' %}
+  <a class="gcard" href="{{ g.url }}" data-type="{{ g.type }}" data-name="{{ g.name|lower }}">
+    <span class="gh"><b>{{ g.name }}</b><span class="tag">{{ g.type_txt }}</span></span>
+    <span class="gs">{{ g.short }}</span>
+    {% if g.live %}<span class="glive"><span class="label">{{ g.live.label }}</span><span class="num">{{ g.live.value }}</span><span class="c {{ g.live.cls }}">{{ g.live.chg }}</span></span>{% endif %}
+  </a>
+  {% else %}
+  <div class="gcard soon" data-type="{{ g.type }}" data-name="{{ g.name|lower }}">
+    <span class="gh"><b>{{ g.name }}</b><span class="tag">{{ g.type_txt }}</span></span>
+    <span class="label">{{ L('Coming soon', 'Bientôt') }}</span>
+  </div>
+  {% endif %}
+  {% endfor %}
+</div>
+<p class="def" id="gnone" hidden>{{ L('No entry matches.', 'Aucune fiche ne correspond.') }}</p>
 {% endblock %}
+{% block scripts %}<script>
+{
+  const q = document.getElementById('gq'), cards = [...document.querySelectorAll('#gl > *')], none = document.getElementById('gnone');
+  let type = 'all';
+  const apply = () => {
+    const s = (q.value || '').trim().toLowerCase(); let n = 0;
+    cards.forEach((c) => { const ok = (type === 'all' || c.dataset.type === type) && (!s || c.dataset.name.includes(s) || c.textContent.toLowerCase().includes(s)); c.hidden = !ok; if (ok) n++; });
+    none.hidden = n > 0;
+  };
+  q.addEventListener('input', apply);
+  document.querySelectorAll('[data-gt]').forEach((b) => b.addEventListener('click', () => {
+    type = b.dataset.gt; document.querySelectorAll('[data-gt]').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); apply();
+  }));
+}
+</script>{% endblock %}
