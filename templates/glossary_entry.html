@@ -3,8 +3,8 @@
 {% set seen_lbl = {'map': (L('Map', 'Carte'), 'index.html'), 'method': (L('Method', 'Méthode'), 'method.html'), 'data': (L('Data', 'Données'), 'data.html'), 'outlook': (L('Outlook', 'Prévisions'), 'outlook.html'), 'ticker': (L('Market ticker', 'Bandeau des marchés'), 'index.html')} %}
 {% block body %}
 <nav class="crumbs label"><a href="{{ up }}glossary.html">{{ t.nav.glossary }}</a> › {{ g.type_txt }}</nav>
-<div class="phead"><div class="l"><span class="gtags"><span class="tag">{{ g.type_txt }}</span>{% if g.course %}<span class="tag course">{{ g.course }}</span>{% endif %}</span><h1>{{ g.name }}</h1><p class="lede">{{ g.short }}</p></div></div>
-<div class="split">
+<div class="phead ghead"><div class="l"><span class="gtags"><span class="tag">{{ g.type_txt }}</span>{% if g.course %}<span class="tag course">{{ g.course }}</span>{% endif %}</span><h1>{{ g.name }}</h1><p class="lede">{{ g.short }}</p></div></div>
+<div class="split gentry">
   <div class="main" style="gap:28px">
     <section class="sec"><h2>{{ L('Definition', 'Définition') }}</h2><p class="prose">{{ g.definition }}</p></section>
     <section class="sec"><h2>{{ L('Why it matters for a buyer', 'Pourquoi ça compte pour un acheteur') }}</h2><p class="prose">{{ g.why }}</p>

@@ -22,7 +22,7 @@ STRAITS = {"Suez Canal": "suez", "Bab el-Mandeb Strait": "bab_el_mandeb", "Cape 
 COVID = (pd.Timestamp("2020-07-01"), pd.Timestamp("2022-06-30"))
 PERIODS = {"pre": (None, "2020-06-30"), "covid": ("2020-07-01", "2022-06-30"), "post": ("2022-07-01", "2023-12-14"),
            "redsea": ("2023-12-15", "2026-08-24")}
-CORR_SERIES = ["rotterdam", "genoa", "los_angeles", "ec_front", "brent", "heating_oil", "maersk", "hapag"]
+CORR_SERIES = ["rotterdam", "genoa", "ec_front", "brent", "heating_oil", "maersk", "hapag"]
 LEAD_SERIES = ["ec_front", "brent", "heating_oil", "maersk", "hapag", "composite", "suez", "cape"]
 
 

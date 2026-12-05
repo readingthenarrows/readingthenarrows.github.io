@@ -137,3 +137,13 @@
 .nr-h3, .nr h2, .nr h3 { font-weight: 600; }
 .nr-ctrl { top: var(--sticky-top, 0px); }
 @media (min-width: 981px) { .nr { --sticky-top: 69px; } }
+/* V1 rebuild: reading key and captions in clean boxes */
+.nr-keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin:20px 0}
+.nr-key{background:var(--card,#FAF8F4);border:1px solid var(--rule,#DCD5C8);border-top:3px solid var(--ink,#16233A);padding:14px 16px;display:grid;gap:8px;align-content:start;font-size:14px;line-height:1.5}
+.nr-key-k{font:500 11px/1.3 "Geist Mono",monospace;text-transform:uppercase;letter-spacing:.07em;color:var(--sea-text,#3D5270)}
+.nr-key-sw{display:flex;align-items:center;gap:8px}.nr-key-sw i{width:12px;height:12px;display:inline-block}.nr-key-sw i.up{background:var(--up,#C62828)}.nr-key-sw i.dn{background:var(--down,#00796B)}
+.nr-cap{background:var(--card,#FAF8F4);border:1px solid var(--rule,#DCD5C8);border-left:0;padding:12px 14px 12px 40px;position:relative;font-size:13.5px;line-height:1.55;color:var(--sea-text,#3D5270)}
+.nr-cap::before{content:"i";position:absolute;left:12px;top:12px;width:18px;height:18px;border:1.5px solid currentColor;font:600 11px/15px "Geist Mono",monospace;text-align:center}
+
+:root[data-theme=dark] .nr{--paper:#0F1A2C;--card:#16233A;--ink:#F1ECE3;--sea:#AEBBCD;--sky:#2A3A55;--up:#FF8A80;--dn:#5FD0BB;--muted:#9AA6B6;--line:#2A3A55}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .nr{--paper:#0F1A2C;--card:#16233A;--ink:#F1ECE3;--sea:#AEBBCD;--sky:#2A3A55;--up:#FF8A80;--dn:#5FD0BB;--muted:#9AA6B6;--line:#2A3A55}}

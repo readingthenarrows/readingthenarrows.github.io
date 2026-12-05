@@ -18,7 +18,8 @@ from pathlib import Path
 
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from outlook import current_bets, forecast_slots, score_history  # noqa: E402
+from outlook import current_bets, forecast_slots, live_forecasts, monthly_bars, perf_periods, score_history  # noqa: E402
+from xlsx_export import export as xlsx_export  # noqa: E402
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -45,7 +46,7 @@ T = {
         "foot_traffic": "Traffic data: week",
         "foot_traffic_lag": "PortWatch publishes a few days late, so nothing here is real time.",
         "foot_code": "Code and locked forecasts on GitHub",
-        "foot_by": "An independent research project by Ethan Breysse.",
+        "foot_by": "An independent project by a supply chain student (SKEMA · MITx).",
         "lang_other": "fr", "lang_other_label": "FR", "lang_label": "EN",
         "straits": {"malacca": "Malacca", "hormuz": "Hormuz", "bab_el_mandeb": "Bab el-Mandeb",
                     "suez": "Suez", "cape": "Cape", "gibraltar": "Gibraltar"},
@@ -79,7 +80,7 @@ T = {
         "foot_traffic": "Trafic : données de la semaine",
         "foot_traffic_lag": "PortWatch publie avec quelques jours de retard : rien ici n'est en temps réel.",
         "foot_code": "Code et prévisions verrouillées sur GitHub",
-        "foot_by": "Un projet de recherche indépendant d'Ethan Breysse.",
+        "foot_by": "Un projet indépendant d’un étudiant en supply chain (SKEMA · MITx).",
         "lang_other": "en", "lang_other_label": "EN", "lang_label": "FR",
         "straits": {"malacca": "Malacca", "hormuz": "Ormuz", "bab_el_mandeb": "Bab el-Mandeb",
                     "suez": "Suez", "cape": "Cap", "gibraltar": "Gibraltar"},
@@ -364,6 +365,35 @@ def note_hist(rows: list[dict], chart: dict) -> list[dict]:
     return [{"w": int(r["iso_week"]), "d": r["week_end"], "v": float(r[col]), "nl": float(r["normal"])} for r in mine]
 
 
+_MKT: dict = {}
+DATA_DIR = Path('.')
+AREAS = {"traffic": ("Traffic", "Trafic"), "freight": ("Container freight", "Fret conteneur"), "cost": ("Costs", "Coûts"),
+         "leadtime": ("Lead time", "Délais"), "energy": ("Energy", "Énergie"), "buyer": ("For a buyer", "Pour un acheteur")}
+DIRS = {"up": "▲", "down": "▼", "flat": "●", "watch": "→"}
+
+
+def market_moves(date: str, lang: str) -> list[dict]:
+    """Brent and carrier shares from the day before a note to one week after: our own market data."""
+    if not _MKT:
+        f = DATA_DIR / "data" / "clean" / "markets.csv"
+        if f.exists():
+            with f.open(encoding="utf-8") as fh:
+                for r in csv.DictReader(fh):
+                    if r["value"]:
+                        _MKT.setdefault(r["series"], []).append((r["date"], float(r["value"])))
+    d0 = dt.date.fromisoformat(date)
+    d1 = (d0 + dt.timedelta(days=7)).isoformat()
+    out = []
+    for key, lab in (("brent_usd_bbl", "Brent"), ("maersk_b_dkk", "Maersk"), ("hapag_lloyd_eur", "Hapag-Lloyd")):
+        ser = _MKT.get(key, [])
+        before = [v for dd, v in ser if dd < date]
+        after = [v for dd, v in ser if date <= dd <= d1]
+        if before and after:
+            chg = 100 * (after[-1] / before[-1] - 1)
+            out.append({"k": lab, "v": fmt_pct(chg, lang, 1), "cls": "ink"})
+    return out
+
+
 def note_view(n: dict, lang: str, rows: list[dict]) -> dict:
     t, d = T[lang], dt.date.fromisoformat(n["date"])
     icon, fx = FX[n["freight_fx"]["dir"]]
@@ -377,14 +407,17 @@ def note_view(n: dict, lang: str, rows: list[dict]) -> dict:
             "goods": n["goods"][lang], "sources": n["sources"], "chart_lbl": chart_lbl,
             "chart_norm": L_(lang, "level before", "niveau d'avant") if series == "container" else L_(lang, "normal", "normale"),
             "sources_line": L_(lang, "Sources: ", "Sources : ") + " · ".join(src["name"] for src in n["sources"]),
-            "hist": note_hist(rows, n["chart"])}
+            "hist": note_hist(rows, n["chart"]),
+            "brief": [b[lang] for b in n.get("brief", [])],
+            "impacts": [{"area": AREAS[i["area"]][1 if lang == "fr" else 0], "dir": i["dir"], "icon": DIRS[i["dir"]], "text": i["text"][lang]} for i in n.get("impacts", [])],
+            "moves": market_moves(n["date"], lang)}
 
 
 def notes_payload(lang: str, rows: list[dict]) -> list[dict]:
     out = sorted((note_view(n, lang, rows) for n in load_notes()), key=lambda v: v["date"], reverse=True)
     cut = (dt.date.today() - dt.timedelta(weeks=8)).isoformat()
     for v in out:
-        v["rose"] = v["date"] >= cut  # only recent notes get a rose on the map
+        v["rose"] = True  # every note has its rose on the map
     return out
 
 
@@ -434,7 +467,7 @@ def mini_chart(hist: list[dict], state: str, lang: str) -> str:
     Y = lambda v: top + (H - top - bot) * (1 - min(200.0, max(0.0, v)) / 200)
     X = lambda i: left + (W - left - right) * i / (len(hist) - 1)
     vals = [100 * q["v"] / q["nl"] if q["nl"] else 100 for q in hist]
-    col = {"below": "#C62828", "above": "#16233A", "normal": "#737D8C"}[state]
+    col = {"below": "#C62828", "above": "#1565C0", "normal": "#737D8C"}[state]
     line = " ".join(f"{'M' if i == 0 else 'L'}{X(i):.1f},{Y(v):.1f}" for i, v in enumerate(vals))
     area = line + f" L{X(len(vals) - 1):.1f},{Y(100):.1f} L{X(0):.1f},{Y(100):.1f} Z"
     last = vals[-1]
@@ -549,6 +582,8 @@ def next_forecast(today: dt.date) -> dt.date:
 
 # ---------------------------------------------------------------- build
 def build(data_dir: Path, out: Path, today: dt.date | None = None, private: Path | None = None) -> None:
+    global DATA_DIR
+    DATA_DIR = data_dir
     today = today or dt.date.today()
     d = load(data_dir)
     d["drewry"] = load_drewry(private)
@@ -574,6 +609,9 @@ def build(data_dir: Path, out: Path, today: dt.date | None = None, private: Path
         shutil.rmtree(out)
     for lang in ("en", "fr"):
         t = T[lang]
+        xname = "narrows_trafic_detroits.xlsx" if lang == "fr" else "narrows_traffic_chokepoints.xlsx"
+        x0, x1 = xlsx_export(dpd.get("weekly_wide", []), out / "downloads" / xname, lang)
+        xinfo = {"file": xname, "from": x0, "to": x1}
         if lang == "en":  # public traffic download (no Drewry data: licence)
             cols = ["suez", "bab_el_mandeb", "hormuz", "cape", "malacca", "gibraltar"]
             (out / "downloads").mkdir(parents=True, exist_ok=True)
@@ -603,6 +641,11 @@ def build(data_dir: Path, out: Path, today: dt.date | None = None, private: Path
             "compare_title": compare_title(d, lang),
             "minis": {k: mini_chart(history(alert_rows, k), traffic_state(d["straits"][k]["gap_pct"], d["straits"][k]["level"]), lang) for k in STRAIT_ORDER if k in d["straits"]},
             "alerts": alert_view(d, alert_rows, lang),
+            "cta": [{"k": lab, "v": ((fmt_num(v[0], lang, 0) + "\u00a0$") if lang == "fr" else ("$" + fmt_num(v[0], lang, 0))),
+                     "c": ("▲ " if v[0] > v[1] else "▼ ") + fmt_pct(100 * (v[0] / v[1] - 1), lang, 1) + L_(lang, " in 1 wk", " sur 1 sem."),
+                     "cls": "dearer" if v[0] > v[1] else "cheaper"}
+                    for key, lab in (("shanghai_rotterdam", "Shanghai → Rotterdam"), ("shanghai_genoa", L_(lang, "Shanghai → Genoa", "Shanghai → Gênes")))
+                    for v in [d["drewry"].get(key)] if v],
             "map_json": json.dumps(dict(map_payload(d, lang, alert_rows), v=ver), ensure_ascii=False).replace("</", "<\\/"),
             "up": "",
             "v": ver, "data_json": data_json, "data_body": data_body,
@@ -615,9 +658,11 @@ def build(data_dir: Path, out: Path, today: dt.date | None = None, private: Path
         ctx["notes"] = notes
         gl = glossary_view(lang, dpd, d)
         ctx["glossary"] = gl
+        ctx["xlsx"] = xinfo
         ctx["ol"] = {"slots": forecast_slots(lang, data_dir, d["straits"], d["drewry"]),
                      "bets": current_bets(lang, data_dir, d["straits"]),
-                     "hist": score_history(lang, data_dir)}
+                     "hist": score_history(lang, data_dir), "perf": perf_periods(lang, data_dir),
+                     "bars": monthly_bars(lang, data_dir), "live": live_forecasts(lang, data_dir, d["drewry"])}
         ctx["gtypes"] = [(k, v[1 if lang == "fr" else 0]) for k, v in GTYPES.items()]
         for key, fname, tpl in PAGES:
             html = env.get_template(tpl).render(page=key, file=fname, **ctx)

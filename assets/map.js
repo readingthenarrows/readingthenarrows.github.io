@@ -12,14 +12,21 @@
   const top = document.getElementById('map-top');
   if (box && dataEl && top) {
     const D = JSON.parse(dataEl.textContent);
-    const C = { ink: '#16233A', sea: '#A8BCCE', b1: '#B3C5D5', b2: '#BFCFDD', b3: '#CCD9E5', shallow: '#CCD9E5', land: '#F7F4EE', coast: '#8C8576', border: '#D6CDBE',
-                below: '#C62828', normal: '#737D8C', above: '#16233A', card: '#FAF8F4', rule: '#DCD5C8', sec: '#3D5270' };
+    let C = {};
+    const readC = () => {
+      const cs = getComputedStyle(document.documentElement);
+      const g = (n, d) => cs.getPropertyValue('--m-' + n).trim() || d;
+      C = { ink: g('ink', '#16233A'), sea: g('sea', '#A8BCCE'), b1: g('b1', '#B3C5D5'), b2: g('b2', '#BFCFDD'), b3: g('b3', '#CCD9E5'), shallow: g('b3', '#CCD9E5'),
+            land: g('land', '#F7F4EE'), coast: g('coast', '#8C8576'), border: g('border', '#D6CDBE'), below: g('below', '#C62828'), normal: g('normal', '#737D8C'),
+            above: g('above', '#1565C0'), card: g('card', '#FAF8F4'), rule: g('rule', '#DCD5C8'), sec: g('sec', '#3D5270'), stone: g('stone', '#F1ECE3'), red: g('red', '#C62828') };
+    };
+    readC();
     const R = Math.PI / 180, EARTH = 6371;
     const mx = (lon) => lon * R;
     const my = (lat) => Math.log(Math.tan(Math.PI / 4 + Math.max(-80, Math.min(80, lat)) * R / 2));
     const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const f = (n) => n.toFixed(1);
-    const ROSE = `<path d="M182 100 L115 115 L100 100 L115 85 Z M100 182 L85 115 L100 100 L115 115 Z M18 100 L85 85 L100 100 L85 115 Z" fill="${C.ink}"/><path d="M100 18 L115 85 L100 100 L85 85 Z" fill="${C.below}"/>`;
+    const ROSE = () => `<path d="M182 100 L115 115 L100 100 L115 85 Z M100 182 L85 115 L100 100 L115 115 Z M18 100 L85 85 L100 100 L85 115 Z" fill="${C.ink}"/><path d="M100 18 L115 85 L100 100 L85 85 Z" fill="${C.below}"/>`;
 
     // Main container lanes (lon, lat), following the usual routes and traffic separation schemes
     const TRUNK = [[121.9, 30.9], [122.7, 29.3], [121.2, 25.4], [118.4, 22.3], [115.2, 19.4], [111.6, 14.6], [109.9, 10.6], [106.9, 6.6], [104.7, 2.3], [104.1, 1.25], [103.4, 1.12], [102.2, 2.1], [100.9, 2.75], [99.5, 3.95], [97.9, 5.25], [95.6, 6.1], [91, 5.95], [84, 5.6], [80.6, 5.6]];
@@ -141,7 +148,7 @@
           + `<line x1="${f(sx)}" y1="${f(sy)}" x2="${f(x)}" y2="${f(y)}" stroke="${C.ink}" stroke-width=".8"/>`
           + (sel === 'n' + i ? `<circle cx="${f(x)}" cy="${f(y)}" r="${r}" fill="none" stroke="${C.below}" stroke-width="1.5"><animate attributeName="r" values="${r};${r + 9}" dur="1.6s" repeatCount="indefinite"/><animate attributeName="stroke-opacity" values=".8;0" dur="1.6s" repeatCount="indefinite"/></circle>` : '')
           + `<circle cx="${f(x)}" cy="${f(y)}" r="${r + 4}" fill="transparent"/><circle cx="${f(x)}" cy="${f(y)}" r="${r}" fill="#fff" stroke="${on ? C.below : C.ink}" stroke-width="${on ? 2.5 : 1}"/>`
-          + `<g transform="translate(${f(x)} ${f(y)}) scale(${(r * 1.5 / 172).toFixed(3)}) translate(-100 -100)">${ROSE}</g></g>`;
+          + `<g transform="translate(${f(x)} ${f(y)}) scale(${(r * 1.5 / 172).toFixed(3)}) translate(-100 -100)">${ROSE()}</g></g>`;
       });
       // chokepoints: diamond in status colour, label boxed, joined by a short leader line
       D.straits.forEach((st) => {
@@ -205,7 +212,7 @@
       let g = `<svg width="${w}" height="${ht}" viewBox="0 0 ${w} ${ht}" class="spark" role="img" aria-label="${esc(D.txt.hist)}">`;
       [lo, (lo + hi) / 2, hi].forEach((v) => { g += `<line x1="${pl}" x2="${w - pr}" y1="${f(Y(v))}" y2="${f(Y(v))}" stroke="${C.rule}"/><text x="${pl - 6}" y="${f(Y(v) + 3)}" text-anchor="end" font-size="10" font-family="Geist Mono, monospace" fill="${C.sec}">${Math.round(v)}</text>`; });
       [0, Math.floor((h.length - 1) / 2), h.length - 1].forEach((i) => { g += `<text x="${f(X(i))}" y="${ht - 5}" text-anchor="${i === 0 ? 'start' : i === h.length - 1 ? 'end' : 'middle'}" font-size="10" font-family="Geist Mono, monospace" fill="${C.sec}">${esc(D.week)} ${h[i].w}</text>`; });
-      if (mark != null) { const i = h.findIndex((q) => q.d >= mark); if (i >= 0) { const xx = X(i); g += `<line x1="${f(xx)}" x2="${f(xx)}" y1="${pt}" y2="${ht - pb}" stroke="${C.below}" stroke-dasharray="2 3"/><g transform="translate(${f(xx)} ${pt + 2}) scale(.07) translate(-100 -100)">${ROSE}</g>`; } }
+      if (mark != null) { const i = h.findIndex((q) => q.d >= mark); if (i >= 0) { const xx = X(i); g += `<line x1="${f(xx)}" x2="${f(xx)}" y1="${pt}" y2="${ht - pb}" stroke="${C.below}" stroke-dasharray="2 3"/><g transform="translate(${f(xx)} ${pt + 2}) scale(.07) translate(-100 -100)">${ROSE()}</g>`; } }
       const col = state ? C[state] : C.ink;
       const back = h.map((q, i) => [X(i), Y(q.nl)]).reverse().map((p) => 'L' + f(p[0]) + ',' + f(p[1])).join('');
       g += `<path d="${line('v')}${back}Z" fill="${col}" fill-opacity=".1"/>`;
@@ -246,7 +253,14 @@
       panel.hidden = false; fillSpark(n.hist || st.hist, n.date);
     }
     function focusRoute() { if (!sel || !String(sel).startsWith('n')) return null; const n = D.notes[+String(sel).slice(1)]; return n ? n.corridor_key : null; }
-    function select(key) { sel = key; render(); if (String(key).startsWith('n')) showNote(+key.slice(1)); else showStrait(key); }
+    function select(key) {
+      sel = key; render();
+      if (String(key).startsWith('n')) {
+        showNote(+key.slice(1));
+        const n = D.notes[+key.slice(1)], st = n && S[n.strait];
+        if (st && !D.compact) { z = Math.max(minZ(), Math.min(14, Math.max(z, minZ() * 2.4))); cx = mx(st.lon) * k0; cy = -my(st.lat) * k0; clampView(); render(); }
+      } else showStrait(key);
+    }
 
     // ---- interaction
     let drag = null; const pts = new Map();
@@ -374,14 +388,15 @@
           ctx2.save(); ctx2.translate(px, py); ctx2.rotate(Math.atan2(dy * sh.dir, dx * sh.dir));
           const h = len / 2, w = wid / 2;
           ctx2.beginPath(); ctx2.moveTo(h, 0); ctx2.lineTo(h - 3, -w); ctx2.lineTo(-h, -w); ctx2.lineTo(-h, w); ctx2.lineTo(h - 3, w); ctx2.closePath();
-          ctx2.fillStyle = '#16233A'; ctx2.fill(); ctx2.lineWidth = 1; ctx2.strokeStyle = 'rgba(255,255,255,.85)'; ctx2.stroke();
-          ctx2.beginPath(); ctx2.moveTo(h, 0); ctx2.lineTo(h - 3, -w); ctx2.lineTo(h - 3, w); ctx2.closePath(); ctx2.fillStyle = '#C62828'; ctx2.fill();
-          ctx2.fillStyle = '#F1ECE3'; ctx2.fillRect(-h + 1.2, -w + 0.9, 1.6, wid - 1.8);
+          ctx2.fillStyle = C.ink; ctx2.fill(); ctx2.lineWidth = 1; ctx2.strokeStyle = C.card; ctx2.stroke();
+          ctx2.beginPath(); ctx2.moveTo(h, 0); ctx2.lineTo(h - 3, -w); ctx2.lineTo(h - 3, w); ctx2.closePath(); ctx2.fillStyle = C.red; ctx2.fill();
+          ctx2.fillStyle = C.stone; ctx2.fillRect(-h + 1.2, -w + 0.9, 1.6, wid - 1.8);
           ctx2.restore();
         });
       });
       ctx2.globalAlpha = 1;
     }
+    window.addEventListener('narrows:theme', () => { readC(); render(); });
     function loop(now) { if (visibleNow) drawShips(now); if (!still) requestAnimationFrame(loop); }
     if (cvs) {
       new IntersectionObserver((es) => { visibleNow = es[0].isIntersecting; }).observe(box);

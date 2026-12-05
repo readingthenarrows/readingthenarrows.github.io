@@ -1,243 +1,387 @@
 [
-  {
-    "id": "2026-11-hormuz-tankers",
-    "date": "2026-11-26",
-    "strait": "hormuz",
-    "corridor": "gulf_hormuz",
-    "lon": 59.6,
-    "lat": 24.3,
-    "type": {
-      "en": "Military escalation",
-      "fr": "Escalade militaire"
-    },
-    "title": {
-      "en": "Hormuz: tankers under fire, traffic at its lowest",
-      "fr": "Ormuz : les pétroliers visés, le trafic au plus bas"
-    },
-    "summary": {
-      "en": "Attacks on merchant ships in the Strait of Hormuz became almost daily this autumn. The maritime security centre JMIC counted 17 tankers hit between 1 and 26 November, with more than 200 ships waiting east of the strait.",
-      "fr": "Les attaques contre les navires marchands à Ormuz sont devenues presque quotidiennes cet automne. Le centre de sécurité maritime JMIC compte 17 pétroliers touchés entre le 1er et le 26 novembre, et plus de 200 navires en attente à l'est du détroit."
-    },
-    "happened": {
-      "en": "Since the war began at the end of February, Iran has kept up a campaign against shipping in the strait while the United States enforces a naval blockade of Iranian ports. October set a record, with at least 34 commercial vessels attacked in Hormuz and the Gulf. In November the strikes turned to tankers: 17 were hit by 26 November, according to the Joint Maritime Information Center, which also warned of attempts to lay mines near the shipping lanes. Traffic has not stopped: escorted ships still cross, many with their transponders switched off.",
-      "fr": "Depuis le début de la guerre fin février, l'Iran mène une campagne contre la navigation dans le détroit, pendant que les États-Unis imposent un blocus naval des ports iraniens. Octobre a marqué un record, avec au moins 34 navires de commerce attaqués à Ormuz et dans le Golfe. En novembre, les frappes ont visé les pétroliers : 17 touchés au 26 novembre selon le Joint Maritime Information Center, qui signale aussi des tentatives de pose de mines près des voies de navigation. Le trafic ne s'est pas arrêté : des navires escortés passent encore, beaucoup avec leur transpondeur éteint."
-    },
-    "traffic_fx": {
-      "en": "Ships visible on AIS fell from 4.4 a day in the week to 1 November to 1.7 in the week to 29 November, 97 % below a normal week. This is a floor: ships crossing with transponders off are not counted.",
-      "fr": "Les navires visibles par AIS passent de 4,4 par jour (semaine au 1er novembre) à 1,7 (semaine au 29 novembre), 97 % sous une semaine normale. C'est un plancher : les navires qui passent transpondeur éteint ne sont pas comptés."
-    },
-    "freight_fx": {
-      "dir": "up",
-      "strength": {
-        "en": "Weak",
-        "fr": "Faible"
-      },
-      "delay": {
-        "en": "1 to 4 weeks",
-        "fr": "1 à 4 semaines"
-      },
-      "en": "Little direct effect on Asia–Europe container rates: the main container lane does not enter the Gulf. The pressure comes through fuel and war-risk insurance, and through the Gulf ports that feed Asia–Europe services.",
-      "fr": "Peu d'effet direct sur les taux conteneurs Asie–Europe : la grande route conteneurs n'entre pas dans le Golfe. La pression passe par le carburant, l'assurance risque de guerre et les ports du Golfe reliés aux services Asie–Europe."
-    },
-    "goods": {
-      "en": [
-        "Crude oil",
-        "LNG",
-        "Refined products",
-        "Petrochemicals"
-      ],
-      "fr": [
-        "Pétrole brut",
-        "GNL",
-        "Produits raffinés",
-        "Pétrochimie"
-      ]
-    },
-    "chart": {
-      "key": "hormuz",
-      "series": "total",
-      "from": "2026-09-06"
-    },
-    "sources": [
-      {
-        "name": "Khaleej Times (JMIC advisory)",
-        "date": "2026-11-27",
-        "url": "https://www.khaleejtimes.com/mena/is-strait-of-hormuz-open-today-ships-still-crossing-as-tanker-attacks-disrupt-traffic"
-      },
-      {
-        "name": "Seatrade Maritime News",
-        "date": "2026-11-02",
-        "url": "https://www.seatrade-maritime.com/security/what-is-iran-s-aim-with-accelerated-attacks-on-shipping-"
-      },
-      {
-        "name": "Gulf News (UKMTO)",
-        "date": "2026-11",
-        "url": "https://gulfnews.com/world/mena/hormuz-shipping-below-normal-but-not-stalled-ukmto-1.500741839"
-      },
-      {
-        "name": "IMF PortWatch",
-        "date": "2026-11-29",
-        "url": "https://portwatch.imf.org"
-      }
-    ]
+ {
+  "id": "2026-11-hormuz-tankers",
+  "date": "2026-11-26",
+  "strait": "hormuz",
+  "corridor": "gulf_hormuz",
+  "lon": 59.6,
+  "lat": 24.3,
+  "type": {
+   "en": "Military escalation",
+   "fr": "Escalade militaire"
   },
-  {
-    "id": "2026-09-gemini-suez",
+  "title": {
+   "en": "Hormuz: tankers under fire, traffic at its lowest",
+   "fr": "Ormuz : les pétroliers visés, le trafic au plus bas"
+  },
+  "summary": {
+   "en": "Attacks on merchant ships in the Strait of Hormuz became almost daily this autumn. The maritime security centre JMIC counted 17 tankers hit between 1 and 26 November, with more than 200 ships waiting east of the strait.",
+   "fr": "Les attaques contre les navires marchands à Ormuz sont devenues presque quotidiennes cet automne. Le centre de sécurité maritime JMIC compte 17 pétroliers touchés entre le 1er et le 26 novembre, et plus de 200 navires en attente à l'est du détroit."
+  },
+  "happened": {
+   "en": "Since the war began at the end of February, Iran has kept up a campaign against shipping in the strait while the United States enforces a naval blockade of Iranian ports. October set a record, with at least 34 commercial vessels attacked in Hormuz and the Gulf. In November the strikes turned to tankers: 17 were hit by 26 November, according to the Joint Maritime Information Center, which also warned of attempts to lay mines near the shipping lanes. Traffic has not stopped: escorted ships still cross, many with their transponders switched off.",
+   "fr": "Depuis le début de la guerre fin février, l'Iran mène une campagne contre la navigation dans le détroit, pendant que les États-Unis imposent un blocus naval des ports iraniens. Octobre a marqué un record, avec au moins 34 navires de commerce attaqués à Ormuz et dans le Golfe. En novembre, les frappes ont visé les pétroliers : 17 touchés au 26 novembre selon le Joint Maritime Information Center, qui signale aussi des tentatives de pose de mines près des voies de navigation. Le trafic ne s'est pas arrêté : des navires escortés passent encore, beaucoup avec leur transpondeur éteint."
+  },
+  "traffic_fx": {
+   "en": "Ships visible on AIS fell from 4.4 a day in the week to 1 November to 1.7 in the week to 29 November, 97 % below a normal week. This is a floor: ships crossing with transponders off are not counted.",
+   "fr": "Les navires visibles par AIS passent de 4,4 par jour (semaine au 1er novembre) à 1,7 (semaine au 29 novembre), 97 % sous une semaine normale. C'est un plancher : les navires qui passent transpondeur éteint ne sont pas comptés."
+  },
+  "freight_fx": {
+   "dir": "up",
+   "strength": {
+    "en": "Weak",
+    "fr": "Faible"
+   },
+   "delay": {
+    "en": "1 to 4 weeks",
+    "fr": "1 à 4 semaines"
+   },
+   "en": "Little direct effect on Asia–Europe container rates: the main container lane does not enter the Gulf. The pressure comes through fuel and war-risk insurance, and through the Gulf ports that feed Asia–Europe services.",
+   "fr": "Peu d'effet direct sur les taux conteneurs Asie–Europe : la grande route conteneurs n'entre pas dans le Golfe. La pression passe par le carburant, l'assurance risque de guerre et les ports du Golfe reliés aux services Asie–Europe."
+  },
+  "goods": {
+   "en": [
+    "Crude oil",
+    "LNG",
+    "Refined products",
+    "Petrochemicals"
+   ],
+   "fr": [
+    "Pétrole brut",
+    "GNL",
+    "Produits raffinés",
+    "Pétrochimie"
+   ]
+  },
+  "chart": {
+   "key": "hormuz",
+   "series": "total",
+   "from": "2026-09-06"
+  },
+  "sources": [
+   {
+    "name": "Khaleej Times (JMIC advisory)",
+    "date": "2026-11-27",
+    "url": "https://www.khaleejtimes.com/mena/is-strait-of-hormuz-open-today-ships-still-crossing-as-tanker-attacks-disrupt-traffic"
+   },
+   {
+    "name": "Seatrade Maritime News",
+    "date": "2026-11-02",
+    "url": "https://www.seatrade-maritime.com/security/what-is-iran-s-aim-with-accelerated-attacks-on-shipping-"
+   },
+   {
+    "name": "Gulf News (UKMTO)",
+    "date": "2026-11",
+    "url": "https://gulfnews.com/world/mena/hormuz-shipping-below-normal-but-not-stalled-ukmto-1.500741839"
+   },
+   {
+    "name": "IMF PortWatch",
+    "date": "2026-11-29",
+    "url": "https://portwatch.imf.org"
+   }
+  ],
+  "brief": [
+   {
+    "en": "17 tankers hit in Hormuz between 1 and 26 November (JMIC).",
+    "fr": "17 pétroliers touchés à Ormuz entre le 1er et le 26 novembre (JMIC)."
+   },
+   {
+    "en": "Over 200 ships waiting east of the strait; attempts to lay mines reported.",
+    "fr": "Plus de 200 navires en attente à l’est du détroit ; tentatives de pose de mines signalées."
+   },
+   {
+    "en": "Escorted ships still cross, many with transponders off.",
+    "fr": "Des navires escortés passent encore, souvent transpondeur éteint."
+   }
+  ],
+  "impacts": [
+   {
+    "area": "traffic",
+    "dir": "down",
+    "text": {
+     "en": "1.7 ships/day visible, −97 % vs normal (4.4 in early November). A floor: dark ships are not counted.",
+     "fr": "1,7 navire/j visible, −97 % vs normale (4,4 début novembre). Un plancher : les navires « éteints » ne sont pas comptés."
+    }
+   },
+   {
+    "area": "freight",
+    "dir": "flat",
+    "text": {
+     "en": "Little direct effect on Asia–Europe container rates: the main container lane does not enter the Gulf.",
+     "fr": "Peu d’effet direct sur les taux conteneurs Asie–Europe : la grande route conteneurs n’entre pas dans le Golfe."
+    }
+   },
+   {
+    "area": "cost",
+    "dir": "up",
+    "text": {
+     "en": "Pressure comes through fuel, war-risk insurance and Gulf ports linked to Asia–Europe services.",
+     "fr": "La pression passe par le carburant, l’assurance risque de guerre et les ports du Golfe reliés aux services Asie–Europe."
+    }
+   },
+   {
+    "area": "buyer",
+    "dir": "watch",
+    "text": {
+     "en": "Watch fuel and war-risk surcharges on services calling in the Gulf.",
+     "fr": "À surveiller : surcharges carburant et risque de guerre sur les services qui touchent le Golfe."
+    }
+   }
+  ]
+ },
+ {
+  "id": "2026-09-gemini-suez",
+  "date": "2026-09-14",
+  "strait": "cape",
+  "corridor": "cape",
+  "lon": 23.5,
+  "lat": -37.2,
+  "type": {
+   "en": "Carrier decision",
+   "fr": "Décision d'un armateur"
+  },
+  "title": {
+   "en": "Gemini brings four more services back to Suez",
+   "fr": "Gemini ramène quatre services de plus par Suez"
+  },
+  "summary": {
+   "en": "Maersk and Hapag-Lloyd moved four more Asia–Europe services from the Cape of Good Hope back to the Red Sea and Suez. Two months later, fewer container ships round the Cape and more cross Suez.",
+   "fr": "Maersk et Hapag-Lloyd ont fait revenir quatre services Asie–Europe de plus du Cap de Bonne-Espérance vers la mer Rouge et Suez. Deux mois plus tard, moins de porte-conteneurs contournent le Cap et plus passent par Suez."
+  },
+  "happened": {
+   "en": "On 14 September the two Gemini partners announced that the AE5, AE11, AE12 and ME2 services, to North Europe and the Mediterranean, would sail again through Bab el-Mandeb and the Suez Canal, joining the AE15 and AE19 already on that route. The carriers pointed to congestion in Asian and European ports. Other lines followed: by mid-October, container ship transits through the Red Sea had passed half of their pre-war level, according to Bimco.",
+   "fr": "Le 14 septembre, les deux partenaires de Gemini ont annoncé que les services AE5, AE11, AE12 et ME2, vers l'Europe du Nord et la Méditerranée, repasseraient par Bab el-Mandeb et le canal de Suez, rejoignant l'AE15 et l'AE19 déjà sur cette route. Les armateurs ont mis en avant la congestion des ports en Asie et en Europe. D'autres lignes ont suivi : mi-octobre, les passages de porte-conteneurs en mer Rouge dépassaient la moitié de leur niveau d'avant-guerre, selon Bimco."
+  },
+  "traffic_fx": {
+   "en": "Container ships rounding the Cape fell from 15.7 a day (week to 13 September) to about 11 at the end of November, while those crossing Suez rose from 10.1 to about 14. The Cape still carries more ships than normal (+59 %): tankers and bulk carriers have not come back.",
+   "fr": "Les porte-conteneurs qui contournent le Cap passent de 15,7 par jour (semaine au 13 septembre) à environ 11 fin novembre, pendant que ceux qui traversent Suez passent de 10,1 à environ 14. Le Cap reste au-dessus de la normale (+59 %) : pétroliers et vraquiers ne sont pas revenus."
+  },
+  "freight_fx": {
+   "dir": "down",
+   "strength": {
+    "en": "Moderate",
+    "fr": "Modérée"
+   },
+   "delay": {
+    "en": "4 to 8 weeks",
+    "fr": "4 à 8 semaines"
+   },
+   "en": "A shorter route frees ships, so more capacity for the same cargo: downward pressure on Asia–Europe rates, once the first ships complete the new loop.",
+   "fr": "Une route plus courte libère des navires, donc plus de capacité pour la même marchandise : pression à la baisse sur les taux Asie–Europe, une fois les premiers navires passés sur la nouvelle boucle."
+  },
+  "goods": {
+   "en": [
+    "Electronics",
+    "Furniture",
+    "Textiles",
+    "Car parts"
+   ],
+   "fr": [
+    "Électronique",
+    "Meubles",
+    "Textile",
+    "Pièces automobiles"
+   ]
+  },
+  "chart": {
+   "key": "cape",
+   "series": "container",
+   "from": "2026-08-02"
+  },
+  "sources": [
+   {
+    "name": "Seatrade Maritime News",
     "date": "2026-09-14",
-    "strait": "cape",
-    "corridor": "cape",
-    "lon": 23.5,
-    "lat": -37.2,
-    "type": {
-      "en": "Carrier decision",
-      "fr": "Décision d'un armateur"
-    },
-    "title": {
-      "en": "Gemini brings four more services back to Suez",
-      "fr": "Gemini ramène quatre services de plus par Suez"
-    },
-    "summary": {
-      "en": "Maersk and Hapag-Lloyd moved four more Asia–Europe services from the Cape of Good Hope back to the Red Sea and Suez. Two months later, fewer container ships round the Cape and more cross Suez.",
-      "fr": "Maersk et Hapag-Lloyd ont fait revenir quatre services Asie–Europe de plus du Cap de Bonne-Espérance vers la mer Rouge et Suez. Deux mois plus tard, moins de porte-conteneurs contournent le Cap et plus passent par Suez."
-    },
-    "happened": {
-      "en": "On 14 September the two Gemini partners announced that the AE5, AE11, AE12 and ME2 services, to North Europe and the Mediterranean, would sail again through Bab el-Mandeb and the Suez Canal, joining the AE15 and AE19 already on that route. The carriers pointed to congestion in Asian and European ports. Other lines followed: by mid-October, container ship transits through the Red Sea had passed half of their pre-war level, according to Bimco.",
-      "fr": "Le 14 septembre, les deux partenaires de Gemini ont annoncé que les services AE5, AE11, AE12 et ME2, vers l'Europe du Nord et la Méditerranée, repasseraient par Bab el-Mandeb et le canal de Suez, rejoignant l'AE15 et l'AE19 déjà sur cette route. Les armateurs ont mis en avant la congestion des ports en Asie et en Europe. D'autres lignes ont suivi : mi-octobre, les passages de porte-conteneurs en mer Rouge dépassaient la moitié de leur niveau d'avant-guerre, selon Bimco."
-    },
-    "traffic_fx": {
-      "en": "Container ships rounding the Cape fell from 15.7 a day (week to 13 September) to about 11 at the end of November, while those crossing Suez rose from 10.1 to about 14. The Cape still carries more ships than normal (+59 %): tankers and bulk carriers have not come back.",
-      "fr": "Les porte-conteneurs qui contournent le Cap passent de 15,7 par jour (semaine au 13 septembre) à environ 11 fin novembre, pendant que ceux qui traversent Suez passent de 10,1 à environ 14. Le Cap reste au-dessus de la normale (+59 %) : pétroliers et vraquiers ne sont pas revenus."
-    },
-    "freight_fx": {
-      "dir": "down",
-      "strength": {
-        "en": "Moderate",
-        "fr": "Modérée"
-      },
-      "delay": {
-        "en": "4 to 8 weeks",
-        "fr": "4 à 8 semaines"
-      },
-      "en": "A shorter route frees ships, so more capacity for the same cargo: downward pressure on Asia–Europe rates, once the first ships complete the new loop.",
-      "fr": "Une route plus courte libère des navires, donc plus de capacité pour la même marchandise : pression à la baisse sur les taux Asie–Europe, une fois les premiers navires passés sur la nouvelle boucle."
-    },
-    "goods": {
-      "en": [
-        "Electronics",
-        "Furniture",
-        "Textiles",
-        "Car parts"
-      ],
-      "fr": [
-        "Électronique",
-        "Meubles",
-        "Textile",
-        "Pièces automobiles"
-      ]
-    },
-    "chart": {
-      "key": "cape",
-      "series": "container",
-      "from": "2026-08-02"
-    },
-    "sources": [
-      {
-        "name": "Seatrade Maritime News",
-        "date": "2026-09-14",
-        "url": "https://www.seatrade-maritime.com/containers/gemini-brings-four-services-back-to-red-sea-suez-route"
-      },
-      {
-        "name": "Seatrade Maritime News (Bimco)",
-        "date": "2026-10-14",
-        "url": "https://www.seatrade-maritime.com/containers/full-suez-return-for-container-carriers-expected-by-q1-2027"
-      },
-      {
-        "name": "IMF PortWatch",
-        "date": "2026-11-29",
-        "url": "https://portwatch.imf.org"
-      }
-    ]
+    "url": "https://www.seatrade-maritime.com/containers/gemini-brings-four-services-back-to-red-sea-suez-route"
+   },
+   {
+    "name": "Seatrade Maritime News (Bimco)",
+    "date": "2026-10-14",
+    "url": "https://www.seatrade-maritime.com/containers/full-suez-return-for-container-carriers-expected-by-q1-2027"
+   },
+   {
+    "name": "IMF PortWatch",
+    "date": "2026-11-29",
+    "url": "https://portwatch.imf.org"
+   }
+  ],
+  "brief": [
+   {
+    "en": "On 14 Sept., Maersk and Hapag-Lloyd (Gemini) move 4 more Asia–Europe services back to Suez: AE5, AE11, AE12, ME2.",
+    "fr": "Le 14 sept., Maersk et Hapag-Lloyd (Gemini) font repasser 4 services Asie–Europe par Suez : AE5, AE11, AE12, ME2."
+   },
+   {
+    "en": "They join AE15 and AE19, already on that route.",
+    "fr": "Ils rejoignent l’AE15 et l’AE19, déjà sur cette route."
+   },
+   {
+    "en": "By mid-October, container transits in the Red Sea pass half their pre-war level (Bimco).",
+    "fr": "Mi-octobre, les passages de porte-conteneurs en mer Rouge dépassent la moitié de leur niveau d’avant-guerre (Bimco)."
+   }
+  ],
+  "impacts": [
+   {
+    "area": "traffic",
+    "dir": "down",
+    "text": {
+     "en": "Container ships at the Cape: 15.7/day → about 11. At Suez: 10.1/day → about 14.",
+     "fr": "Porte-conteneurs au Cap : 15,7/j → environ 11. À Suez : 10,1/j → environ 14."
+    }
+   },
+   {
+    "area": "freight",
+    "dir": "down",
+    "text": {
+     "en": "A shorter route frees ships: more capacity for the same cargo, downward pressure on Asia–Europe rates.",
+     "fr": "Une route plus courte libère des navires : plus de capacité pour la même marchandise, pression à la baisse sur les taux Asie–Europe."
+    }
+   },
+   {
+    "area": "leadtime",
+    "dir": "down",
+    "text": {
+     "en": "Suez saves about 10 to 14 days at sea compared with the Cape.",
+     "fr": "Suez évite environ 10 à 14 jours de mer par rapport au Cap."
+    }
+   },
+   {
+    "area": "buyer",
+    "dir": "watch",
+    "text": {
+     "en": "Shorter transit on these services means less stock in transit; check which loops your forwarder uses.",
+     "fr": "Transit plus court sur ces services, donc moins de stock en transit ; vérifier les boucles utilisées par son transitaire."
+    }
+   }
+  ]
+ },
+ {
+  "id": "2026-09-houthis-bab-el-mandeb",
+  "date": "2026-09-11",
+  "strait": "bab_el_mandeb",
+  "corridor": "red_sea_suez",
+  "lon": 46.4,
+  "lat": 12.0,
+  "type": {
+   "en": "Threat to a chokepoint",
+   "fr": "Menace sur un détroit"
   },
-  {
-    "id": "2026-09-houthis-bab-el-mandeb",
+  "title": {
+   "en": "The Houthis take control of Bab el-Mandeb",
+   "fr": "Les Houthis prennent le contrôle de Bab el-Mandeb"
+  },
+  "summary": {
+   "en": "In a two-day offensive the Houthis seized the port of Mokha and Perim Island, in the middle of the strait. Traffic dipped for a week, then came back: so far they target Saudi-linked ships only.",
+   "fr": "En deux jours d'offensive, les Houthis ont pris le port de Mokha et l'île de Perim, au milieu du détroit. Le trafic a baissé une semaine, puis il est revenu : pour l'instant, ils ne visent que les navires liés à l'Arabie saoudite."
+  },
+  "happened": {
+   "en": "On 10 and 11 September Houthi forces captured Mokha and Perim (Mayun) Island from Saudi-backed government forces, completing their hold on Yemen's Red Sea coast. Since July they have declared a blockade of Saudi-linked shipping and say other ships can pass freely. The strait had become more important since the Hormuz crisis, as Saudi crude was rerouted through the Red Sea.",
+   "fr": "Les 10 et 11 septembre, les forces houthies ont pris Mokha et l'île de Perim (Mayun) aux forces gouvernementales soutenues par Riyad, achevant leur contrôle de la côte yéménite de la mer Rouge. Depuis juillet, elles déclarent un blocus des navires liés à l'Arabie saoudite et affirment que les autres peuvent passer. Le détroit avait pris de l'importance avec la crise d'Ormuz, une partie du brut saoudien passant désormais par la mer Rouge."
+  },
+  "traffic_fx": {
+   "en": "Traffic was already about 60 % below normal. It fell to its low point, 24.7 ships a day in the week to 20 September, then returned to 28–29 in October. Container ships held at about 5 a day.",
+   "fr": "Le trafic était déjà environ 60 % sous la normale. Il touche son point bas, 24,7 navires par jour la semaine au 20 septembre, puis revient à 28–29 en octobre. Les porte-conteneurs restent autour de 5 par jour."
+  },
+  "freight_fx": {
+   "dir": "up",
+   "strength": {
+    "en": "Weak",
+    "fr": "Faible"
+   },
+   "delay": {
+    "en": "2 to 4 weeks",
+    "fr": "2 à 4 semaines"
+   },
+   "en": "A higher risk premium and a possible pause in the return to Suez push Asia–Europe rates up. The effect stays weak while container ships keep crossing.",
+   "fr": "Une prime de risque plus élevée et une pause possible du retour vers Suez poussent les taux Asie–Europe à la hausse. L'effet reste faible tant que les porte-conteneurs continuent de passer."
+  },
+  "goods": {
+   "en": [
+    "Saudi crude",
+    "Electronics",
+    "Furniture",
+    "Textiles"
+   ],
+   "fr": [
+    "Brut saoudien",
+    "Électronique",
+    "Meubles",
+    "Textile"
+   ]
+  },
+  "chart": {
+   "key": "bab_el_mandeb",
+   "series": "total",
+   "from": "2026-07-19"
+  },
+  "sources": [
+   {
+    "name": "AP via The Philadelphia Inquirer",
     "date": "2026-09-11",
-    "strait": "bab_el_mandeb",
-    "corridor": "red_sea_suez",
-    "lon": 46.4,
-    "lat": 12.0,
-    "type": {
-      "en": "Threat to a chokepoint",
-      "fr": "Menace sur un détroit"
-    },
-    "title": {
-      "en": "The Houthis take control of Bab el-Mandeb",
-      "fr": "Les Houthis prennent le contrôle de Bab el-Mandeb"
-    },
-    "summary": {
-      "en": "In a two-day offensive the Houthis seized the port of Mokha and Perim Island, in the middle of the strait. Traffic dipped for a week, then came back: so far they target Saudi-linked ships only.",
-      "fr": "En deux jours d'offensive, les Houthis ont pris le port de Mokha et l'île de Perim, au milieu du détroit. Le trafic a baissé une semaine, puis il est revenu : pour l'instant, ils ne visent que les navires liés à l'Arabie saoudite."
-    },
-    "happened": {
-      "en": "On 10 and 11 September Houthi forces captured Mokha and Perim (Mayun) Island from Saudi-backed government forces, completing their hold on Yemen's Red Sea coast. Since July they have declared a blockade of Saudi-linked shipping and say other ships can pass freely. The strait had become more important since the Hormuz crisis, as Saudi crude was rerouted through the Red Sea.",
-      "fr": "Les 10 et 11 septembre, les forces houthies ont pris Mokha et l'île de Perim (Mayun) aux forces gouvernementales soutenues par Riyad, achevant leur contrôle de la côte yéménite de la mer Rouge. Depuis juillet, elles déclarent un blocus des navires liés à l'Arabie saoudite et affirment que les autres peuvent passer. Le détroit avait pris de l'importance avec la crise d'Ormuz, une partie du brut saoudien passant désormais par la mer Rouge."
-    },
-    "traffic_fx": {
-      "en": "Traffic was already about 60 % below normal. It fell to its low point, 24.7 ships a day in the week to 20 September, then returned to 28–29 in October. Container ships held at about 5 a day.",
-      "fr": "Le trafic était déjà environ 60 % sous la normale. Il touche son point bas, 24,7 navires par jour la semaine au 20 septembre, puis revient à 28–29 en octobre. Les porte-conteneurs restent autour de 5 par jour."
-    },
-    "freight_fx": {
-      "dir": "up",
-      "strength": {
-        "en": "Weak",
-        "fr": "Faible"
-      },
-      "delay": {
-        "en": "2 to 4 weeks",
-        "fr": "2 à 4 semaines"
-      },
-      "en": "A higher risk premium and a possible pause in the return to Suez push Asia–Europe rates up. The effect stays weak while container ships keep crossing.",
-      "fr": "Une prime de risque plus élevée et une pause possible du retour vers Suez poussent les taux Asie–Europe à la hausse. L'effet reste faible tant que les porte-conteneurs continuent de passer."
-    },
-    "goods": {
-      "en": [
-        "Saudi crude",
-        "Electronics",
-        "Furniture",
-        "Textiles"
-      ],
-      "fr": [
-        "Brut saoudien",
-        "Électronique",
-        "Meubles",
-        "Textile"
-      ]
-    },
-    "chart": {
-      "key": "bab_el_mandeb",
-      "series": "total",
-      "from": "2026-07-19"
-    },
-    "sources": [
-      {
-        "name": "AP via The Philadelphia Inquirer",
-        "date": "2026-09-11",
-        "url": "https://www.inquirer.com/news/nation-world/houthi-yemen-capture-mokha-mayun-island-bab-el-mandeb-red-sea-saudi-oil-20260911.html"
-      },
-      {
-        "name": "NPR (Windward data)",
-        "date": "2026-09-18",
-        "url": "https://npr.org/2026/09/18/nx-s1-5973810/houthi-attacks-saudi-oil-world-markets"
-      },
-      {
-        "name": "ACLED",
-        "date": "2026-10-01",
-        "url": "https://acleddata.com/report/houthi-gains-around-bab-al-mandab-raise-risks-red-sea-shipping-and-global-oil-markets"
-      },
-      {
-        "name": "IMF PortWatch",
-        "date": "2026-11-29",
-        "url": "https://portwatch.imf.org"
-      }
-    ]
-  }
+    "url": "https://www.inquirer.com/news/nation-world/houthi-yemen-capture-mokha-mayun-island-bab-el-mandeb-red-sea-saudi-oil-20260911.html"
+   },
+   {
+    "name": "NPR (Windward data)",
+    "date": "2026-09-18",
+    "url": "https://npr.org/2026/09/18/nx-s1-5973810/houthi-attacks-saudi-oil-world-markets"
+   },
+   {
+    "name": "ACLED",
+    "date": "2026-10-01",
+    "url": "https://acleddata.com/report/houthi-gains-around-bab-al-mandab-raise-risks-red-sea-shipping-and-global-oil-markets"
+   },
+   {
+    "name": "IMF PortWatch",
+    "date": "2026-11-29",
+    "url": "https://portwatch.imf.org"
+   }
+  ],
+  "brief": [
+   {
+    "en": "On 10–11 Sept., the Houthis take the port of Mokha and Perim island, in the middle of the strait.",
+    "fr": "Les 10 et 11 sept., les Houthis prennent le port de Mokha et l’île de Perim, au milieu du détroit."
+   },
+   {
+    "en": "They now control Yemen’s whole Red Sea coast.",
+    "fr": "Ils contrôlent désormais toute la côte yéménite de la mer Rouge."
+   },
+   {
+    "en": "They say they only target ships linked to Saudi Arabia.",
+    "fr": "Ils disent ne viser que les navires liés à l’Arabie saoudite."
+   }
+  ],
+  "impacts": [
+   {
+    "area": "traffic",
+    "dir": "down",
+    "text": {
+     "en": "Low of 24.7 ships/day (week to 20 Sept.), then 28–29 in October. Container ships stay around 5/day.",
+     "fr": "Point bas à 24,7 navires/j (semaine au 20 sept.), puis 28–29 en octobre. Porte-conteneurs autour de 5/j."
+    }
+   },
+   {
+    "area": "freight",
+    "dir": "up",
+    "text": {
+     "en": "Higher risk premium and a possible pause in the return to Suez push Asia–Europe rates up; small while container ships keep crossing.",
+     "fr": "Prime de risque plus élevée et retour vers Suez possiblement freiné : pression à la hausse sur les taux Asie–Europe, faible tant que les porte-conteneurs passent."
+    }
+   },
+   {
+    "area": "energy",
+    "dir": "up",
+    "text": {
+     "en": "Part of Saudi crude now goes through the Red Sea, since the Hormuz crisis.",
+     "fr": "Une partie du brut saoudien passe désormais par la mer Rouge, depuis la crise d’Ormuz."
+    }
+   },
+   {
+    "area": "buyer",
+    "dir": "watch",
+    "text": {
+     "en": "Watch for new detours if attacks extend to other ships.",
+     "fr": "À surveiller : de nouveaux détours si les attaques visent d’autres navires."
+    }
+   }
+  ]
+ }
 ]

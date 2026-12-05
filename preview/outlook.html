@@ -9,7 +9,8 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='14 14 172 172'%3E%3Cpath d='M182 100 L115 115 L100 100 L115 85 Z M100 182 L85 115 L100 100 L115 115 Z M18 100 L85 85 L100 100 L85 115 Z' fill='%2316233A'/%3E%3Cpath d='M100 18 L115 85 L100 100 L85 85 Z' fill='%23C62828'/%3E%3C/svg%3E">
 <link rel="alternate" hreflang="fr" href="fr/outlook.html">
 <link rel="preload" href="/assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/narrows.css?v=024eb6bb">
+<link rel="stylesheet" href="/assets/narrows.css?v=aa267544">
+<script>try{var nt=localStorage.getItem("narrows-theme");if(nt)document.documentElement.dataset.theme=nt}catch(e){}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -31,6 +32,7 @@
 </nav>
     <div class="hright">
       <div class="next">Next forecast<b>Fri 1 Jan 2027</b></div>
+      <button class="themebtn" type="button" data-theme-toggle data-lnight="Switch to night mode" data-lday="Switch to day mode" aria-label="Switch to night mode"><svg class="moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 10.2A6 6 0 0 1 5.8 2.5a6 6 0 1 0 7.7 7.7Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><svg class="sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6 13 13M3 13l1.4-1.4M11.6 4.4 13 3" stroke="currentColor" stroke-width="1.5"/></svg></button>
       <div class="lang" role="group" aria-label="Language"><a href="fr/outlook.html" hreflang="fr" lang="fr">FR</a><span aria-current="true">EN</span></div>
       <details class="menu"><summary>Menu <span aria-hidden="true">≡</span></summary><nav class="nav" aria-label="Main"><a href="index.html">Map</a><a href="data.html">Data</a><a href="outlook.html" aria-current="page">Outlook</a><a href="glossary.html">Glossary</a>      <a class="sub" href="method.html">Method</a>
       <a class="sub" href="about.html">About</a>
@@ -41,136 +43,131 @@
 
 <main id="main">
 <div class="wrap page">
-<div class="phead"><div class="l"><h1>Outlook</h1><p class="lede">Twelve forecasts a week: six variables, one and four weeks ahead, locked every Thursday before the outcome is known.</p></div></div>
-<div class="notice"><b>Official forecasts start on Friday 1 January 2027.</b>
-  <span>Until then, this page shows what will be forecast each week, what the markets expect now, and how the model scored on 2024–2026.</span></div>
+<div class="phead"><div class="l"><h1>Outlook</h1><p class="lede">Where Asia–Europe freight goes next, every Friday, with the score to prove it.</p></div></div>
 
-<section class="sec" id="week">
-  <div class="sec-h"><h2>This week’s forecasts</h2><span class="label">Locked Thu 18:00 UTC · published Fri</span></div>
-  <p class="def">Each forecast gives a direction and its probability, for example <span class="mono">▲ 62 % · likely</span>.
-    “Stable” means a move inside the band shown, fixed in advance for each series.</p>
-  <div class="fgrid">
-    <div class="fcard">
-      <div class="fh"><b>WCI Shanghai → Rotterdam</b><span class="tag">Freight</span></div>
-      <div class="fnow"><span class="label">Now</span><span class="num">$3,994</span></div>
-      <div class="frow"><span class="label">In 1 week</span>
-        <span class="fband">stable ± 2.0%</span>
-        <span class="fslot">from 1 Jan</span></div>
-      <div class="frow"><span class="label">In 4 weeks</span>
-        <span class="fband">stable ± 9.5%</span>
-        <span class="fslot">from 1 Jan</span></div>
-    </div>
-    <div class="fcard">
-      <div class="fh"><b>WCI Shanghai → Genoa</b><span class="tag">Freight</span></div>
-      <div class="fnow"><span class="label">Now</span><span class="num">$5,577</span></div>
-      <div class="frow"><span class="label">In 1 week</span>
-        <span class="fband">stable ± 1.5%</span>
-        <span class="fslot">from 1 Jan</span></div>
-      <div class="frow"><span class="label">In 4 weeks</span>
-        <span class="fband">stable ± 8.5%</span>
-        <span class="fslot">from 1 Jan</span></div>
-    </div>
-    <div class="fcard">
-      <div class="fh"><b>Suez transits</b><span class="tag">Traffic</span></div>
-      <div class="fnow"><span class="label">Now</span><span class="num">42.1/day</span></div>
-      <div class="frow"><span class="label">In 1 week</span>
-        <span class="fband">stable ± 3.0%</span>
-        <span class="fslot">from 1 Jan</span></div>
-      <div class="frow"><span class="label">In 4 weeks</span>
-        <span class="fband">stable ± 3.0%</span>
-        <span class="fslot">from 1 Jan</span></div>
-    </div>
-    <div class="fcard">
-      <div class="fh"><b>Bab el-Mandeb transits</b><span class="tag">Traffic</span></div>
-      <div class="fnow"><span class="label">Now</span><span class="num">25.4/day</span></div>
-      <div class="frow"><span class="label">In 1 week</span>
-        <span class="fband">stable ± 2.5%</span>
-        <span class="fslot">from 1 Jan</span></div>
-      <div class="frow"><span class="label">In 4 weeks</span>
-        <span class="fband">stable ± 2.5%</span>
-        <span class="fslot">from 1 Jan</span></div>
-    </div>
-    <div class="fcard">
-      <div class="fh"><b>Hormuz transits</b><span class="tag">Traffic</span></div>
-      <div class="fnow"><span class="label">Now</span><span class="num">1.7/day</span></div>
-      <div class="frow"><span class="label">In 1 week</span>
-        <span class="fband">stable ± 4.0%</span>
-        <span class="fslot">from 1 Jan</span></div>
-      <div class="frow"><span class="label">In 4 weeks</span>
-        <span class="fband">stable ± 4.5%</span>
-        <span class="fslot">from 1 Jan</span></div>
-    </div>
-    <div class="fcard">
-      <div class="fh"><b>Cape share</b><span class="tag">Traffic</span></div>
-      <div class="fnow"><span class="label">Now</span><span class="num">63%</span></div>
-      <div class="frow"><span class="label">In 1 week</span>
-        <span class="fband">stable ± 1.0 pt</span>
-        <span class="fslot">from 1 Jan</span></div>
-      <div class="frow"><span class="label">In 4 weeks</span>
-        <span class="fband">stable ± 1.5 pt</span>
-        <span class="fslot">from 1 Jan</span></div>
-    </div>
+<section class="perf" aria-labelledby="perf-h">
+  <div class="perf-h"><h2 id="perf-h">Narrows vs “nothing changes”</h2>
+    <span class="tag">Simulated history · to 29 Oct 2026</span></div>
+  <div class="perf-grid">
+    <div class="pcell"><span class="label">Last month</span><span class="fig good">+37%</span>
+      <span class="u">better score</span><span class="u">50% right direction · 14 forecasts</span></div>
+    <div class="pcell"><span class="label">3 months</span><span class="fig good">+50%</span>
+      <span class="u">better score</span><span class="u">72% right direction · 50 forecasts</span></div>
+    <div class="pcell"><span class="label">6 months</span><span class="fig good">+49%</span>
+      <span class="u">better score</span><span class="u">68% right direction · 102 forecasts</span></div>
+    <div class="pcell"><span class="label">1 year</span><span class="fig good">+34%</span>
+      <span class="u">better score</span><span class="u">59% right direction · 206 forecasts</span></div>
+    <div class="pcell main"><span class="label">Since start</span><span class="fig good">+31%</span>
+      <span class="u">better score</span><span class="u">59% right direction · 452 forecasts</span></div>
   </div>
+  <p class="perf-n">Gain = how much lower the Narrows RPS error is than a forecaster who always says “nothing changes”. WCI Rotterdam and Genoa, 1 and 4 weeks ahead. <a href="#scores">Details →</a></p>
 </section>
 
-<section class="sec" id="bets">
-  <div class="sec-h"><h2>Current bets: what the markets expect</h2><span class="label">Kalshi · 5 Dec 2026, 11:55 UTC</span></div>
-  <p class="def">Prediction markets let people bet on the number of ship transits per week. Their odds give the traffic the market expects. From 1 January, Narrows’ own forecast sits next to them.</p>
-  <div class="bgrid">
-    <div class="bcard">
-      <div class="fh"><b>Suez</b><span class="label">7 Dec – 13 Dec</span></div>
-      <div class="bmain"><span class="label">Market expects</span><span class="num">≈ 315</span><span class="label">transits in the week</span></div>
-      <dl class="idc">
-        <dt>Last known week</dt><dd class="mono">295</dd>
-        <dt>Normal week</dt><dd class="mono">374</dd>
-        <dt>Narrows</dt><dd>from 1 Jan</dd>
-      </dl>
-    </div>
-    <div class="bcard">
-      <div class="fh"><b>Bab el-Mandeb</b><span class="label">7 Dec – 13 Dec</span></div>
-      <div class="bmain"><span class="label">Market expects</span><span class="num">≈ 206</span><span class="label">transits in the week</span></div>
-      <dl class="idc">
-        <dt>Last known week</dt><dd class="mono">178</dd>
-        <dt>Normal week</dt><dd class="mono">362</dd>
-        <dt>Narrows</dt><dd>from 1 Jan</dd>
-      </dl>
-    </div>
-    <div class="bcard">
-      <div class="fh"><b>Hormuz</b><span class="label">7 Dec – 13 Dec</span></div>
-      <div class="bmain"><span class="label">Market expects</span><span class="num">≈ 14</span><span class="label">transits in the week</span></div>
-<div class="brange">8 chances in 10 between <span class="mono">8</span> and <span class="mono">35</span></div>      <dl class="idc">
-        <dt>Last known week</dt><dd class="mono">12</dd>
-        <dt>Normal week</dt><dd class="mono">377</dd>
-        <dt>Narrows</dt><dd>from 1 Jan</dd>
-      </dl>
-    </div>
-    <div class="bcard">
-      <div class="fh"><b>Malacca</b><span class="label">7 Dec – 13 Dec</span></div>
-      <div class="bmain"><span class="label">Market expects</span><span class="num">≈ 1,533</span><span class="label">transits in the week</span></div>
-<div class="brange">8 chances in 10 between <span class="mono">1,417</span> and <span class="mono">1,648</span></div>      <dl class="idc">
-        <dt>Last known week</dt><dd class="mono">1,500</dd>
-        <dt>Normal week</dt><dd class="mono">1,161</dd>
-        <dt>Narrows</dt><dd>from 1 Jan</dd>
-      </dl>
-    </div>
+<section class="how3" aria-label="How it works">
+  <div><span class="hn">1</span><b>Data known on Thursday</b><span>Traffic through 6 chokepoints, Drewry WCI, EC futures, Brent.</span></div>
+  <div><span class="hn">2</span><b>Three models, averaged</b><span>Logistic regression, boosting, random forest; trained on 3 years of weeks.</span></div>
+  <div><span class="hn">3</span><b>Locked, then scored</b><span>Locked Thursday 18:00 UTC, published Friday, never deleted.</span></div>
+  <a class="how-more" href="method.html">Full method →</a>
+</section>
+
+<section class="sec" id="week">
+  <div class="sec-h"><h2>This week’s forecasts</h2>
+<span class="tag trial">Trial · data of Thursday 3 Dec</span></div>
+  <div class="fc-grid">
+    <article class="fc up">
+      <header><span class="label">Drewry WCI</span><b>Shanghai → Rotterdam</b><span class="label">in 1 week · 10 Dec 2026</span></header>
+      <div class="fc-main"><span class="fc-ic">▲</span><span class="nb3 l"><span class="fig">67%</span><span class="d">Up · likely</span></span></div>
+      <div class="pbar" role="img" aria-label="▼ 8% · = 25% · ▲ 67%"><i class="dn" style="width:8%"></i><i class="st" style="width:25%"></i><i class="up" style="width:67%"></i></div>
+      <div class="pleg"><span>▼ 8%</span><span>= 25%</span><span>▲ 67%</span></div>
+      <dl class="idc"><dt>Now</dt><dd class="num">$3,994</dd>
+        <dt>8 in 10 between</dt><dd class="num">−2.4% and +15.2%</dd>
+        <dt>Stable means</dt><dd class="num">± 2.0%</dd></dl>
+    </article>
+    <article class="fc up">
+      <header><span class="label">Drewry WCI</span><b>Shanghai → Rotterdam</b><span class="label">in 4 weeks · 31 Dec 2026</span></header>
+      <div class="fc-main"><span class="fc-ic">▲</span><span class="nb3 l"><span class="fig">56%</span><span class="d">Up · likely</span></span></div>
+      <div class="pbar" role="img" aria-label="▼ 21% · = 24% · ▲ 56%"><i class="dn" style="width:21%"></i><i class="st" style="width:24%"></i><i class="up" style="width:56%"></i></div>
+      <div class="pleg"><span>▼ 21%</span><span>= 24%</span><span>▲ 56%</span></div>
+      <dl class="idc"><dt>Now</dt><dd class="num">$3,994</dd>
+        <dt>8 in 10 between</dt><dd class="num">−10.2% and +61.3%</dd>
+        <dt>Stable means</dt><dd class="num">± 9.5%</dd></dl>
+    </article>
+    <article class="fc up">
+      <header><span class="label">Drewry WCI</span><b>Shanghai → Genoa</b><span class="label">in 1 week · 10 Dec 2026</span></header>
+      <div class="fc-main"><span class="fc-ic">▲</span><span class="nb3 l"><span class="fig">63%</span><span class="d">Up · likely</span></span></div>
+      <div class="pbar" role="img" aria-label="▼ 6% · = 31% · ▲ 63%"><i class="dn" style="width:6%"></i><i class="st" style="width:31%"></i><i class="up" style="width:63%"></i></div>
+      <div class="pleg"><span>▼ 6%</span><span>= 31%</span><span>▲ 63%</span></div>
+      <dl class="idc"><dt>Now</dt><dd class="num">$5,577</dd>
+        <dt>8 in 10 between</dt><dd class="num">−2.3% and +14.3%</dd>
+        <dt>Stable means</dt><dd class="num">± 1.5%</dd></dl>
+    </article>
+    <article class="fc up">
+      <header><span class="label">Drewry WCI</span><b>Shanghai → Genoa</b><span class="label">in 4 weeks · 31 Dec 2026</span></header>
+      <div class="fc-main"><span class="fc-ic">▲</span><span class="nb3 l"><span class="fig">60%</span><span class="d">Up · likely</span></span></div>
+      <div class="pbar" role="img" aria-label="▼ 20% · = 20% · ▲ 60%"><i class="dn" style="width:20%"></i><i class="st" style="width:20%"></i><i class="up" style="width:60%"></i></div>
+      <div class="pleg"><span>▼ 20%</span><span>= 20%</span><span>▲ 60%</span></div>
+      <dl class="idc"><dt>Now</dt><dd class="num">$5,577</dd>
+        <dt>8 in 10 between</dt><dd class="num">−11.5% and +53.3%</dd>
+        <dt>Stable means</dt><dd class="num">± 8.5%</dd></dl>
+    </article>
   </div>
-<div class="bextra"><span class="label">Polymarket</span><span>Hormuz traffic back to normal by 31 January 2027</span><b class="num">4%</b></div>  <p class="label src">“Last known week” ends 29 Nov · Odds shown for information only. Narrows does not link to any betting platform.</p>
+  <div class="fc-traffic">
+    <span class="label">Traffic forecasts</span>
+    <div class="ftl"><span><b>Suez transits</b><span class="num">42.1/day</span></span><span><b>Bab el-Mandeb transits</b><span class="num">25.4/day</span></span><span><b>Hormuz transits</b><span class="num">1.7/day</span></span><span><b>Cape share</b><span class="num">63%</span></span></div>
+    <span class="tag">From 1 January 2027</span>
+  </div>
+<p class="label src">Trial run computed on 5 Dec with the data known on Thursday. Official, locked forecasts start on Friday 1 January 2027.</p></section>
+
+<section class="sec" id="bets">
+  <div class="sec-h"><h2>The market’s bets</h2><span class="label">5 Dec 2026, 15:50 UTC</span></div>
+  <div class="bexpl"><b>What is a prediction market?</b>
+    <span>On Kalshi (regulated in the US) and Polymarket, people bet real money on questions such as “more than 300 ships through Suez this week?”. The price of a bet reads as a probability: the crowd’s forecast, which Narrows has to beat.</span></div>
+  <div class="duel-grid">
+    <article class="duel">
+      <header><b>How many ships through Suez ?</b><span class="label">7 Dec – 13 Dec</span></header>
+      <div class="dv">
+        <div class="side mk"><span class="label">The market says</span><span class="fig">313</span><span class="u">ships in the week</span></div>
+        <span class="vs">VS</span>
+        <div class="side nw"><span class="label">Narrows</span><span class="fig soon">?</span><span class="u">from 1 Jan</span></div>
+      </div>
+<div class="rng"><span class="label">8 chances in 10</span><span class="num">286 – 335</span></div>      <div class="ctx"><span>Last week <b class="num">295</b></span><span>Normal <b class="num">374</b></span><span class="label">Kalshi</span></div>
+    </article>
+    <article class="duel">
+      <header><b>How many ships through Bab el-Mandeb ?</b><span class="label">7 Dec – 13 Dec</span></header>
+      <div class="dv">
+        <div class="side mk"><span class="label">The market says</span><span class="fig">189</span><span class="u">ships in the week</span></div>
+        <span class="vs">VS</span>
+        <div class="side nw"><span class="label">Narrows</span><span class="fig soon">?</span><span class="u">from 1 Jan</span></div>
+      </div>
+      <div class="ctx"><span>Last week <b class="num">178</b></span><span>Normal <b class="num">362</b></span><span class="label">Kalshi</span></div>
+    </article>
+    <article class="duel">
+      <header><b>How many ships through Hormuz ?</b><span class="label">7 Dec – 13 Dec</span></header>
+      <div class="dv">
+        <div class="side mk"><span class="label">The market says</span><span class="fig">14</span><span class="u">ships in the week</span></div>
+        <span class="vs">VS</span>
+        <div class="side nw"><span class="label">Narrows</span><span class="fig soon">?</span><span class="u">from 1 Jan</span></div>
+      </div>
+<div class="rng"><span class="label">8 chances in 10</span><span class="num">8 – 35</span></div>      <div class="ctx"><span>Last week <b class="num">12</b></span><span>Normal <b class="num">377</b></span><span class="label">Kalshi</span></div>
+    </article>
+    <article class="duel">
+      <header><b>How many ships through Malacca ?</b><span class="label">7 Dec – 13 Dec</span></header>
+      <div class="dv">
+        <div class="side mk"><span class="label">The market says</span><span class="fig">1,533</span><span class="u">ships in the week</span></div>
+        <span class="vs">VS</span>
+        <div class="side nw"><span class="label">Narrows</span><span class="fig soon">?</span><span class="u">from 1 Jan</span></div>
+      </div>
+<div class="rng"><span class="label">8 chances in 10</span><span class="num">1,417 – 1,648</span></div>      <div class="ctx"><span>Last week <b class="num">1,500</b></span><span>Normal <b class="num">1,161</b></span><span class="label">Kalshi</span></div>
+    </article>
+  </div>
+<div class="bextra"><span class="label">Polymarket</span><span>Hormuz traffic back to normal by 31 January 2027</span><span class="nb3"><span class="fig">4%</span><span class="u">chance</span></span></div>  <p class="label src">Odds shown for information only. Narrows takes no bet and links to no betting platform.</p>
 </section>
 
 <section class="sec" id="scores">
-  <div class="sec-h"><h2>Track record</h2><span class="tag">Simulated history</span></div>
-  <p class="def">The model replayed on 2024–2026 as if it had existed, each week using only the data known that Thursday. Real weeks are added from 1 January 2027 and none is ever deleted.</p>
-  <div class="kgrid">
-    <div class="k"><span class="label">Narrows score (RPS)</span><span class="v">0.167</span><span class="s">lower is better</span></div>
-    <div class="k"><span class="label">“Nothing changes”</span><span class="v ref">0.240</span><span class="s">the reference to beat</span></div>
-    <div class="k"><span class="label">Gain vs reference</span><span class="v good">+31%</span><span class="s">WCI Rotterdam and Genoa</span></div>
-    <div class="k"><span class="label">Right direction</span><span class="v">59%</span><span class="s">452 forecasts</span></div>
-  </div>
+  <div class="sec-h"><h2>Track record, month by month</h2><span class="tag">Simulated history</span></div>
   <div class="card">
-    <div class="sec-h"><h3>Score over time, WCI routes, 1 week ahead</h3>
-      <span class="lg"><i class="ln"></i>Narrows <i class="ln ref"></i>Nothing changes</span></div>
-    <svg viewBox="0 0 420 200" class="lchart" role="img" aria-label="Score over time"><line x1="34" x2="412" y1="176.0" y2="176.0" stroke="#DCD5C8"/><text x="28" y="179.0" text-anchor="end" font-size="11" font-family="Geist Mono, monospace" fill="#5B6474">0.0</text><line x1="34" x2="412" y1="131.7" y2="131.7" stroke="#DCD5C8"/><text x="28" y="134.7" text-anchor="end" font-size="11" font-family="Geist Mono, monospace" fill="#5B6474">0.1</text><line x1="34" x2="412" y1="87.4" y2="87.4" stroke="#DCD5C8"/><text x="28" y="90.4" text-anchor="end" font-size="11" font-family="Geist Mono, monospace" fill="#5B6474">0.2</text><line x1="34" x2="412" y1="43.1" y2="43.1" stroke="#DCD5C8"/><text x="28" y="46.1" text-anchor="end" font-size="11" font-family="Geist Mono, monospace" fill="#5B6474">0.3</text><line x1="34.0" x2="34.0" y1="12" y2="176" stroke="#DCD5C8" stroke-dasharray="2 3"/><text x="38.0" y="192" font-size="11" font-family="Geist Mono, monospace" fill="#5B6474">2024</text><line x1="63.4" x2="63.4" y1="12" y2="176" stroke="#DCD5C8" stroke-dasharray="2 3"/><text x="67.4" y="192" font-size="11" font-family="Geist Mono, monospace" fill="#5B6474">2025</text><line x1="254.2" x2="254.2" y1="12" y2="176" stroke="#DCD5C8" stroke-dasharray="2 3"/><text x="258.2" y="192" font-size="11" font-family="Geist Mono, monospace" fill="#5B6474">2026</text><path d="M34.0,60.6 L37.7,62.7 L41.3,66.8 L45.0,66.4 L48.7,69.8 L52.3,71.6 L56.0,74.5 L59.7,77.2 L63.4,76.7 L67.0,76.0 L70.7,75.4 L74.4,79.1 L78.0,82.6 L81.7,83.7 L85.4,85.3 L89.0,85.2 L92.7,89.7 L96.4,88.7 L100.1,90.1 L103.7,89.1 L107.4,88.0 L111.1,87.4 L114.7,89.0 L118.4,91.3 L122.1,92.5 L125.7,93.7 L129.4,95.2 L133.1,92.7 L136.8,86.0 L140.4,79.1 L144.1,80.5 L147.8,77.4 L151.4,78.9 L155.1,76.3 L158.8,78.3 L162.4,79.6 L166.1,79.5 L169.8,80.8 L173.5,81.5 L177.1,80.3 L180.8,83.1 L184.5,89.4 L188.1,95.6 L191.8,94.7 L195.5,97.2 L199.1,96.4 L202.8,99.6 L206.5,100.5 L210.2,91.9 L213.8,84.1 L217.5,75.9 L221.2,68.4 L224.8,62.5 L228.5,56.7 L232.2,57.8 L235.8,52.0 L239.5,46.2 L243.2,40.5 L246.9,37.8 L250.5,32.2 L254.2,26.9 L257.9,34.0 L261.5,40.0 L265.2,45.9 L268.9,51.7 L272.5,58.5 L276.2,65.1 L279.9,64.6 L283.6,70.3 L287.2,70.5 L290.9,77.1 L294.6,74.0 L298.2,77.1 L301.9,81.1 L305.6,80.5 L309.2,80.9 L312.9,82.9 L316.6,84.9 L320.3,82.4 L323.9,76.6 L327.6,70.9 L331.3,66.1 L334.9,69.8 L338.6,63.9 L342.3,70.5 L345.9,68.0 L349.6,64.5 L353.3,65.6 L357.0,66.6 L360.6,63.9 L364.3,63.1 L368.0,63.9 L371.6,69.7 L375.3,73.7 L379.0,77.5 L382.6,78.2 L386.3,82.0 L390.0,79.9 L393.7,80.9 L397.3,86.5 L401.0,81.0 L404.7,75.6 L408.3,78.4 L412.0,79.3" fill="none" stroke="#737D8C" stroke-width="1.5" stroke-dasharray="5 3"/><path d="M34.0,128.1 L37.7,123.1 L41.3,117.4 L45.0,112.1 L48.7,104.8 L52.3,100.0 L56.0,95.2 L59.7,92.1 L63.4,89.1 L67.0,84.0 L70.7,95.5 L74.4,109.3 L78.0,109.3 L81.7,108.9 L85.4,104.0 L89.0,104.5 L92.7,104.9 L96.4,102.3 L100.1,101.2 L103.7,100.6 L107.4,98.3 L111.1,95.1 L114.7,97.9 L118.4,87.7 L122.1,87.1 L125.7,87.9 L129.4,86.5 L133.1,91.2 L136.8,91.7 L140.4,94.7 L144.1,94.2 L147.8,91.6 L151.4,93.4 L155.1,89.0 L158.8,96.6 L162.4,94.3 L166.1,100.7 L169.8,94.1 L173.5,90.4 L177.1,96.7 L180.8,102.6 L184.5,108.1 L188.1,110.0 L191.8,119.9 L195.5,128.2 L199.1,131.4 L202.8,140.6 L206.5,138.6 L210.2,132.2 L213.8,129.0 L217.5,134.1 L221.2,136.3 L224.8,136.9 L228.5,133.8 L232.2,127.6 L235.8,115.5 L239.5,110.9 L243.2,107.8 L246.9,104.2 L250.5,101.9 L254.2,104.3 L257.9,110.2 L261.5,113.1 L265.2,113.8 L268.9,115.1 L272.5,111.7 L276.2,111.8 L279.9,116.2 L283.6,121.3 L287.2,119.1 L290.9,114.4 L294.6,112.6 L298.2,112.8 L301.9,100.7 L305.6,100.1 L309.2,98.5 L312.9,94.6 L316.6,91.6 L320.3,89.5 L323.9,90.1 L327.6,90.8 L331.3,97.7 L334.9,100.1 L338.6,107.1 L342.3,108.8 L345.9,100.2 L349.6,101.9 L353.3,105.1 L357.0,107.1 L360.6,110.0 L364.3,109.3 L368.0,114.7 L371.6,112.2 L375.3,112.8 L379.0,111.9 L382.6,116.1 L386.3,115.3 L390.0,115.7 L393.7,113.0 L397.3,123.3 L401.0,120.9 L404.7,122.5 L408.3,120.2 L412.0,121.8" fill="none" stroke="#16233A" stroke-width="2"/></svg>
-    <p class="label">13-week rolling average · lower is better</p>
+    <div class="sec-h"><h3>Gain over “nothing changes”, WCI routes</h3><span class="lg"><i class="sq good"></i>Narrows better <i class="sq bad"></i>Narrows worse</span></div>
+    <svg viewBox="0 0 760 230" class="lchart bars" role="img" aria-label="Monthly gain of Narrows over nothing changes"><line x1="40" x2="752" y1="200.0" y2="200.0" stroke="#DCD5C8"/><text x="34" y="203.0" text-anchor="end" font-size="10.5" font-family="Geist Mono, monospace" fill="#5B6474">−78%</text><line x1="40" x2="752" y1="118.6" y2="118.6" stroke="#16233A"/><text x="34" y="121.6" text-anchor="end" font-size="10.5" font-family="Geist Mono, monospace" fill="#5B6474">0%</text><line x1="40" x2="752" y1="66.3" y2="66.3" stroke="#DCD5C8"/><text x="34" y="69.3" text-anchor="end" font-size="10.5" font-family="Geist Mono, monospace" fill="#5B6474">+50%</text><line x1="40" x2="752" y1="14.0" y2="14.0" stroke="#DCD5C8"/><text x="34" y="17.0" text-anchor="end" font-size="10.5" font-family="Geist Mono, monospace" fill="#5B6474">+100%</text><rect x="44.7" y="25.9" width="16.9" height="92.7" fill="#00796B"><title>2024-08 : +89%</title></rect><text x="44.7" y="220" font-size="10.5" font-family="Geist Mono, monospace" fill="#5B6474">2024</text><rect x="71.1" y="25.5" width="16.9" height="93.1" fill="#00796B"><title>2024-09 : +89%</title></rect><rect x="97.5" y="80.8" width="16.9" height="37.9" fill="#00796B"><title>2024-10 : +36%</title></rect><rect x="123.9" y="64.6" width="16.9" height="54.0" fill="#00796B"><title>2024-11 : +52%</title></rect><rect x="150.2" y="118.6" width="16.9" height="29.8" fill="#C62828"><title>2024-12 : −28%</title></rect><rect x="176.6" y="79.6" width="16.9" height="39.0" fill="#00796B"><title>2025-01 : +37%</title></rect><text x="176.6" y="220" font-size="10.5" font-family="Geist Mono, monospace" fill="#5B6474">2025</text><rect x="203.0" y="118.6" width="16.9" height="81.4" fill="#C62828"><title>2025-02 : −78%</title></rect><rect x="229.3" y="118.6" width="16.9" height="51.6" fill="#C62828"><title>2025-03 : −49%</title></rect><rect x="255.7" y="96.2" width="16.9" height="22.5" fill="#00796B"><title>2025-04 : +21%</title></rect><rect x="282.1" y="92.3" width="16.9" height="26.4" fill="#00796B"><title>2025-05 : +25%</title></rect><rect x="308.5" y="118.6" width="16.9" height="14.1" fill="#C62828"><title>2025-06 : −14%</title></rect><rect x="334.8" y="88.1" width="16.9" height="30.6" fill="#00796B"><title>2025-07 : +29%</title></rect><rect x="361.2" y="30.8" width="16.9" height="87.8" fill="#00796B"><title>2025-08 : +84%</title></rect><rect x="387.6" y="57.2" width="16.9" height="61.4" fill="#00796B"><title>2025-09 : +59%</title></rect><rect x="413.9" y="64.7" width="16.9" height="53.9" fill="#00796B"><title>2025-10 : +52%</title></rect><rect x="440.3" y="69.5" width="16.9" height="49.1" fill="#00796B"><title>2025-11 : +47%</title></rect><rect x="466.7" y="66.6" width="16.9" height="52.0" fill="#00796B"><title>2025-12 : +50%</title></rect><rect x="493.0" y="74.2" width="16.9" height="44.4" fill="#00796B"><title>2026-01 : +42%</title></rect><text x="493.0" y="220" font-size="10.5" font-family="Geist Mono, monospace" fill="#5B6474">2026</text><rect x="519.4" y="118.6" width="16.9" height="36.9" fill="#C62828"><title>2026-02 : −35%</title></rect><rect x="545.8" y="118.6" width="16.9" height="5.7" fill="#C62828"><title>2026-03 : −5%</title></rect><rect x="572.2" y="118.6" width="16.9" height="16.6" fill="#C62828"><title>2026-04 : −16%</title></rect><rect x="598.5" y="38.6" width="16.9" height="80.0" fill="#00796B"><title>2026-05 : +76%</title></rect><rect x="624.9" y="84.9" width="16.9" height="33.8" fill="#00796B"><title>2026-06 : +32%</title></rect><rect x="651.3" y="92.0" width="16.9" height="26.7" fill="#00796B"><title>2026-07 : +25%</title></rect><rect x="677.6" y="37.2" width="16.9" height="81.5" fill="#00796B"><title>2026-08 : +78%</title></rect><rect x="704.0" y="77.2" width="16.9" height="41.4" fill="#00796B"><title>2026-09 : +40%</title></rect><rect x="730.4" y="79.7" width="16.9" height="38.9" fill="#00796B"><title>2026-10 : +37%</title></rect></svg>
   </div>
   <div class="twrap"><table class="stable">
     <thead><tr><th>Variable</th><th>Horizon</th><th class="r">Weeks</th><th class="r">Narrows</th><th class="r">Nothing changes</th><th class="r">Gain</th><th class="r">Right direction</th></tr></thead>
@@ -186,14 +183,9 @@
       <tr><td>Hormuz transits</td><td>4 wk</td><td class="r mono">148</td><td class="r mono">0.241</td><td class="r mono">0.246</td><td class="r mono good">+2%</td><td class="r mono">48%</td></tr>
       <tr><td>Suez transits</td><td>1 wk</td><td class="r mono">151</td><td class="r mono">0.197</td><td class="r mono">0.233</td><td class="r mono good">+15%</td><td class="r mono">52%</td></tr>
       <tr><td>Suez transits</td><td>4 wk</td><td class="r mono">148</td><td class="r mono">0.214</td><td class="r mono">0.233</td><td class="r mono good">+8%</td><td class="r mono">51%</td></tr>
-      <tr class="ctrl"><td>WCI Shanghai → Los Angeles (control)</td><td>1 wk</td><td class="r mono">116</td><td class="r mono">0.213</td><td class="r mono">0.232</td><td class="r mono good">+8%</td><td class="r mono">42%</td></tr>
-      <tr class="ctrl"><td>WCI Shanghai → Los Angeles (control)</td><td>4 wk</td><td class="r mono">110</td><td class="r mono">0.277</td><td class="r mono">0.245</td><td class="r mono bad">−13%</td><td class="r mono">35%</td></tr>
 </tbody>
   </table></div>
-  <p class="label src">Freight: weekly tests Aug 2024 – Oct 2026. Traffic: Jan 2024 – Nov 2026. Los Angeles is a control route, not affected by the chokepoints. <a href="method.html#scores">How scores work →</a></p>
-  <div class="card vers"><h3>Model versions</h3>
-    <div class="twrap"><table class="stable"><thead><tr><th>Version</th><th>Settings fixed</th><th>Status</th></tr></thead>
-    <tbody><tr><td class="mono">v0.1</td><td>10 Nov 2026</td><td>Official from 1 Jan 2027</td></tr></tbody></table></div></div>
+  <p class="label src">Freight: weekly tests Aug 2024 – Oct 2026. Traffic: Jan 2024 – Nov 2026. RPS: lower is better. <a href="method.html#scores">How scores work →</a></p>
 </section>
 </div>
 </main>
@@ -202,7 +194,7 @@
   <div class="wrap">
     <div>
       <span class="logo"><svg width="28" height="28" viewBox="14 14 172 172" aria-hidden="true" style="color:#F1ECE3"><path d="M182 100 L115 115 L100 100 L115 85 Z M100 182 L85 115 L100 100 L115 115 Z M18 100 L85 85 L100 100 L85 115 Z" fill="currentColor"/><path d="M100 18 L115 85 L100 100 L85 85 Z" fill="#C62828"/></svg><span class="w"><b>Narrows</b><small>READING THE CHOKEPOINTS</small></span></span>
-      <p style="margin-top:12px">An independent research project by Ethan Breysse.</p>
+      <p style="margin-top:12px">An independent project by a supply chain student (SKEMA · MITx).</p>
       <p><a href="https://github.com/readingthenarrows/Narrows">Code and locked forecasts on GitHub →</a></p>
     </div>
     <div>
@@ -216,12 +208,13 @@
     </div>
     <div>
       <h3>Last update</h3>
-      <p class="num">Sat 5 Dec 11:55 UTC</p>
+      <p class="num">Sat 5 Dec 15:50 UTC</p>
       <p>Traffic data: week <span class="num">48 (29 Nov)</span>. PortWatch publishes a few days late, so nothing here is real time.</p>
     </div>
   </div>
   <div class="legal"><div class="wrap"><span>© 2026 Narrows · readingthenarrows.github.io</span></div></div>
 </footer>
-<script src="/assets/ticker.js?v=024eb6bb" defer></script>
+<script src="/assets/ticker.js?v=aa267544" defer></script>
+<script src="/assets/theme.js?v=aa267544" defer></script>
 </body>
 </html>

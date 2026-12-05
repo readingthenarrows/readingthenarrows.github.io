@@ -30,8 +30,16 @@
       cxTake: (t, o, ro, rb, re) => `${t} bouge avec ${o} (${ro}) mais pas avec le Brent (${rb}) ; pendant le d\u00e9tour par la mer Rouge, le contrat EC le suivait \u00e0 ${re}.`,
       scL: (s) => `\u25a0 Trafic ${s} vs 2019 (%), gauche`, scR: 'Shanghai \u2192 Rotterdam ($/40ft), droite \u25a0', scTip: (s) => `${s} vs 2019` },
   };
-  const COL = { ink: '#16233A', sea: '#3D5270', sky: '#D8DDE4', up: '#C62828', dn: '#00796B', card: '#FBF9F4', muted: '#5B6474', line: 'rgba(22,35,58,.13)' };
-  const PAL = ['#16233A', '#1E4FD8', '#E08A00', '#7B1FA2', '#5C7A99', '#A1887F', '#00838F', '#C2185B', '#6D4C41', '#9E9D24', '#455A64', '#F06292', '#4DB6AC', '#8E24AA'];
+  const COL = {};
+  const readCOL = () => {
+    const el = document.querySelector('.nr') || document.documentElement, cs = getComputedStyle(el);
+    const g = (n, d) => cs.getPropertyValue('--' + n).trim() || d;
+    Object.assign(COL, { ink: g('ink', '#16233A'), sea: g('sea', '#3D5270'), sky: g('sky', '#D8DDE4'), up: g('up', '#C62828'), dn: g('dn', '#00796B'), card: g('card', '#FBF9F4'), muted: g('muted', '#5B6474'), line: g('line', 'rgba(22,35,58,.13)') });
+    try { PAL[0] = COL.ink; } catch (e) { /* palette not built yet */ }
+  };
+  readCOL();
+  window.addEventListener('narrows:theme', () => { readCOL(); window.dispatchEvent(new Event('resize')); });
+  const PAL = [COL.ink, '#1E4FD8', '#E08A00', '#7B1FA2', '#5C7A99', '#A1887F', '#00838F', '#C2185B', '#6D4C41', '#9E9D24', '#455A64', '#F06292', '#4DB6AC', '#8E24AA'];
   const SERIES = {
     rotterdam: { en: 'Shanghai → Rotterdam', fr: 'Shanghai → Rotterdam', unit: '$/40ft', dec: 0 },
     genoa: { en: 'Shanghai → Genoa', fr: 'Shanghai → Gênes', unit: '$/40ft', dec: 0 },
@@ -744,7 +752,7 @@
   // 2. Crisis by crisis: correlation of weekly changes with the chosen freight index, one column per period.
   const CXP = ['pre', 'covid', 'post', 'redsea', 'all'];
   const CXK = ['rotterdam', 'genoa', 'los_angeles', 'ec_front', 'brent', 'heating_oil', 'maersk', 'hapag'];
-  const cxColor = (r) => (r === null || r === undefined ? 'transparent' : r >= 0 ? d3.interpolateRgb('#FBF9F4', SAME)(Math.min(1, r) * 0.85) : d3.interpolateRgb('#FBF9F4', OPP)(Math.min(1, -r) * 0.85));
+  const cxColor = (r) => (r === null || r === undefined ? 'transparent' : r >= 0 ? d3.interpolateRgb(COL.card, SAME)(Math.min(1, r) * 0.85) : d3.interpolateRgb(COL.card, OPP)(Math.min(1, -r) * 0.85));
   dash.draw('cx_body', (tb) => {
     const d = dash.data('corr_matrix');
     if (!ok(d)) { tb.replaceChildren(); return; }

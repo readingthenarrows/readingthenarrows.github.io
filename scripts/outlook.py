@@ -52,7 +52,7 @@ TRAFFIC_KEY = {"suez": "suez", "bab": "bab_el_mandeb", "hormuz": "hormuz"}
 MARKETS = [  # Kalshi weekly ladder prefix, our strait key
     ("KXSUEZWEEKLY", "suez", "Suez"),
     ("KXBABELMANDEBWEEKLY", "bab_el_mandeb", "Bab el-Mandeb"),
-    ("KXHORMUZWEEKLY", "hormuz", "Hormuz"),
+    ("KXHORMUZWEEKLY", "hormuz", "Hormuz|Ormuz"),
     ("KXMALACCAWEEKLY", "malacca", "Malacca"),
 ]
 
@@ -107,7 +107,7 @@ def current_bets(lang: str, data_dir: Path, straits: dict) -> dict:
         normal_week = round(s["normal"] * 7) if s else None
         lo, mid, hi = q
         items.append({
-            "name": name,
+            "name": name.split("|")[-1] if lang == "fr" else name.split("|")[0],
             "period": f"{_d(lang, a)} – {_d(lang, b)}",
             "mid": _n(lang, mid), "lo": _n(lang, lo) if lo else "", "hi": _n(lang, hi) if hi else "",
             "last": _n(lang, last_week) if last_week is not None else "–",
@@ -224,3 +224,89 @@ def _chart(ser, lang):
     g.append(f'<path d="{p(2)}" fill="none" stroke="#737D8C" stroke-width="1.5" stroke-dasharray="5 3"/>')
     g.append(f'<path d="{p(1)}" fill="none" stroke="#16233A" stroke-width="2"/></svg>')
     return "".join(g)
+
+
+def _pd_like_periods(rec: list[dict]):
+    import datetime as _dt
+    last = max(_dt.date.fromisoformat(r["week"][:10]) for r in rec)
+    return last
+
+
+def perf_periods(lang: str, data_dir: Path) -> dict:
+    """Score over several look-back periods, like a fund's performance table (WCI routes, both horizons)."""
+    rec = [r for r in _csv(data_dir / "data" / "model" / "champion_record.csv")
+           if r["version"] == "with EC" and r["target"] in ("shanghai_rotterdam", "shanghai_genoa")]
+    if not rec:
+        return {}
+    last = _pd_like_periods(rec)
+    out = []
+    for lab, days in ((_L(lang, "Last month", "Dernier mois"), 31), (_L(lang, "3 months", "3 mois"), 92),
+                      (_L(lang, "6 months", "6 mois"), 183), (_L(lang, "1 year", "1 an"), 366), (_L(lang, "Since start", "Depuis le début"), 100000)):
+        x = [r for r in rec if (last - dt.date.fromisoformat(r["week"][:10])).days < days]
+        if not x:
+            continue
+        rps = sum(float(r["rps"]) for r in x) / len(x)
+        ref = sum(float(r["rps_no_change"]) for r in x) / len(x)
+        hit = sum(int(r["hit"]) for r in x) / len(x)
+        g = 100 * (1 - rps / ref)
+        out.append({"lab": lab, "gain": _pct(lang, g, 0, True), "cls": "good" if g > 0 else "bad", "rps": _n(lang, rps, 3),
+                    "ref": _n(lang, ref, 3), "hit": _pct(lang, 100 * hit, 0), "n": len(x)})
+    first = min(r["week"][:10] for r in rec)
+    return {"rows": out, "last": _d(lang, last) + " " + str(last.year), "first": first[:7]}
+
+
+def monthly_bars(lang: str, data_dir: Path) -> str:
+    rec = [r for r in _csv(data_dir / "data" / "model" / "champion_record.csv")
+           if r["version"] == "with EC" and r["target"] in ("shanghai_rotterdam", "shanghai_genoa")]
+    by = {}
+    for r in rec:
+        by.setdefault(r["week"][:7], []).append(r)
+    months = sorted(by)
+    vals = []
+    for m in months:
+        x = by[m]
+        rps = sum(float(r["rps"]) for r in x) / len(x)
+        ref = sum(float(r["rps_no_change"]) for r in x) / len(x)
+        vals.append((m, 100 * (1 - rps / ref)))
+    if not vals:
+        return ""
+    W, H, l, r_, t, b = 760, 230, 40, 8, 14, 30
+    hi = max(100, max(v for _, v in vals)); lo = min(-50, min(v for _, v in vals))
+    Y = lambda v: t + (H - t - b) * (hi - v) / (hi - lo)
+    bw = (W - l - r_) / len(vals)
+    g = [f'<svg viewBox="0 0 {W} {H}" class="lchart bars" role="img" aria-label="{_L(lang, "Monthly gain of Narrows over nothing changes", "Gain mensuel de Narrows face à « rien ne change »")}">']
+    for v in (lo, 0, 50, hi):
+        if lo <= v <= hi:
+            g.append(f'<line x1="{l}" x2="{W - r_}" y1="{Y(v):.1f}" y2="{Y(v):.1f}" stroke="{"#16233A" if v == 0 else "#DCD5C8"}"/>'
+                     f'<text x="{l - 6}" y="{Y(v) + 3:.1f}" text-anchor="end" font-size="10.5" font-family="Geist Mono, monospace" fill="#5B6474">{_pct(lang, v, 0, True)}</text>')
+    for i, (m, v) in enumerate(vals):
+        x = l + i * bw + bw * 0.18
+        y0, y1 = sorted((Y(0), Y(v)))
+        col = "#00796B" if v > 0 else "#C62828"
+        g.append(f'<rect x="{x:.1f}" y="{y0:.1f}" width="{bw * 0.64:.1f}" height="{max(1, y1 - y0):.1f}" fill="{col}"><title>{m} : {_pct(lang, v, 0, True)}</title></rect>')
+        if m.endswith("-01") or i == 0:
+            g.append(f'<text x="{x:.1f}" y="{H - 10}" font-size="10.5" font-family="Geist Mono, monospace" fill="#5B6474">{m[:4]}</text>')
+    g.append("</svg>")
+    return "".join(g)
+
+
+def live_forecasts(lang: str, data_dir: Path, drewry: dict) -> list[dict]:
+    rows = _csv(data_dir / "data" / "model" / "forecasts_week.csv")
+    names = {"shanghai_rotterdam": "Shanghai → Rotterdam", "shanghai_genoa": _L(lang, "Shanghai → Genoa", "Shanghai → Gênes")}
+    out = []
+    for r in rows:
+        p = {"down": float(r["p_down"]), "stable": float(r["p_stable"]), "up": float(r["p_up"])}
+        k = max(p, key=p.get)
+        word = (_L(lang, "very likely", "très probable") if p[k] >= .7 else _L(lang, "likely", "probable") if p[k] >= .5 else _L(lang, "uncertain", "incertain"))
+        icon = {"up": "▲", "down": "▼", "stable": "="}[k]
+        lab = {"up": _L(lang, "Up", "Hausse"), "down": _L(lang, "Down", "Baisse"), "stable": _L(lang, "Stable", "Stable")}[k]
+        cur = drewry.get(r["target"])
+        tw = dt.date.fromisoformat(r["target_week"]); wk = dt.date.fromisoformat(r["week"]); mk = dt.date.fromisoformat(r["made"])
+        out.append({"name": names.get(r["target"], r["target"]), "h": int(r["h"]), "dir": k, "icon": icon, "lab": lab, "word": word,
+                    "p": _pct(lang, 100 * p[k], 0), "pd": round(100 * p["down"]), "ps": round(100 * p["stable"]), "pu": round(100 * p["up"]),
+                    "pd_t": _pct(lang, 100 * p["down"], 0), "ps_t": _pct(lang, 100 * p["stable"], 0), "pu_t": _pct(lang, 100 * p["up"], 0),
+                    "lo": _pct(lang, float(r["q10"]), 1, True), "hi": _pct(lang, float(r["q90"]), 1, True),
+                    "band": _pct(lang, float(r["band_pct"]), 1), "target_week": f"{_d(lang, tw)} {tw.year}",
+                    "data_week": _d(lang, wk), "made": _d(lang, mk), "trial": r["status"] == "trial",
+                    "now": (((_n(lang, cur[0]) + " $") if lang == "fr" else "$" + _n(lang, cur[0])) if cur else "")})
+    return out

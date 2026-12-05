@@ -4,7 +4,7 @@
 {% block body %}
 {{ m.head(L('What the chokepoints signal to freight this week', 'Ce que les détroits annoncent au fret cette semaine'),
           L('Ship traffic through six chokepoints, compared with a normal week. Traffic moves before freight prices.', 'Le trafic de six détroits, comparé à une semaine normale. Le trafic bouge avant les prix du fret.')) }}
-<div class="split">
+<div class="split mapsplit">
   <div class="main">
     <div class="mapcard">
       <div class="maptools">
@@ -39,33 +39,34 @@
       <div class="sec-h"><h2>{{ compare_title }}</h2><span class="label">{{ L('Traffic as % of a normal week · last 26 weeks · same scale', 'Trafic en % d’une semaine normale · 26 dernières semaines · même échelle') }}</span></div>
       <div class="minis">
         {% for a in alerts %}
-        <a class="minicard" href="#map" data-select="{{ a.key }}">
+        {% set w = [a.gap|abs, 100]|min %}
+        <a class="minicard {{ a.state }}" href="#map" data-select="{{ a.key }}">
           <span class="mh"><span><b>{{ a.name }}</b><span class="label">{{ a.corridor }}</span></span><span class="lvl {{ a.state }} {{ a.level }}">{{ a.level_txt }}</span></span>
-          <span class="mv"><span class="num big">{{ a.n_txt }}</span><span class="label">{{ L('ships / day', 'navires / jour') }}</span><span class="st {{ a.state }}">{{ icon[a.state] }} {{ a.gap_txt }}</span></span>
+          <span class="mfg">
+            <span class="nb3"><span class="fig">{{ a.n_txt }}</span><span class="u">{{ L('ships / day', 'navires / jour') }}</span></span>
+            <span class="nb3"><span class="fig st {{ a.state }}">{{ a.gap_txt }}</span><span class="u">{{ L('vs normal', 'vs normale') }}</span></span>
+          </span>
+          <span class="gbar" role="img" aria-label="{{ a.gap_txt }} {{ L('vs normal', 'vs normale') }}">
+            <span class="gh l">{% if a.gap < 0 %}<i class="{{ a.state }}" style="width:{{ w }}%"></i>{% endif %}</span><span class="gm"></span><span class="gh r">{% if a.gap > 0 %}<i class="{{ a.state }}" style="width:{{ w }}%"></i>{% endif %}</span>
+          </span>
+          <span class="gscale"><span>−100 %</span><span>{{ L('normal', 'normale') }}</span><span>+100 %</span></span>
+          <span class="musual"><span>{{ L('Usually', 'D’habitude') }} <b class="num">{{ a.normal_txt }}</b> {{ L('/ day', '/ jour') }}</span><span>{% if a.since != '—' %}{{ L('since', 'depuis') }} {{ a.since }}{% else %}{{ L('usual range', 'variation habituelle') }}{% endif %}</span></span>
           {{ minis[a.key] | safe }}
-          <span class="label">{% if a.since != '—' %}{{ L('Gap of this size since', 'Écart de ce niveau depuis') }} {{ a.since }}{% else %}{{ L('Within its usual range', 'Dans sa variation habituelle') }}{% endif %}</span>
         </a>
         {% endfor %}
       </div>
       <p class="def">{{ L('A normal week is the average of the same week in 2019 and 2023, two years without a crisis; in November and December it rests on 2019 alone. A strong gap is beyond 3 times the usual week-to-week variation, a marked gap beyond 2 times.', 'Une semaine normale, c’est la moyenne de la même semaine en 2019 et en 2023, deux années sans crise ; en novembre et décembre, elle repose sur 2019 seule. Un écart fort dépasse 3 fois la variation habituelle d’une semaine à l’autre, un écart marqué 2 fois.') }}</p>
     </section>
 
-    <a class="cta" href="outlook.html"><span><span class="label">{{ L('Next', 'Et ensuite') }}</span><b>{{ L('What Narrows expects for freight in 1 and 4 weeks', 'Ce que Narrows prévoit pour le fret à 1 et 4 semaines') }}</b></span><span class="arrow">→</span></a>
+    <a class="cta2" href="outlook.html">
+      <span class="ct"><span class="label">{{ L('Next · Outlook', 'Et ensuite · Prévisions') }}</span><b>{{ L('Will freight to Rotterdam rise next week?', 'Le fret vers Rotterdam va-t-il monter la semaine prochaine ?') }}</b>
+        <span>{{ L('12 forecasts every Friday, scored in public against the market.', '12 prévisions chaque vendredi, notées en public face au marché.') }}</span></span>
+      <span class="cfig">{% for c in cta %}<span class="nb3"><span class="label">{{ c.k }}</span><span class="fig">{{ c.v }}</span><span class="d {{ c.cls }}">{{ c.c }}</span></span>{% endfor %}</span>
+      <span class="cgo">{{ L('See the forecasts', 'Voir les prévisions') }} →</span>
+    </a>
   </div>
 
   <aside>
-    <div class="card">
-      <div class="sec-h"><h2>{{ L('The three routes to Europe', 'Les trois routes vers l’Europe') }}</h2><a class="label" href="data.html">{{ t.nav.data }} →</a></div>
-      {% for c in corridors %}
-      <a class="corr" href="data.html">
-        <span class="light {{ c.state }}" aria-hidden="true"></span>
-        <span class="cbody"><b>{{ c.name }}</b><span class="role">{{ c.role }}</span>
-          <span class="cline"><span class="st {{ c.state }}">{{ icon[c.state] }} {{ c.driver }} {{ c.gap_txt }}</span><span class="lvl {{ c.state }} {{ c.level }}">{{ c.level_txt }}</span></span></span>
-      </a>
-      {% endfor %}
-      <p class="note">{{ L('A route is the full trip from an Asian to a European port. Each route shows its chokepoint furthest from normal.', 'Une route, c’est le trajet complet d’un port d’Asie à un port d’Europe. Chaque route affiche son détroit le plus éloigné de la normale.') }}</p>
-    </div>
-
     <div class="card">
       <div class="sec-h"><h2>{{ L('News notes', 'Fiches news') }}</h2><a class="label" href="notes.html">{{ L('All notes', 'Toutes les fiches') }} →</a></div>
       {% for n in notes[:5] %}

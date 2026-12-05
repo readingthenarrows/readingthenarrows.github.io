@@ -1,7 +1,15 @@
 {% extends "base.html" %}{% import "_macros.html" as m with context %}
 {% block title %}{{ t.nav.glossary }}{% endblock %}
+{% set gico = {'traffic': 'M2 12h20M5 8l-3 4 3 4M19 8l3 4-3 4', 'freight': 'M3 7h18v10H3zM7 7v10M11 7v10M15 7v10', 'markets': 'M3 17l5-6 4 3 5-7 4 4', 'concepts': 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 8v5M12 16v.5'} %}
 {% block body %}
-{{ m.head(L('Glossary', 'Lexique'), L('Every value Narrows follows, explained for a buyer: what it is, its unit, its source and why it matters.', 'Chaque valeur suivie par Narrows, expliquée pour un acheteur : ce que c’est, son unité, sa source et pourquoi elle compte.')) }}
+<div class="ghero">
+  <div class="gh-l"><span class="label">{{ L('Glossary', 'Lexique') }}</span>
+    <h1>{{ L('12 words to read freight like a buyer', '12 mots pour lire le fret comme un acheteur') }}</h1>
+    <p class="lede">{{ L('Every value Narrows follows: what it is, where it comes from, and why it matters when you buy from Asia.', 'Chaque valeur suivie par Narrows : ce que c’est, d’où ça vient, et pourquoi ça compte quand on achète en Asie.') }}</p></div>
+  <div class="gh-path" aria-hidden="true">
+    {% for k, lab in gtypes %}<span class="gp {{ k }}"><svg viewBox="0 0 24 24"><path d="{{ gico[k] }}" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><b>{{ lab }}</b><span class="num">{{ glossary|selectattr('type', 'equalto', k)|list|length }}</span></span>{% if not loop.last %}<i>→</i>{% endif %}{% endfor %}
+  </div>
+</div>
 <div class="gtools">
   <label class="gsearch"><span class="label">{{ L('Search', 'Rechercher') }}</span><input id="gq" type="search" placeholder="{{ L('e.g. WCI, transit…', 'ex. WCI, transit…') }}" autocomplete="off"></label>
   <div class="seg" role="group" aria-label="{{ L('Type', 'Type') }}">
@@ -9,23 +17,19 @@
     {% for k, lab in gtypes %}<button type="button" data-gt="{{ k }}" aria-pressed="false">{{ lab }}</button>{% endfor %}
   </div>
 </div>
-<div class="gl" id="gl">
+<div class="gl2" id="gl">
   {% for g in glossary %}
-  {% if g.status == 'live' %}
-  <a class="gcard" href="{{ g.url }}" data-type="{{ g.type }}" data-name="{{ g.name|lower }}">
-    <span class="gh"><b>{{ g.name }}</b><span class="tag">{{ g.type_txt }}</span></span>
-    <span class="gs">{{ g.short }}</span>
-    {% if g.live %}<span class="glive"><span class="label">{{ g.live.label }}</span><span class="num">{{ g.live.value }}</span>{% if g.live.chg %}<span class="c {{ g.live.cls }}">{{ g.live.chg }}</span>{% endif %}</span>{% endif %}
+  <a class="gc {{ g.type }}" href="{{ g.url }}" data-type="{{ g.type }}" data-name="{{ g.name|lower }}" data-open="{{ g.url }}">
+    <span class="gc-top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{{ gico[g.type] }}" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span class="label">{{ g.type_txt }}</span><span class="num gc-n">{{ '%02d' % loop.index }}</span></span>
+    <b class="gc-name">{{ g.name }}</b>
+    <span class="gc-s">{{ g.short }}</span>
+    {% if g.live %}<span class="gc-live"><span class="label">{{ g.live.label }}</span><span class="nb3 l"><span class="fig">{{ g.live.value }}</span>{% if g.live.chg %}<span class="d c {{ g.live.cls }}">{{ g.live.chg }}</span>{% endif %}</span></span>{% endif %}
+    <span class="gc-go">{{ L('Open', 'Ouvrir') }} →</span>
   </a>
-  {% else %}
-  <div class="gcard soon" data-type="{{ g.type }}" data-name="{{ g.name|lower }}">
-    <span class="gh"><b>{{ g.name }}</b><span class="tag">{{ g.type_txt }}</span></span>
-    <span class="label">{{ L('Coming soon', 'Bientôt') }}</span>
-  </div>
-  {% endif %}
   {% endfor %}
 </div>
 <p class="def" id="gnone" hidden>{{ L('No entry matches.', 'Aucune fiche ne correspond.') }}</p>
+<dialog class="gdlg" id="gdlg" aria-label="{{ t.nav.glossary }}"><div class="gdlg-bar"><a class="label" id="gdlg-link" href="#">{{ L('Open as a page', 'Ouvrir en page') }} ↗</a><button type="button" class="gdlg-x" id="gdlg-x" aria-label="{{ L('Close', 'Fermer') }}">✕</button></div><div id="gdlg-body" class="gdlg-body"></div></dialog>
 {% endblock %}
 {% block scripts %}<script>
 {
@@ -33,12 +37,31 @@
   let type = 'all';
   const apply = () => {
     const s = (q.value || '').trim().toLowerCase(); let n = 0;
-    cards.forEach((c) => { const ok = (type === 'all' || c.dataset.type === type) && (!s || c.dataset.name.includes(s) || c.textContent.toLowerCase().includes(s)); c.hidden = !ok; if (ok) n++; });
+    cards.forEach((c) => { const ok = (type === 'all' || c.dataset.type === type) && (!s || c.textContent.toLowerCase().includes(s)); c.hidden = !ok; if (ok) n++; });
     none.hidden = n > 0;
   };
   q.addEventListener('input', apply);
   document.querySelectorAll('[data-gt]').forEach((b) => b.addEventListener('click', () => {
     type = b.dataset.gt; document.querySelectorAll('[data-gt]').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); apply();
   }));
+  // open an entry in place, zooming from its card
+  const dlg = document.getElementById('gdlg'), body = document.getElementById('gdlg-body'), link = document.getElementById('gdlg-link');
+  const cache = {};
+  const open = async (a) => {
+    const url = new URL(a.getAttribute('href'), location.href);
+    if (!dlg.showModal) { location.href = url; return; }
+    const r = a.getBoundingClientRect();
+    dlg.style.setProperty('--ox', `${r.left + r.width / 2 - innerWidth / 2}px`); dlg.style.setProperty('--oy', `${r.top + r.height / 2 - innerHeight / 2}px`);
+    try {
+      if (!cache[url]) { const html = await (await fetch(url)).text(); cache[url] = new DOMParser().parseFromString(html, 'text/html'); }
+      const doc = cache[url];
+      body.replaceChildren(...['.ghead', '.gentry'].map((s) => doc.querySelector(s)).filter(Boolean).map((n) => document.importNode(n, true)));
+      body.querySelectorAll('a[href]').forEach((x) => { x.href = new URL(x.getAttribute('href'), url).href; });
+      link.href = url; dlg.showModal(); body.scrollTop = 0;
+    } catch (e) { location.href = url; }
+  };
+  cards.forEach((a) => a.addEventListener('click', (e) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); open(a); }));
+  document.getElementById('gdlg-x').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
 }
 </script>{% endblock %}

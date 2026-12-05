@@ -1,76 +1,86 @@
 {% extends "base.html" %}{% import "_macros.html" as m with context %}
 {% block title %}{{ t.nav.outlook }}{% endblock %}
 {% block body %}
-{{ m.head(L('Outlook', 'Prévisions'), L('Twelve forecasts a week: six variables, one and four weeks ahead, locked every Thursday before the outcome is known.', 'Douze prévisions par semaine : six variables, à une et quatre semaines, verrouillées chaque jeudi avant de connaître le résultat.'),
-          '') }}
-<div class="notice"><b>{{ L('Official forecasts start on Friday 1 January 2027.', 'Les prévisions officielles commencent le vendredi 1er janvier 2027.') }}</b>
-  <span>{{ L('Until then, this page shows what will be forecast each week, what the markets expect now, and how the model scored on 2024–2026.', 'D’ici là, cette page montre ce qui sera prévu chaque semaine, ce qu’attendent les marchés aujourd’hui et le score du modèle sur 2024–2026.') }}</span></div>
+{{ m.head(L('Outlook', 'Prévisions'), L('Where Asia–Europe freight goes next, every Friday, with the score to prove it.', 'Où va le fret Asie–Europe, chaque vendredi, avec le score pour le prouver.')) }}
 
-<section class="sec" id="week">
-  <div class="sec-h"><h2>{{ L('This week’s forecasts', 'Les prévisions de la semaine') }}</h2><span class="label">{{ L('Locked Thu 18:00 UTC · published Fri', 'Verrouillées jeu. 18 h UTC · publiées ven.') }}</span></div>
-  <p class="def">{{ L('Each forecast gives a direction and its probability, for example', 'Chaque prévision donne une direction et sa probabilité, par exemple') }} <span class="mono">▲ 62 % · {{ L('likely', 'probable') }}</span>.
-    {{ L('“Stable” means a move inside the band shown, fixed in advance for each series.', '« Stable » veut dire un mouvement à l’intérieur de la bande indiquée, fixée à l’avance pour chaque série.') }}</p>
-  <div class="fgrid">
-    {% for i in range(0, ol.slots|length, 2) %}{% set a = ol.slots[i] %}{% set b = ol.slots[i+1] %}
-    <div class="fcard">
-      <div class="fh"><b>{{ a.name }}</b><span class="tag">{{ L('Freight', 'Fret') if a.kind == 'freight' else L('Traffic', 'Trafic') }}</span></div>
-      <div class="fnow"><span class="label">{{ L('Now', 'Actuel') }}</span><span class="num">{{ a.current }}</span></div>
-      {% for s in (a, b) %}
-      <div class="frow"><span class="label">{{ L('In 1 week', 'Dans 1 semaine') if s.h == 1 else L('In 4 weeks', 'Dans 4 semaines') }}</span>
-        <span class="fband">{{ L('stable', 'stable') }} {{ s.band }}</span>
-        <span class="fslot">{{ L('from 1 Jan', 'dès le 1er janv.') }}</span></div>
-      {% endfor %}
-    </div>
+{% set pf = ol.perf %}
+<section class="perf" aria-labelledby="perf-h">
+  <div class="perf-h"><h2 id="perf-h">{{ L('Narrows vs “nothing changes”', 'Narrows face à « rien ne change »') }}</h2>
+    <span class="tag">{{ L('Simulated history', 'Historique simulé') }} · {{ L('to', 'au') }} {{ pf.last }}</span></div>
+  <div class="perf-grid">
+    {% for r in pf.rows %}
+    <div class="pcell{% if loop.last %} main{% endif %}"><span class="label">{{ r.lab }}</span><span class="fig {{ r.cls }}">{{ r.gain }}</span>
+      <span class="u">{{ L('better score', 'de score en mieux') }}</span><span class="u">{{ r.hit }} {{ L('right direction', 'bonne direction') }} · {{ r.n }} {{ L('forecasts', 'prév.') }}</span></div>
     {% endfor %}
   </div>
+  <p class="perf-n">{{ L('Gain = how much lower the Narrows RPS error is than a forecaster who always says “nothing changes”. WCI Rotterdam and Genoa, 1 and 4 weeks ahead.', 'Gain = de combien l’erreur RPS de Narrows est plus basse que celle d’un prévisionniste qui dirait toujours « rien ne change ». WCI Rotterdam et Gênes, à 1 et 4 semaines.') }} <a href="#scores">{{ L('Details', 'Détails') }} →</a></p>
+</section>
+
+<section class="how3" aria-label="{{ L('How it works', 'Comment ça marche') }}">
+  <div><span class="hn">1</span><b>{{ L('Data known on Thursday', 'Les données du jeudi') }}</b><span>{{ L('Traffic through 6 chokepoints, Drewry WCI, EC futures, Brent.', 'Trafic de 6 détroits, WCI Drewry, contrat EC, Brent.') }}</span></div>
+  <div><span class="hn">2</span><b>{{ L('Three models, averaged', 'Trois modèles, moyennés') }}</b><span>{{ L('Logistic regression, boosting, random forest; trained on 3 years of weeks.', 'Régression logistique, boosting, forêt aléatoire ; entraînés sur 3 ans de semaines.') }}</span></div>
+  <div><span class="hn">3</span><b>{{ L('Locked, then scored', 'Verrouillé, puis noté') }}</b><span>{{ L('Locked Thursday 18:00 UTC, published Friday, never deleted.', 'Verrouillé jeudi 18 h UTC, publié vendredi, jamais effacé.') }}</span></div>
+  <a class="how-more" href="method.html">{{ L('Full method', 'Méthode complète') }} →</a>
+</section>
+
+<section class="sec" id="week">
+  <div class="sec-h"><h2>{{ L('This week’s forecasts', 'Les prévisions de la semaine') }}</h2>
+    {% if ol.live %}<span class="tag trial">{{ L('Trial', 'Essai') }} · {{ L('data of Thursday', 'données du jeudi') }} {{ ol.live[0].data_week }}</span>{% endif %}</div>
+  <div class="fc-grid">
+    {% for f in ol.live %}
+    <article class="fc {{ f.dir }}">
+      <header><span class="label">{{ L('Drewry WCI', 'WCI Drewry') }}</span><b>{{ f.name }}</b><span class="label">{{ L('in 1 week', 'dans 1 semaine') if f.h == 1 else L('in 4 weeks', 'dans 4 semaines') }} · {{ f.target_week }}</span></header>
+      <div class="fc-main"><span class="fc-ic">{{ f.icon }}</span><span class="nb3 l"><span class="fig">{{ f.p }}</span><span class="d">{{ f.lab }} · {{ f.word }}</span></span></div>
+      <div class="pbar" role="img" aria-label="▼ {{ f.pd_t }} · = {{ f.ps_t }} · ▲ {{ f.pu_t }}"><i class="dn" style="width:{{ f.pd }}%"></i><i class="st" style="width:{{ f.ps }}%"></i><i class="up" style="width:{{ f.pu }}%"></i></div>
+      <div class="pleg"><span>▼ {{ f.pd_t }}</span><span>= {{ f.ps_t }}</span><span>▲ {{ f.pu_t }}</span></div>
+      <dl class="idc"><dt>{{ L('Now', 'Actuel') }}</dt><dd class="num">{{ f.now }}</dd>
+        <dt>{{ L('8 in 10 between', '8 sur 10 entre') }}</dt><dd class="num">{{ f.lo }} {{ L('and', 'et') }} {{ f.hi }}</dd>
+        <dt>{{ L('Stable means', 'Stable =') }}</dt><dd class="num">± {{ f.band }}</dd></dl>
+    </article>
+    {% endfor %}
+  </div>
+  <div class="fc-traffic">
+    <span class="label">{{ L('Traffic forecasts', 'Prévisions de trafic') }}</span>
+    <div class="ftl">{% for s in ol.slots if s.kind == 'traffic' and s.h == 1 %}<span><b>{{ s.name }}</b><span class="num">{{ s.current }}</span></span>{% endfor %}</div>
+    <span class="tag">{{ L('From 1 January 2027', 'Dès le 1er janvier 2027') }}</span>
+  </div>
+  {% if ol.live and ol.live[0].trial %}<p class="label src">{{ L('Trial run computed on', 'Essai calculé le') }} {{ ol.live[0].made }} {{ L('with the data known on Thursday. Official, locked forecasts start on Friday 1 January 2027.', 'avec les données connues le jeudi. Les prévisions officielles et verrouillées commencent le vendredi 1er janvier 2027.') }}</p>{% endif %}
 </section>
 
 <section class="sec" id="bets">
-  <div class="sec-h"><h2>{{ L('Current bets: what the markets expect', 'Les paris du moment : ce qu’attendent les marchés') }}</h2>{% if ol.bets.taken %}<span class="label">Kalshi · {{ ol.bets.taken }}</span>{% endif %}</div>
-  <p class="def">{{ L('Prediction markets let people bet on the number of ship transits per week. Their odds give the traffic the market expects. From 1 January, Narrows’ own forecast sits next to them.', 'Sur les marchés de prédiction, on parie sur le nombre de passages de navires par semaine. Leurs cotes donnent le trafic attendu par le marché. Dès le 1er janvier, la prévision de Narrows s’affiche à côté.') }}</p>
-  <div class="bgrid">
+  <div class="sec-h"><h2>{{ L('The market’s bets', 'Les paris du moment') }}</h2>{% if ol.bets.taken %}<span class="label">{{ ol.bets.taken }}</span>{% endif %}</div>
+  <div class="bexpl"><b>{{ L('What is a prediction market?', 'Un marché de prédiction, c’est quoi ?') }}</b>
+    <span>{{ L('On Kalshi (regulated in the US) and Polymarket, people bet real money on questions such as “more than 300 ships through Suez this week?”. The price of a bet reads as a probability: the crowd’s forecast, which Narrows has to beat.', 'Sur Kalshi (régulé aux États-Unis) et Polymarket, on parie de l’argent sur des questions comme « plus de 300 navires à Suez cette semaine ? ». Le prix d’un pari se lit comme une probabilité : la prévision de la foule, que Narrows doit battre.') }}</span></div>
+  <div class="duel-grid">
     {% for b in ol.bets.cards %}
-    <div class="bcard">
-      <div class="fh"><b>{{ b.name }}</b><span class="label">{{ b.period }}</span></div>
-      <div class="bmain"><span class="label">{{ L('Market expects', 'Le marché attend') }}</span><span class="num">≈ {{ b.mid }}</span><span class="label">{{ L('transits in the week', 'passages dans la semaine') }}</span></div>
-      {% if b.lo and b.hi %}<div class="brange">{{ L('8 chances in 10 between', '8 chances sur 10 entre') }} <span class="mono">{{ b.lo }}</span> {{ L('and', 'et') }} <span class="mono">{{ b.hi }}</span></div>{% endif %}
-      <dl class="idc">
-        <dt>{{ L('Last known week', 'Dernière semaine connue') }}</dt><dd class="mono">{{ b.last }}</dd>
-        <dt>{{ L('Normal week', 'Semaine normale') }}</dt><dd class="mono">{{ b.normal }}</dd>
-        <dt>Narrows</dt><dd>{{ L('from 1 Jan', 'dès le 1er janv.') }}</dd>
-      </dl>
-    </div>
+    <article class="duel">
+      <header><b>{{ L('How many ships through', 'Combien de navires à') }} {{ b.name }} ?</b><span class="label">{{ b.period }}</span></header>
+      <div class="dv">
+        <div class="side mk"><span class="label">{{ L('The market says', 'Le marché dit') }}</span><span class="fig">{{ b.mid }}</span><span class="u">{{ L('ships in the week', 'navires dans la semaine') }}</span></div>
+        <span class="vs">VS</span>
+        <div class="side nw"><span class="label">Narrows</span><span class="fig soon">?</span><span class="u">{{ L('from 1 Jan', 'dès le 1er janv.') }}</span></div>
+      </div>
+      {% if b.lo and b.hi %}<div class="rng"><span class="label">{{ L('8 chances in 10', '8 chances sur 10') }}</span><span class="num">{{ b.lo }} – {{ b.hi }}</span></div>{% endif %}
+      <div class="ctx"><span>{{ L('Last week', 'Semaine dernière') }} <b class="num">{{ b.last }}</b></span><span>{{ L('Normal', 'Normale') }} <b class="num">{{ b.normal }}</b></span><span class="label">{{ b.venue }}</span></div>
+    </article>
     {% endfor %}
   </div>
-  {% if ol.bets.extra %}<div class="bextra"><span class="label">{{ ol.bets.extra.venue }}</span><span>{{ ol.bets.extra.q }}</span><b class="num">{{ ol.bets.extra.p }}</b></div>{% endif %}
-  <p class="label src">{{ L('“Last known week” ends', '« Dernière semaine connue » : semaine se terminant le') }} {{ ol.bets.data_week }} · {{ L('Odds shown for information only. Narrows does not link to any betting platform.', 'Cotes affichées à titre d’information. Narrows ne renvoie vers aucune plateforme de paris.') }}</p>
+  {% if ol.bets.extra %}<div class="bextra"><span class="label">{{ ol.bets.extra.venue }}</span><span>{{ ol.bets.extra.q }}</span><span class="nb3"><span class="fig">{{ ol.bets.extra.p }}</span><span class="u">{{ L('chance', 'de chances') }}</span></span></div>{% endif %}
+  <p class="label src">{{ L('Odds shown for information only. Narrows takes no bet and links to no betting platform.', 'Cotes affichées à titre d’information. Narrows ne parie pas et ne renvoie vers aucune plateforme de paris.') }}</p>
 </section>
 
 <section class="sec" id="scores">
-  <div class="sec-h"><h2>{{ L('Track record', 'Historique des scores') }}</h2><span class="tag">{{ L('Simulated history', 'Historique simulé') }}</span></div>
-  <p class="def">{{ L('The model replayed on 2024–2026 as if it had existed, each week using only the data known that Thursday. Real weeks are added from 1 January 2027 and none is ever deleted.', 'Le modèle rejoué sur 2024–2026 comme s’il avait existé, chaque semaine avec les seules données connues ce jeudi-là. Les vraies semaines s’ajoutent dès le 1er janvier 2027 et aucune n’est jamais effacée.') }}</p>
-  {% set k = ol.hist.k %}
-  <div class="kgrid">
-    <div class="k"><span class="label">{{ L('Narrows score (RPS)', 'Score Narrows (RPS)') }}</span><span class="v">{{ k.rps }}</span><span class="s">{{ L('lower is better', 'plus bas = mieux') }}</span></div>
-    <div class="k"><span class="label">{{ L('“Nothing changes”', '« Rien ne change »') }}</span><span class="v ref">{{ k.ref }}</span><span class="s">{{ L('the reference to beat', 'la référence à battre') }}</span></div>
-    <div class="k"><span class="label">{{ L('Gain vs reference', 'Gain face à la référence') }}</span><span class="v good">{{ k.gain }}</span><span class="s">{{ L('WCI Rotterdam and Genoa', 'WCI Rotterdam et Gênes') }}</span></div>
-    <div class="k"><span class="label">{{ L('Right direction', 'Bonne direction') }}</span><span class="v">{{ k.hit }}</span><span class="s">{{ k.n }} {{ L('forecasts', 'prévisions') }}</span></div>
-  </div>
+  <div class="sec-h"><h2>{{ L('Track record, month by month', 'Historique, mois par mois') }}</h2><span class="tag">{{ L('Simulated history', 'Historique simulé') }}</span></div>
   <div class="card">
-    <div class="sec-h"><h3>{{ L('Score over time, WCI routes, 1 week ahead', 'Score dans le temps, routes WCI, à 1 semaine') }}</h3>
-      <span class="lg"><i class="ln"></i>Narrows <i class="ln ref"></i>{{ L('Nothing changes', 'Rien ne change') }}</span></div>
-    {{ ol.hist.chart | safe }}
-    <p class="label">{{ L('13-week rolling average · lower is better', 'Moyenne glissante sur 13 semaines · plus bas = mieux') }}</p>
+    <div class="sec-h"><h3>{{ L('Gain over “nothing changes”, WCI routes', 'Gain face à « rien ne change », routes WCI') }}</h3><span class="lg"><i class="sq good"></i>{{ L('Narrows better', 'Narrows meilleur') }} <i class="sq bad"></i>{{ L('Narrows worse', 'Narrows moins bon') }}</span></div>
+    {{ ol.bars | safe }}
   </div>
   <div class="twrap"><table class="stable">
     <thead><tr><th>{{ L('Variable', 'Variable') }}</th><th>{{ L('Horizon', 'Horizon') }}</th><th class="r">{{ L('Weeks', 'Semaines') }}</th><th class="r">Narrows</th><th class="r">{{ L('Nothing changes', 'Rien ne change') }}</th><th class="r">{{ L('Gain', 'Gain') }}</th><th class="r">{{ L('Right direction', 'Bonne direction') }}</th></tr></thead>
-    <tbody>{% for r in ol.hist.rows %}
-      <tr{% if r.ctrl %} class="ctrl"{% endif %}><td>{{ r.name }}</td><td>{{ r.h }} {{ L('wk', 'sem.') }}</td><td class="r mono">{{ r.n }}</td><td class="r mono">{{ r.rps_txt }}</td><td class="r mono">{{ r.ref_txt }}</td><td class="r mono {{ r.cls }}">{{ r.gain_txt }}</td><td class="r mono">{{ r.hit_txt }}</td></tr>
+    <tbody>{% for r in ol.hist.rows if not r.ctrl %}
+      <tr><td>{{ r.name }}</td><td>{{ r.h }} {{ L('wk', 'sem.') }}</td><td class="r mono">{{ r.n }}</td><td class="r mono">{{ r.rps_txt }}</td><td class="r mono">{{ r.ref_txt }}</td><td class="r mono {{ r.cls }}">{{ r.gain_txt }}</td><td class="r mono">{{ r.hit_txt }}</td></tr>
     {% endfor %}</tbody>
   </table></div>
-  <p class="label src">{{ L('Freight: weekly tests Aug 2024 – Oct 2026. Traffic: Jan 2024 – Nov 2026. Los Angeles is a control route, not affected by the chokepoints.', 'Fret : tests hebdomadaires août 2024 – oct. 2026. Trafic : janv. 2024 – nov. 2026. Los Angeles est une route témoin, que les détroits ne touchent pas.') }} <a href="method.html#scores">{{ L('How scores work', 'Comment marchent les scores') }} →</a></p>
-  <div class="card vers"><h3>{{ L('Model versions', 'Versions du modèle') }}</h3>
-    <div class="twrap"><table class="stable"><thead><tr><th>Version</th><th>{{ L('Settings fixed', 'Réglages fixés') }}</th><th>{{ L('Status', 'Statut') }}</th></tr></thead>
-    <tbody><tr><td class="mono">v0.1</td><td>{{ L('10 Nov 2026', '10 nov. 2026') }}</td><td>{{ L('Official from 1 Jan 2027', 'Officielle dès le 1er janv. 2027') }}</td></tr></tbody></table></div></div>
+  <p class="label src">{{ L('Freight: weekly tests Aug 2024 – Oct 2026. Traffic: Jan 2024 – Nov 2026. RPS: lower is better.', 'Fret : tests hebdomadaires août 2024 – oct. 2026. Trafic : janv. 2024 – nov. 2026. RPS : plus bas = mieux.') }} <a href="method.html#scores">{{ L('How scores work', 'Comment marchent les scores') }} →</a></p>
 </section>
 {% endblock %}
