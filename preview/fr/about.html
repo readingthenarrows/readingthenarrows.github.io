@@ -9,7 +9,7 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='14 14 172 172'%3E%3Cpath d='M182 100 L115 115 L100 100 L115 85 Z M100 182 L85 115 L100 100 L115 115 Z M18 100 L85 85 L100 100 L85 115 Z' fill='%2316233A'/%3E%3Cpath d='M100 18 L115 85 L100 100 L85 85 Z' fill='%23C62828'/%3E%3C/svg%3E">
 <link rel="alternate" hreflang="en" href="../about.html">
 <link rel="preload" href="/assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/narrows.css?v=aa267544">
+<link rel="stylesheet" href="/assets/narrows.css?v=00877045">
 <script>try{var nt=localStorage.getItem("narrows-theme");if(nt)document.documentElement.dataset.theme=nt}catch(e){}</script>
 </head>
 <body>
@@ -47,15 +47,13 @@
   <div class="ab-main">
     <span class="label">À propos</span>
     <h1>Ethan Breysse</h1>
-    <p class="lede">MSc Global Supply Chain Management &amp; Procurement, SKEMA Business School · MicroMasters MITx en Supply Chain Management</p>
-    <div class="ab-cta"><b>En recherche d’un poste en achats à partir de mai 2027, en Europe.</b>
-      <a class="btn" href="https://www.linkedin.com/" rel="noopener">LinkedIn →</a></div>
+    <p class="lede">MSc Global Supply Chain Management &amp; Procurement, SKEMA Business School · MicroMasters MITx en Supply Chain Management, en cours</p>
+    <div class="ab-cta"><b>En recherche d’un poste stratégique en achats ou supply chain à partir de mai 2027, en Europe.</b>
+      <span class="ab-btns"><a class="btn dlbtn" href="https://www.linkedin.com/in/ethanbreysse" rel="noopener">LinkedIn →</a></span></div>
     <section class="sec"><h2>Pourquoi Narrows</h2>
-      <p class="prose">Les prix du fret réagissent à ce qui se passe dans quelques passages étroits : Suez, Bab el-Mandeb, Ormuz, le Cap. Narrows lit chaque semaine le trafic de ces détroits, prévoit le fret conteneur Asie–Europe à une et quatre semaines, et se note en public face au marché. Il est pensé pour les acheteurs qui ont besoin de savoir ce que coûtera le transport depuis l’Asie, avant que les prix bougent.</p></section>
+      <p class="prose">Les prix du fret réagissent à ce qui se passe dans quelques passages étroits : Suez, Bab el-Mandeb, Ormuz, le Cap. Narrows lit chaque semaine le trafic de ces détroits, prévoit le fret conteneur Asie–Europe à une et quatre semaines, et se note en public face au marché.</p></section>
     <section class="sec"><h2>Lien avec ma thèse</h2>
-      <p class="prose">Narrows nourrit ma thèse de master, « Reading the Narrows » : le trafic des détroits améliore-t-il la prévision du fret ? Le test historique, l’avance mesurée du trafic sur les prix et les scores face aux marchés en sont la matière.</p></section>
-    <section class="sec"><h2>Construit sur mes cours</h2>
-      <div class="courses"><div><b>MITx SC0x · Supply Chain Analytics</b><span>Normale, alertes, régression logistique, test hors échantillon</span></div><div><b>MITx SC1x · Supply Chain Fundamentals</b><span>La référence « rien ne change », les erreurs de prévision, les moyennes sur 7 jours</span></div><div><b>MITx SC3x · Supply Chain Dynamics</b><span>Le trafic bouge avant le prix : mesurer ce délai</span></div><div><b>SKEMA · Advanced Supply Chain Risk Management</b><span>Carte des détroits, alertes précoces, fiches news comme registre des risques</span></div><div><b>SKEMA · Strategic Procurement</b><span>Pourquoi un acheteur suit les taux spot et le contrat EC</span></div><div><b>SKEMA · Research Methods</b><span>Prévisions verrouillées avant le résultat, aucune jamais effacée</span></div></div></section>
+      <p class="prose">Narrows nourrit ma thèse de master, « Reading the Narrows » : le trafic des détroits améliore-t-il la prévision du fret conteneur Asie–Europe au-delà des news et des signaux de marché ?</p></section>
   </div>
   <aside class="ab-side">
     <div class="card"><h2>Le projet</h2>
@@ -63,6 +61,39 @@
       <p class="ablinks"><a href="https://github.com/readingthenarrows/Narrows" rel="noopener">Code sur GitHub →</a><br><a href="method.html">Méthode →</a><br><a href="sources.html">Sources et conditions →</a></p></div>
   </aside>
 </div>
+<section class="sec" id="courses">
+  <div class="sec-h"><h2>Construit sur mes cours : les formules derrière Narrows</h2></div>
+  <div class="crs">
+    <div class="crs-c"><div class="crs-h"><span class="label">MITx SC0x</span><b>Supply Chain Analytics</b></div>
+      <a class="crs-i" href="method.html#alerts"><code>z = (x − μ) / σ</code><span class="crs-n">Score z</span><span class="crs-u">Alertes : un écart est marqué au-delà de 2σ de la variation habituelle, fort au-delà de 3σ.</span></a>
+      <a class="crs-i" href="method.html#model"><code>P(y ≤ k) = 1 / (1 + e^−(θₖ − βx))</code><span class="crs-n">Régression logistique ordinale</span><span class="crs-u">Un des trois modèles : probabilité de baisse, stabilité ou hausse.</span></a>
+      <a class="crs-i" href="data.html"><code>ρ(x, y) ≠ causality</code><span class="crs-n">Corrélation et causalité</span><span class="crs-u">Narrows mesure une avance du trafic sur les prix, pas une cause.</span></a>
+      <a class="crs-i" href="outlook.html#scores"><code>apprentissage ≤ t, test &gt; t</code><span class="crs-n">Test hors échantillon</span><span class="crs-u">2024–2026 rejoué semaine par semaine avec les seules données connues ce jeudi-là.</span></a>
+    </div>
+    <div class="crs-c"><div class="crs-h"><span class="label">MITx SC1x</span><b>Supply Chain Fundamentals</b></div>
+      <a class="crs-i" href="outlook.html"><code>Fₜ₊₁ = Aₜ</code><span class="crs-n">Prévision naïve</span><span class="crs-u">La référence « rien ne change » que Narrows doit battre.</span></a>
+      <a class="crs-i" href="index.html"><code>Fₜ₊₁ = (Aₜ + … + Aₜ₋₆) / 7</code><span class="crs-n">Moyenne mobile</span><span class="crs-u">Transits affichés en moyenne sur 7 jours, comme les marchés de prédiction.</span></a>
+      <a class="crs-i" href="method.html#normal"><code>Indice saisonnier = semaine / moyenne annuelle</code><span class="crs-n">Saisonnalité</span><span class="crs-u">La semaine normale : la même semaine en 2019 et 2023.</span></a>
+      <a class="crs-i" href="glossary/cape-share.html"><code>Stock en transit = D × L</code><span class="crs-n">Stock en transit</span><span class="crs-u">Le détour par le Cap ajoute 10 à 14 jours de mer : plus de stock en transit pour l’acheteur.</span></a>
+    </div>
+    <div class="crs-c"><div class="crs-h"><span class="label">MITx SC3x</span><b>Supply Chain Dynamics</b></div>
+      <a class="crs-i" href="glossary/cape-share.html"><code>L = λ × W</code><span class="crs-n">Loi de Little</span><span class="crs-u">Des trajets plus longs immobilisent plus de navires pour le même flux : moins de capacité, fret plus cher.</span></a>
+      <a class="crs-i" href="data.html"><code>délai τ dans une boucle</code><span class="crs-n">Délais et rétroaction</span><span class="crs-u">Le trafic bouge d’abord, les prix suivent : Narrows mesure ce délai.</span></a>
+    </div>
+    <div class="crs-c"><div class="crs-h"><span class="label">SKEMA</span><b>Advanced Supply Chain Risk Management</b></div>
+      <a class="crs-i" href="notes.html"><code>Risque = probabilité × impact</code><span class="crs-n">Évaluation du risque</span><span class="crs-u">Chaque fiche news donne une direction, une force et un délai attendu.</span></a>
+      <a class="crs-i" href="index.html"><code>alerte précoce</code><span class="crs-n">Système d’alerte précoce</span><span class="crs-u">La carte des six détroits et leurs niveaux d’alerte.</span></a>
+    </div>
+    <div class="crs-c"><div class="crs-h"><span class="label">SKEMA</span><b>Strategic Procurement</b></div>
+      <a class="crs-i" href="glossary/spot-rate.html"><code>spot ou contrat</code><span class="crs-n">Stratégie d’achat</span><span class="crs-u">Pourquoi un acheteur suit le taux spot WCI et le contrat EC.</span></a>
+      <a class="crs-i" href="glossary/wci.html"><code>coût/article = fret / articles par conteneur</code><span class="crs-n">Coût rendu</span><span class="crs-u">L’exemple chiffré de chaque fiche fret du lexique.</span></a>
+    </div>
+    <div class="crs-c"><div class="crs-h"><span class="label">SKEMA</span><b>Research Methods</b></div>
+      <a class="crs-i" href="glossary/rps.html"><code>RPS = ½ Σₖ (Pₖ − Oₖ)²</code><span class="crs-n">Score RPS</span><span class="crs-u">Chaque prévision est notée ; gain = 1 − RPS / RPS de « rien ne change ».</span></a>
+      <a class="crs-i" href="method.html#scores"><code>pré-enregistrement</code><span class="crs-n">Prévisions verrouillées</span><span class="crs-u">Verrouillées chaque jeudi avant le résultat, datées sur GitHub, jamais effacées.</span></a>
+    </div>
+  </div>
+</section>
 </div>
 </main>
 
@@ -90,7 +121,7 @@
   </div>
   <div class="legal"><div class="wrap"><span>© 2026 Narrows · readingthenarrows.github.io</span></div></div>
 </footer>
-<script src="/assets/ticker.js?v=aa267544" defer></script>
-<script src="/assets/theme.js?v=aa267544" defer></script>
+<script src="/assets/ticker.js?v=00877045" defer></script>
+<script src="/assets/theme.js?v=00877045" defer></script>
 </body>
 </html>

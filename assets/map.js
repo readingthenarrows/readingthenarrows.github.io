@@ -114,7 +114,7 @@
       const lane = (ll, route, end = false) => {
         const d = curve(ll), st = route ? (D.routes || {})[route] : null, col = st ? C[st] : C.sec;
         const lit = focus && focus === route, dim = focus && focus !== route;
-        return `<path d="${d}" fill="none" stroke="#fff" stroke-opacity="${dim ? .3 : .75}" stroke-width="${lit ? 6 : 3.6}" stroke-linecap="round" stroke-linejoin="round"/>`
+        return `<path d="${d}" fill="none" stroke="${C.card}" stroke-opacity="${dim ? .3 : .75}" stroke-width="${lit ? 6 : 3.6}" stroke-linecap="round" stroke-linejoin="round"/>`
           + `<path d="${d}" fill="none" stroke="${col}" stroke-opacity="${dim ? .25 : .85}" stroke-width="${lit ? 3.2 : 1.6}" stroke-linecap="round" stroke-linejoin="round"${end ? ' marker-end="url(#arr)"' : ''}/>`;
       };
       s += lane(CAPE, 'cape') + lane(GULF, 'gulf_hormuz') + lane(SUEZ, 'red_sea_suez', true) + lane(GENOA, 'red_sea_suez', true) + lane(TRUNK, null);
@@ -147,7 +147,7 @@
         s += `<g class="cp" data-note="${i}" tabindex="0" role="button" aria-pressed="${on}" aria-label="${esc(n.date_txt + ' · ' + n.title)}"><title>${esc(n.date_txt + ' · ' + n.title)}</title>`
           + `<line x1="${f(sx)}" y1="${f(sy)}" x2="${f(x)}" y2="${f(y)}" stroke="${C.ink}" stroke-width=".8"/>`
           + (sel === 'n' + i ? `<circle cx="${f(x)}" cy="${f(y)}" r="${r}" fill="none" stroke="${C.below}" stroke-width="1.5"><animate attributeName="r" values="${r};${r + 9}" dur="1.6s" repeatCount="indefinite"/><animate attributeName="stroke-opacity" values=".8;0" dur="1.6s" repeatCount="indefinite"/></circle>` : '')
-          + `<circle cx="${f(x)}" cy="${f(y)}" r="${r + 4}" fill="transparent"/><circle cx="${f(x)}" cy="${f(y)}" r="${r}" fill="#fff" stroke="${on ? C.below : C.ink}" stroke-width="${on ? 2.5 : 1}"/>`
+          + `<circle cx="${f(x)}" cy="${f(y)}" r="${r + 4}" fill="transparent"/><circle cx="${f(x)}" cy="${f(y)}" r="${r}" fill="${C.card}" stroke="${on ? C.below : C.ink}" stroke-width="${on ? 2.5 : 1}"/>`
           + `<g transform="translate(${f(x)} ${f(y)}) scale(${(r * 1.5 / 172).toFixed(3)}) translate(-100 -100)">${ROSE()}</g></g>`;
       });
       // chokepoints: diamond in status colour, label boxed, joined by a short leader line
@@ -192,7 +192,7 @@
         ln.setAttribute('stroke', st === 'below' ? C.below : C.ink); ln.setAttribute('stroke-width', '1');
         const bg = document.createElementNS(ns, 'rect');
         bg.setAttribute('x', bx); bg.setAttribute('y', by); bg.setAttribute('width', bw); bg.setAttribute('height', bh);
-        bg.setAttribute('fill', '#fff'); bg.setAttribute('stroke', st === 'below' ? C.below : st === 'above' ? C.ink : C.rule);
+        bg.setAttribute('fill', C.card); bg.setAttribute('stroke', st === 'below' ? C.below : st === 'above' ? C.above : C.rule);
         t.parentNode.insertBefore(ln, t.parentNode.firstChild.nextSibling);
         t.parentNode.insertBefore(bg, t);
       });

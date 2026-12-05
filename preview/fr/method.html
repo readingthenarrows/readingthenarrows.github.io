@@ -9,7 +9,7 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='14 14 172 172'%3E%3Cpath d='M182 100 L115 115 L100 100 L115 85 Z M100 182 L85 115 L100 100 L115 115 Z M18 100 L85 85 L100 100 L85 115 Z' fill='%2316233A'/%3E%3Cpath d='M100 18 L115 85 L100 100 L85 85 Z' fill='%23C62828'/%3E%3C/svg%3E">
 <link rel="alternate" hreflang="en" href="../method.html">
 <link rel="preload" href="/assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/narrows.css?v=aa267544">
+<link rel="stylesheet" href="/assets/narrows.css?v=00877045">
 <script>try{var nt=localStorage.getItem("narrows-theme");if(nt)document.documentElement.dataset.theme=nt}catch(e){}</script>
 </head>
 <body>
@@ -43,26 +43,24 @@
 
 <main id="main">
 <div class="wrap page">
-<div class="phead"><div class="l"><h1>Méthode</h1><p class="lede">Chaque règle utilisée par Narrows, en clair, avec ce qu’elle permet de dire et ce qu’elle ne permet pas.</p></div></div>
-<nav class="toc" aria-label="Sections"><a href="#normal">Normale</a><a href="#alerts">Alertes</a><a href="#routes">Routes</a><a href="#model">Modèle</a><a href="#scores">Scores</a><a href="#versions">Versions</a><a href="#limits">Limites</a></nav>
-
-<section class="msec" id="normal">
-  <div class="mt"><span class="label">01 · Normale</span><h2>Une semaine normale, c’est la même semaine en 2019 et en 2023, deux années sans crise</h2>
-  <p>Pour chaque semaine de l’année, Narrows fait la moyenne du trafic de la même semaine en 2019 et en 2023. Les années 2020 à 2022 sont exclues (Covid, ports saturés), ainsi que 2023 après octobre, début de la crise de la mer Rouge : pour novembre et décembre, la normale repose donc sur 2019 seule.</p></div>
-  <figure class="mfig"><svg viewBox="0 0 360 150" role="img" aria-label="Semaine normale : moyenne de 2019 et 2023">
+<div class="phead"><div class="l"><h1>Méthode</h1><p class="lede">Sept règles, une page chacune : ce que fait Narrows, avec ce que ça permet de dire et ce que ça ne permet pas.</p></div></div>
+<nav class="toc" aria-label="Sections"><a href="#normal"><span class="num">01</span> Normale</a><a href="#alerts"><span class="num">02</span> Alertes</a><a href="#routes"><span class="num">03</span> Routes</a><a href="#model"><span class="num">04</span> Modèle</a><a href="#scores"><span class="num">05</span> Scores</a><a href="#versions"><span class="num">06</span> Versions</a><a href="#limits"><span class="num">07</span> Limites</a></nav>
+<div class="slides">
+<section class="slide" id="normal"><header class="sl-top"><span class="label">01 · Normale</span><span class="label">Narrows · Méthode</span></header>
+<h2 class="sl-title">Une semaine normale, c’est la même semaine en 2019 et 2023, deux années sans crise</h2><div class="sl-body"><div class="sl-fig"><figure class="mfig"><svg viewBox="0 0 360 150" role="img" aria-label="Semaine normale : moyenne de 2019 et 2023">
     <g font-family="Geist Mono, monospace" font-size="11" fill="#3D5270">
       <rect x="30" y="40" width="60" height="80" fill="#BFCEDC"/><text x="60" y="138" text-anchor="middle">2019</text>
       <rect x="120" y="30" width="60" height="90" fill="#BFCEDC"/><text x="150" y="138" text-anchor="middle">2023</text>
       <text x="215" y="85" text-anchor="middle" font-size="16" fill="#16233A">→</text>
       <rect x="250" y="35" width="60" height="85" fill="#16233A"/><text x="280" y="138" text-anchor="middle" fill="#16233A">normale</text>
       <line x1="20" x2="330" y1="120.5" y2="120.5" stroke="#16233A"/>
-    </g></svg></figure>
-</section>
-
-<section class="msec" id="alerts">
-  <div class="mt"><span class="label">02 · Alertes</span><h2>Un écart compte quand il dépasse nettement la variation habituelle d’une semaine à l’autre</h2>
-  <p>Le trafic bouge toujours un peu. Narrows mesure cette variation habituelle pour chaque détroit. Un écart au-delà de 2 fois la variation habituelle est marqué ; au-delà de 3 fois, il est fort. Le lecteur voit l’écart en % : « Suez : −21 % vs normale ». Limite : deux années de référence seulement.</p></div>
-  <figure class="mfig"><svg viewBox="0 0 360 150" role="img" aria-label="Variation habituelle et seuils d’alerte">
+    </g></svg></figure></div><ol class="sl-pts">
+<li><b class="num">2 années</b><span>2019 et 2023 moyennées, semaine par semaine de l’année</span></li>
+<li><b class="num">2020–22</b><span>exclues : Covid et ports saturés</span></li>
+<li><b class="num">nov.–déc.</b><span>2019 seule, la crise de la mer Rouge ayant commencé fin 2023</span></li>
+</ol></div><footer class="sl-src label">Source : IMF PortWatch ; Narrows</footer></section>
+<section class="slide" id="alerts"><header class="sl-top"><span class="label">02 · Alertes</span><span class="label">Narrows · Méthode</span></header>
+<h2 class="sl-title">Un écart compte quand il dépasse nettement la variation habituelle d’une semaine à l’autre</h2><div class="sl-body"><div class="sl-fig"><figure class="mfig"><svg viewBox="0 0 360 150" role="img" aria-label="Variation habituelle et seuils d’alerte">
     <g font-family="Geist Mono, monospace" font-size="10.5">
       <rect x="20" y="20" width="250" height="110" fill="#FAF8F4" stroke="#DCD5C8"/>
       <rect x="20" y="57" width="250" height="36" fill="#DCD5C8" fill-opacity=".6"/>
@@ -71,13 +69,13 @@
       <line x1="20" x2="270" y1="30" y2="30" stroke="#C62828"/><line x1="20" x2="270" y1="120" y2="120" stroke="#C62828"/>
       <text x="278" y="78" fill="#5B6474">normale</text><text x="278" y="48" fill="#16233A">marqué</text><text x="278" y="33" fill="#C62828">fort</text>
       <text x="278" y="108" fill="#16233A">marqué</text><text x="278" y="123" fill="#C62828">fort</text>
-    </g></svg></figure>
-</section>
-
-<section class="msec" id="routes">
-  <div class="mt"><span class="label">03 · Routes</span><h2>Un détroit est un point de passage ; une route est le trajet complet d’un port d’Asie à un port d’Europe</h2>
-  <p>Narrows suit six détroits regroupés en trois routes : la route de Suez (Bab el-Mandeb, Suez, Gibraltar), la route du Cap (le détour par l’Afrique) et la route du Golfe (Ormuz, pétrole et gaz). Malacca est l’entrée commune aux trois. Chaque route affiche son détroit le plus éloigné de la normale.</p></div>
-  <figure class="mfig"><svg viewBox="0 0 400 150" role="img" aria-label="Les trois routes">
+    </g></svg></figure></div><ol class="sl-pts">
+<li><b class="num">2σ</b><span>au-delà de 2 fois la variation habituelle : écart marqué</span></li>
+<li><b class="num">3σ</b><span>au-delà de 3 fois : écart fort</span></li>
+<li><b class="num">%</b><span>le lecteur voit l’écart en %, ex. Suez −21 % vs normale</span></li>
+</ol></div><footer class="sl-src label">Source : Narrows, par détroit</footer></section>
+<section class="slide" id="routes"><header class="sl-top"><span class="label">03 · Routes</span><span class="label">Narrows · Méthode</span></header>
+<h2 class="sl-title">Six détroits, trois routes de l’Asie vers l’Europe</h2><div class="sl-body"><div class="sl-fig"><figure class="mfig"><svg viewBox="0 0 400 150" role="img" aria-label="Les trois routes">
     <g font-family="Geist, sans-serif" font-size="11" fill="#16233A">
       <path d="M330 75 H250" stroke="#737D8C" stroke-width="2"/><path d="M250 75 C200 75 190 35 140 35 H30" stroke="#C62828" stroke-width="2" fill="none"/>
       <path d="M250 75 C200 75 190 120 140 120 C90 120 60 100 30 100" stroke="#16233A" stroke-width="2" fill="none"/>
@@ -85,42 +83,42 @@
       <rect x="244" y="69" width="12" height="12" transform="rotate(45 250 75)" fill="#16233A"/><text x="262" y="95">Malacca</text>
       <text x="335" y="79">Shanghai</text><text x="30" y="27">Rotterdam</text>
       <text x="100" y="27" fill="#C62828">Route de Suez</text><text x="70" y="137">Route du Cap</text><text x="160" y="56" fill="#C62828">Golfe</text>
-    </g></svg></figure>
-</section>
-
-<section class="msec" id="model">
-  <div class="mt"><span class="label">04 · Modèle</span><h2>Trois méthodes statistiques simples, combinées, donnent une direction et sa probabilité</h2>
-  <p>Chaque jeudi, après la publication Drewry, le modèle lit les données connues ce jour-là : trafic, prix du fret, contrat EC. Il fait la moyenne de trois méthodes (une régression logistique, du boosting et une forêt aléatoire) et donne, pour chaque variable, la probabilité qu’elle monte, reste stable ou baisse, à 1 et 4 semaines. « Stable » veut dire un mouvement plus petit qu’une bande fixée à l’avance pour chaque série. Narrows mesure une avance, pas une cause : le trafic bouge avant les prix, ce qui ne prouve pas qu’il les fait bouger.</p></div>
-  <figure class="mfig"><div class="flow">
+    </g></svg></figure></div><ol class="sl-pts">
+<li><b class="num">3 routes</b><span>Suez (Bab el-Mandeb, Suez, Gibraltar), le détour du Cap, le Golfe (Ormuz)</span></li>
+<li><b class="num">Malacca</b><span>l’entrée commune aux trois</span></li>
+<li><b class="num">1 détroit</b><span>chaque route affiche son détroit le plus éloigné de la normale</span></li>
+</ol></div><footer class="sl-src label">Source : Narrows</footer></section>
+<section class="slide" id="model"><header class="sl-top"><span class="label">04 · Modèle</span><span class="label">Narrows · Méthode</span></header>
+<h2 class="sl-title">Trois modèles simples, moyennés, donnent une direction et sa probabilité</h2><div class="sl-body"><div class="sl-fig"><figure class="mfig"><div class="flow">
     <span>Données connues le jeudi</span><i>→</i><span>3 méthodes, moyennées</span><i>→</i><span class="pr"><b class="up">▲ 62 %</b><b>= 25 %</b><b class="dn">▼ 13 %</b></span><i>→</i><span>Verrouillé jeu. 18 h UTC, publié vendredi</span>
-  </div><figcaption class="label">Exemple de sortie, pas une prévision</figcaption></figure>
-</section>
-
-<section class="msec" id="scores">
-  <div class="mt"><span class="label">05 · Scores</span><h2>Narrows se note en public face à « rien ne change »</h2>
-  <p>Chaque prévision est comparée à ce qui s’est passé. Le score principal, le RPS, récompense les probabilités à la fois justes et assumées ; plus il est bas, mieux c’est. Narrows doit battre un prévisionniste qui dirait toujours « rien ne change », et se compare aussi à la prévision de Drewry et aux marchés de prédiction quand il en existe. Aucune prévision n’est jamais effacée.</p></div>
-  <figure class="mfig"><div class="scorebars">
+  </div><figcaption class="label">Exemple de sortie, pas une prévision</figcaption></figure></div><ol class="sl-pts">
+<li><b class="num">6 entrées</b><span>contrat EC vs Drewry, EC sur 4 sem., tendance 1 et 4 sem., trafic du Cap, Brent</span></li>
+<li><b class="num">3 modèles</b><span>régression logistique, boosting, forêt aléatoire, moyennés</span></li>
+<li><b class="num">▲ = ▼</b><span>« stable » = un mouvement dans une bande fixée à l’avance par série</span></li>
+</ol></div><footer class="sl-src label">Source : Modèle Narrows v0.1, réglages fixés le 10 nov. 2026</footer></section>
+<section class="slide" id="scores"><header class="sl-top"><span class="label">05 · Scores</span><span class="label">Narrows · Méthode</span></header>
+<h2 class="sl-title">Narrows se note en public face à « rien ne change »</h2><div class="sl-body"><div class="sl-fig"><figure class="mfig"><div class="scorebars">
     <div><span class="label">Narrows</span><i style="width:58.449999999999996%"></i><b>0,167</b></div>
     <div><span class="label">Rien ne change</span><i class="ref" style="width:84.0%"></i><b>0,240</b></div>
-  </div><figcaption class="label">RPS sur le test 2024–2026, routes WCI · plus bas = mieux</figcaption></figure>
-</section>
-
-<section class="msec" id="versions">
-  <div class="mt"><span class="label">06 · Versions</span><h2>Chaque changement de modèle prend un numéro de version ; les anciennes versions continuent de tourner</h2>
-  <p>Les réglages de la v0.1 ont été fixés le 10 novembre 2026, avant toute prévision. Les versions suivantes sont notées côte à côte avec elle, et chaque changement est consigné sur GitHub.</p></div>
-  <figure class="mfig"><div class="timeline"><span><b>v0.1</b>10 nov. 2026 · réglages fixés</span><span><b>1 Jan 2027</b>premières prévisions officielles</span><span class="soon"><b>v0.2</b>fin févr. 2027 · comparée à la v0.1</span></div></figure>
-</section>
-
-<section class="msec" id="limits">
-  <div class="mt"><span class="label">07 · Limites</span><h2>Ce que les données ne voient pas</h2>
-  <ul class="lim">
+  </div><figcaption class="label">RPS sur le test 2024–2026, routes WCI · plus bas = mieux</figcaption></figure></div><ol class="sl-pts">
+<li><b class="num">+31 %</b><span>d’erreur RPS en moins que « rien ne change », routes WCI 2024–2026</span></li>
+<li><b class="num">59 %</b><span>de bonnes directions sur 452 prévisions simulées</span></li>
+<li><b class="num">0</b><span>prévision effacée : chacune reste sur GitHub</span></li>
+</ol></div><footer class="sl-src label">Source : Historique simulé Narrows, août 2024 – oct. 2026</footer></section>
+<section class="slide" id="versions"><header class="sl-top"><span class="label">06 · Versions</span><span class="label">Narrows · Méthode</span></header>
+<h2 class="sl-title">Chaque changement de modèle prend une version ; les anciennes continuent de tourner</h2><div class="sl-body"><div class="sl-fig"><figure class="mfig"><div class="timeline"><span><b>v0.1</b>10 nov. 2026 · réglages fixés</span><span><b>1 Jan 2027</b>premières prévisions officielles</span><span class="soon"><b>v0.2</b>fin févr. 2027 · comparée à la v0.1</span></div></figure></div><ol class="sl-pts">
+<li><b class="num">v0.1</b><span>réglages fixés le 10 novembre 2026, avant toute prévision</span></li>
+<li><b class="num">1er janv.</b><span>premières prévisions officielles et verrouillées</span></li>
+<li><b class="num">v0.2</b><span>notée à côté de la v0.1, sans la remplacer en silence</span></li>
+</ol></div><footer class="sl-src label">Source : GitHub, readingthenarrows/Narrows</footer></section>
+<section class="slide" id="limits"><header class="sl-top"><span class="label">07 · Limites</span><span class="label">Narrows · Méthode</span></header><h2 class="sl-title">Ce que les données ne voient pas</h2><div class="sl-one"><ul class="lim">
     <li>Le trafic est compté à partir des transpondeurs des navires (AIS). À Ormuz, beaucoup de navires passent transpondeur éteint : le chiffre est un plancher.</li>
     <li>PortWatch publie avec quelques jours de retard : rien sur Narrows n’est en temps réel.</li>
     <li>La normale repose sur deux années de référence, et sur 2019 seule pour novembre et décembre.</li>
     <li>Drewry ne publie que des valeurs hebdomadaires ; les semaines sans publication sont interpolées et affichées en italique.</li>
     <li>Une corrélation montre un lien, pas une cause.</li>
-  </ul></div>
-</section>
+  </ul></div><footer class="sl-src label">Source : IMF PortWatch · Drewry · Narrows</footer></section>
+</div>
 </div>
 </main>
 
@@ -148,7 +146,7 @@
   </div>
   <div class="legal"><div class="wrap"><span>© 2026 Narrows · readingthenarrows.github.io</span></div></div>
 </footer>
-<script src="/assets/ticker.js?v=aa267544" defer></script>
-<script src="/assets/theme.js?v=aa267544" defer></script>
+<script src="/assets/ticker.js?v=00877045" defer></script>
+<script src="/assets/theme.js?v=00877045" defer></script>
 </body>
 </html>

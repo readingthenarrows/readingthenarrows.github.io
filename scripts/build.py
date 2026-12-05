@@ -658,6 +658,7 @@ def build(data_dir: Path, out: Path, today: dt.date | None = None, private: Path
         ctx["notes"] = notes
         gl = glossary_view(lang, dpd, d)
         ctx["glossary"] = gl
+        ctx["site"] = json.loads((ROOT / "data" / "site.json").read_text(encoding="utf-8")) if (ROOT / "data" / "site.json").exists() else {}
         ctx["xlsx"] = xinfo
         ctx["ol"] = {"slots": forecast_slots(lang, data_dir, d["straits"], d["drewry"]),
                      "bets": current_bets(lang, data_dir, d["straits"]),
