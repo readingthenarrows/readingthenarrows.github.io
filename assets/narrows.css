@@ -692,3 +692,12 @@ a.gcard:hover{border-color:var(--ink)}a.gcard:hover b{text-decoration:underline}
 .sl-fig{display:flex;flex-direction:column;justify-content:center}
 .sl-n{font:500 .8em/1 var(--mono);color:var(--sea-text);margin-right:6px}
 .site-foot h3{margin-bottom:6px}.site-foot .fupd{margin:0 0 6px;font-weight:600;color:var(--t-ink)}
+/* ===== phone pass, 6 Dec ===== */
+@media(max-width:700px){
+  .dtabs{gap:18px;padding:0 4px}.dtabs a{flex:none;font-size:14px}
+  .b2r{grid-template-columns:1fr 70px 70px;gap:10px}.b2r.b2h b{font-size:14px}.b2r>span:first-child{font-size:14px}
+  .tb{grid-template-columns:110px 1fr 54px}
+  .bg>div:last-child:nth-child(odd){grid-column:1/-1}
+  .toc.mtoc a:last-child:nth-child(odd){grid-column:1/-1}
+  .scard .sh{flex-wrap:wrap}.scard .sh span{text-align:left}
+}

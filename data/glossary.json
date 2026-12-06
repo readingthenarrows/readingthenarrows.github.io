@@ -1,644 +1,644 @@
 [
- {
-  "id": "wci",
-  "status": "live",
-  "type": "freight",
-  "name": {
-   "en": "Drewry World Container Index (WCI)",
-   "fr": "World Container Index de Drewry (WCI)"
-  },
-  "short": {
-   "en": "The weekly spot price to ship one 40-foot container on the main East–West routes.",
-   "fr": "Le prix spot hebdomadaire pour expédier un conteneur de 40 pieds sur les grandes routes Est–Ouest."
-  },
-  "definition": {
-   "en": "The World Container Index is published every Thursday by Drewry, a maritime research firm based in London. It gives the spot price, in US dollars, to ship one 40-foot container on eight East–West routes, all charges included, plus their average, the composite. A spot price is the price paid for a box booked now, as opposed to a contract rate agreed for a year.",
-   "fr": "Le World Container Index est publié chaque jeudi par Drewry, un cabinet d’études maritimes basé à Londres. Il donne le prix spot, en dollars, pour expédier un conteneur de 40 pieds sur huit routes Est–Ouest, frais compris, ainsi que leur moyenne, le composite. Un prix spot est le prix payé pour un conteneur réservé maintenant, par opposition à un tarif contractuel fixé pour un an."
-  },
-  "why": {
-   "en": "For a buyer, the WCI is the quickest public read of what moving goods from Asia costs this week. Contract rates follow it with a delay, and carriers use its moves to justify surcharges. Narrows forecasts the two Asia–Europe routes: Shanghai → Rotterdam and Shanghai → Genoa.",
-   "fr": "Pour un acheteur, le WCI est la lecture publique la plus rapide de ce que coûte cette semaine le transport depuis l’Asie. Les tarifs contractuels le suivent avec retard, et les armateurs s’appuient sur ses hausses pour justifier des surcharges. Narrows prévoit les deux routes Asie–Europe : Shanghai → Rotterdam et Shanghai → Gênes."
-  },
-  "example": {
-   "en": "A 40-foot container holds about 67 m³. At {rtm} per box, a shipment of 10,000 items in one container carries a freight cost of about {per_item} per item.",
-   "fr": "Un conteneur de 40 pieds contient environ 67 m³. À {rtm} le conteneur, un envoi de 10 000 articles dans un conteneur porte un coût de fret d’environ {per_item} par article."
-  },
-  "unit": {
-   "en": "US dollars per 40-foot container ($/40ft)",
-   "fr": "Dollars par conteneur de 40 pieds ($/40ft)"
-  },
-  "source": {
-   "en": "Drewry, published figures",
-   "fr": "Drewry, chiffres publiés"
-  },
-  "frequency": {
-   "en": "Weekly, on Thursday",
-   "fr": "Hebdomadaire, le jeudi"
-  },
-  "lag": {
-   "en": "None: published the same day",
-   "fr": "Aucun : publié le jour même"
-  },
-  "since": "2019",
-  "live": {
-   "kind": "drewry",
-   "key": "shanghai_rotterdam",
-   "chart": "rotterdam"
-  },
-  "related": [
-   "feu",
-   "spot-rate",
-   "ec-futures",
-   "gri"
-  ],
-  "seen": [
-   "data",
-   "outlook",
-   "ticker"
-  ],
-  "course": "SKEMA · Strategic Procurement"
- },
- {
-  "id": "transit",
-  "type": "traffic",
-  "course": "SKEMA · Advanced Supply Chain Risk Management",
-  "name": {
-   "en": "Transit",
-   "fr": "Transit"
-  },
-  "short": {
-   "en": "One ship passing through a chokepoint, counted once.",
-   "fr": "Le passage d’un navire dans un détroit, compté une fois."
-  },
-  "definition": {
-   "en": "A transit is counted each time a ship crosses one of the chokepoints followed by PortWatch, whatever its size or cargo: container ship, tanker, bulk carrier. Narrows shows the number of transits per day, averaged over the last 7 days to smooth out daily noise.",
-   "fr": "Un transit est compté chaque fois qu’un navire traverse l’un des détroits suivis par PortWatch, quels que soient sa taille et son chargement : porte-conteneurs, pétrolier, vraquier. Narrows affiche le nombre de transits par jour, en moyenne sur les 7 derniers jours pour lisser le bruit d’un jour à l’autre."
-  },
-  "why": {
-   "en": "Transits are the first sign that a route is being avoided. When container ships stop crossing Suez, they sail around Africa instead: longer voyages, fewer ships available, and freight prices tend to follow a few weeks later.",
-   "fr": "Les transits sont le premier signe qu’une route est évitée. Quand les porte-conteneurs ne passent plus par Suez, ils font le tour de l’Afrique : trajets plus longs, moins de navires disponibles, et les prix du fret suivent souvent quelques semaines plus tard."
-  },
-  "unit": {
-   "en": "Ships per day (7-day average)",
-   "fr": "Navires par jour (moyenne sur 7 jours)"
-  },
-  "source": {
-   "en": "IMF PortWatch, from ship AIS data",
-   "fr": "IMF PortWatch, à partir des données AIS des navires"
-  },
-  "frequency": {
-   "en": "Daily, shown as a 7-day average",
-   "fr": "Quotidienne, affichée en moyenne sur 7 jours"
-  },
-  "lag": {
-   "en": "A few days",
-   "fr": "Quelques jours"
-  },
-  "since": "2019",
-  "live": {
-   "kind": "strait",
-   "key": "suez",
-   "chart": "suez",
-   "label": {
-    "en": "Suez",
-    "fr": "Suez"
-   }
-  },
-  "related": [
-   "chokepoint",
-   "ais",
-   "normal-week"
-  ],
-  "seen": [
-   "map",
-   "data",
-   "outlook"
-  ],
-  "status": "live"
- },
- {
-  "id": "chokepoint",
-  "type": "traffic",
-  "course": "SKEMA · Advanced Supply Chain Risk Management",
-  "name": {
-   "en": "Chokepoint",
-   "fr": "Détroit"
-  },
-  "short": {
-   "en": "A narrow sea passage that a large share of world trade must go through.",
-   "fr": "Un passage maritime étroit par lequel doit transiter une grande part du commerce mondial."
-  },
-  "definition": {
-   "en": "A chokepoint is a strait or canal with no easy alternative. Narrows follows six of them on the Asia–Europe trade: Malacca, Hormuz, Bab el-Mandeb, Suez, Gibraltar and the Cape of Good Hope. The Cape is not a strait but the detour that ships take when the Red Sea is avoided.",
-   "fr": "Un détroit, au sens de Narrows, est un passage ou un canal sans alternative simple. Narrows en suit six sur la route Asie–Europe : Malacca, Ormuz, Bab el-Mandeb, Suez, Gibraltar et le cap de Bonne-Espérance. Le Cap n’est pas un détroit mais le détour pris par les navires quand la mer Rouge est évitée."
-  },
-  "why": {
-   "en": "A single blocked passage can lengthen thousands of voyages at once. For a buyer, the chokepoints are where a supply risk shows up first, before it reaches prices and delivery dates.",
-   "fr": "Un seul passage bloqué peut rallonger des milliers de trajets d’un coup. Pour un acheteur, c’est dans les détroits qu’un risque d’approvisionnement apparaît en premier, avant d’atteindre les prix et les délais."
-  },
-  "unit": {
-   "en": "None: a place",
-   "fr": "Aucune : un lieu"
-  },
-  "source": {
-   "en": "IMF PortWatch for traffic",
-   "fr": "IMF PortWatch pour le trafic"
-  },
-  "frequency": {
-   "en": "Daily, shown as a 7-day average",
-   "fr": "Quotidienne, affichée en moyenne sur 7 jours"
-  },
-  "lag": {
-   "en": "A few days",
-   "fr": "Quelques jours"
-  },
-  "since": "2019",
-  "live": {
-   "kind": "none"
-  },
-  "related": [
-   "transit",
-   "cape-share",
-   "normal-week"
-  ],
-  "seen": [
-   "map",
-   "method"
-  ],
-  "status": "live"
- },
- {
-  "id": "ais",
-  "type": "traffic",
-  "course": "SKEMA · Research Methods",
-  "name": {
-   "en": "AIS",
-   "fr": "AIS"
-  },
-  "short": {
-   "en": "The radio transponder that ships use to broadcast their position.",
-   "fr": "Le transpondeur radio par lequel les navires diffusent leur position."
-  },
-  "definition": {
-   "en": "AIS, the Automatic Identification System, is a transponder that broadcasts a ship’s identity, position, speed and course every few seconds. It is mandatory on large ships on international voyages. Satellites and coastal stations pick up these signals; PortWatch turns them into daily transit counts.",
-   "fr": "L’AIS, ou système d’identification automatique, est un transpondeur qui diffuse toutes les quelques secondes l’identité, la position, la vitesse et le cap d’un navire. Il est obligatoire sur les grands navires en voyage international. Des satellites et des stations côtières captent ces signaux ; PortWatch en tire des comptages quotidiens de transits."
-  },
-  "why": {
-   "en": "All traffic figures on Narrows come from AIS. Their limit is simple: a ship that switches its transponder off is not counted. In Hormuz, many ships cross that way, so the figure there is a floor, not a full count.",
-   "fr": "Tous les chiffres de trafic de Narrows viennent de l’AIS. Leur limite est simple : un navire qui coupe son transpondeur n’est pas compté. À Ormuz, beaucoup de navires passent ainsi : le chiffre y est un plancher, pas un comptage complet."
-  },
-  "unit": {
-   "en": "None: a data source",
-   "fr": "Aucune : une source de données"
-  },
-  "source": {
-   "en": "IMF PortWatch, from ship AIS data",
-   "fr": "IMF PortWatch, à partir des données AIS des navires"
-  },
-  "frequency": {
-   "en": "Continuous signal, counted daily",
-   "fr": "Signal continu, compté chaque jour"
-  },
-  "lag": {
-   "en": "A few days",
-   "fr": "Quelques jours"
-  },
-  "since": "2019",
-  "live": {
-   "kind": "none"
-  },
-  "related": [
-   "transit",
-   "chokepoint"
-  ],
-  "seen": [
-   "method"
-  ],
-  "status": "live"
- },
- {
-  "id": "normal-week",
-  "type": "concepts",
-  "course": "MITx SC0x · Supply Chain Analytics",
-  "name": {
-   "en": "Normal week",
-   "fr": "Semaine normale"
-  },
-  "short": {
-   "en": "The traffic expected in a given week of the year when nothing special happens.",
-   "fr": "Le trafic attendu une semaine donnée de l’année quand il ne se passe rien de particulier."
-  },
-  "definition": {
-   "en": "For each week of the year, the normal is the average traffic of the same week in 2019 and in 2023, two years without a major crisis. 2020 to 2022 are left out (Covid, port congestion), and so is 2023 after October: in November and December the normal therefore rests on 2019 alone.",
-   "fr": "Pour chaque semaine de l’année, la normale est la moyenne du trafic de la même semaine en 2019 et en 2023, deux années sans crise majeure. Les années 2020 à 2022 sont exclues (Covid, ports saturés), ainsi que 2023 après octobre : en novembre et décembre, la normale repose donc sur 2019 seule."
-  },
-  "why": {
-   "en": "Traffic has seasons: Chinese New Year, summer, the run-up to Christmas. Comparing with the same week of a normal year avoids mistaking a season for a crisis. Every gap “vs normal” on Narrows is measured this way.",
-   "fr": "Le trafic a ses saisons : Nouvel An chinois, été, approche de Noël. Comparer avec la même semaine d’une année normale évite de prendre une saison pour une crise. Chaque écart « vs normale » de Narrows est mesuré ainsi."
-  },
-  "unit": {
-   "en": "Ships per day",
-   "fr": "Navires par jour"
-  },
-  "source": {
-   "en": "Narrows, from IMF PortWatch",
-   "fr": "Narrows, à partir d’IMF PortWatch"
-  },
-  "frequency": {
-   "en": "Fixed per week of the year",
-   "fr": "Fixe pour chaque semaine de l’année"
-  },
-  "lag": {
-   "en": "None",
-   "fr": "Aucun"
-  },
-  "since": "2019",
-  "live": {
-   "kind": "normal",
-   "key": "suez",
-   "label": {
-    "en": "Suez",
-    "fr": "Suez"
-   }
-  },
-  "related": [
-   "transit",
-   "chokepoint"
-  ],
-  "seen": [
-   "map",
-   "method"
-  ],
-  "status": "live"
- },
- {
-  "id": "cape-share",
-  "type": "traffic",
-  "course": "SKEMA · Company and Supply Chain Strategy",
-  "name": {
-   "en": "Cape share",
-   "fr": "Part du Cap"
-  },
-  "short": {
-   "en": "Of the ships going between the Indian Ocean and Europe, the share that sails around Africa.",
-   "fr": "Parmi les navires qui vont de l’océan Indien vers l’Europe, la part qui fait le tour de l’Afrique."
-  },
-  "definition": {
-   "en": "The Cape share is the number of transits at the Cape of Good Hope divided by the transits at the Cape and at Suez together. It reads the choice between the two routes: when it rises, ships are avoiding the Red Sea.",
-   "fr": "La part du Cap est le nombre de transits au cap de Bonne-Espérance divisé par les transits au Cap et à Suez réunis. Elle mesure le choix entre les deux routes : quand elle monte, les navires évitent la mer Rouge."
-  },
-  "why": {
-   "en": "Going around the Cape adds about 7 to 10 days at sea (about 8 at 16 knots) between Asia and Northern Europe. More days at sea means more stock in transit for the buyer, and fewer ships available, which pushes freight prices up.",
-   "fr": "Le passage par le Cap ajoute environ 7 à 10 jours de mer (environ 8 à 16 nœuds) entre l’Asie et l’Europe du Nord. Plus de jours en mer, c’est plus de stock en transit pour l’acheteur et moins de navires disponibles, ce qui pousse les prix du fret à la hausse."
-  },
-  "unit": {
-   "en": "Percent of transits",
-   "fr": "Pourcentage des transits"
-  },
-  "source": {
-   "en": "Narrows, from IMF PortWatch",
-   "fr": "Narrows, à partir d’IMF PortWatch"
-  },
-  "frequency": {
-   "en": "Daily, shown as a 7-day average",
-   "fr": "Quotidienne, affichée en moyenne sur 7 jours"
-  },
-  "lag": {
-   "en": "A few days",
-   "fr": "Quelques jours"
-  },
-  "since": "2019",
-  "live": {
-   "kind": "cape_share",
-   "chart": "cape_share",
-   "label": {
-    "en": "Cape share",
-    "fr": "Part du Cap"
-   }
-  },
-  "related": [
-   "chokepoint",
-   "transit",
-   "wci"
-  ],
-  "seen": [
-   "outlook",
-   "map"
-  ],
-  "status": "live"
- },
- {
-  "id": "feu",
-  "type": "freight",
-  "course": "MITx SC1x · Supply Chain Fundamentals",
-  "name": {
-   "en": "40-foot container (FEU)",
-   "fr": "Conteneur de 40 pieds (FEU)"
-  },
-  "short": {
-   "en": "The standard box of Asia–Europe trade, about 12 metres long.",
-   "fr": "La boîte standard du commerce Asie–Europe, longue d’environ 12 mètres."
-  },
-  "definition": {
-   "en": "FEU stands for forty-foot equivalent unit. A 40-foot container is about 12 m long and holds about 67 m³. It counts as two TEU, the 20-foot unit used to measure ship capacity. Freight prices such as the WCI are quoted per 40-foot container.",
-   "fr": "FEU signifie forty-foot equivalent unit, unité équivalente à 40 pieds. Un conteneur de 40 pieds mesure environ 12 m de long et contient environ 67 m³. Il vaut deux EVP (TEU en anglais), l’unité de 20 pieds qui sert à mesurer la capacité des navires. Les prix du fret comme le WCI sont donnés par conteneur de 40 pieds."
-  },
-  "why": {
-   "en": "A buyer pays freight per box, but sells per item. Dividing the price of a box by the number of items it holds gives the freight cost per item, the figure that matters in a landed cost.",
-   "fr": "Un acheteur paie le fret par conteneur, mais vend à l’article. Diviser le prix d’un conteneur par le nombre d’articles qu’il contient donne le coût de fret par article, le chiffre qui compte dans un coût rendu."
-  },
-  "unit": {
-   "en": "One container",
-   "fr": "Un conteneur"
-  },
-  "source": {
-   "en": "Industry standard (ISO)",
-   "fr": "Norme du secteur (ISO)"
-  },
-  "frequency": {
-   "en": "Not applicable",
-   "fr": "Sans objet"
-  },
-  "lag": {
-   "en": "Not applicable",
-   "fr": "Sans objet"
-  },
-  "since": "",
-  "live": {
-   "kind": "none"
-  },
-  "related": [
-   "wci",
-   "spot-rate"
-  ],
-  "seen": [
-   "data"
-  ],
-  "status": "live"
- },
- {
-  "id": "spot-rate",
-  "type": "freight",
-  "course": "SKEMA · Strategic Procurement",
-  "name": {
-   "en": "Spot rate",
-   "fr": "Taux spot"
-  },
-  "short": {
-   "en": "The price to ship a container booked now, as opposed to a yearly contract rate.",
-   "fr": "Le prix pour expédier un conteneur réservé maintenant, par opposition à un tarif contractuel annuel."
-  },
-  "definition": {
-   "en": "The spot rate is the price a shipper pays for one shipment booked on the open market, at today’s conditions. Large shippers also sign contracts, often for a year, at a fixed or index-linked rate. The spot rate moves every week; the contract rate follows it with a delay.",
-   "fr": "Le taux spot est le prix qu’un chargeur paie pour une expédition réservée sur le marché libre, aux conditions du jour. Les grands chargeurs signent aussi des contrats, souvent annuels, à un tarif fixe ou indexé. Le taux spot bouge chaque semaine ; le tarif contractuel le suit avec retard."
-  },
-  "why": {
-   "en": "A buyer who knows where the spot rate is heading can choose when to book, whether to sign a contract and for how long. Narrows forecasts the direction of the spot rate on two Asia–Europe routes.",
-   "fr": "Un acheteur qui sait où va le taux spot peut choisir quand réserver, s’il faut signer un contrat et pour combien de temps. Narrows prévoit la direction du taux spot sur deux routes Asie–Europe."
-  },
-  "unit": {
-   "en": "US dollars per container",
-   "fr": "Dollars par conteneur"
-  },
-  "source": {
-   "en": "Drewry WCI for Narrows",
-   "fr": "Le WCI de Drewry pour Narrows"
-  },
-  "frequency": {
-   "en": "Weekly",
-   "fr": "Hebdomadaire"
-  },
-  "lag": {
-   "en": "None",
-   "fr": "Aucun"
-  },
-  "since": "2019",
-  "live": {
-   "kind": "drewry",
-   "key": "shanghai_genoa",
-   "chart": "genoa",
-   "label": {
-    "en": "Shanghai → Genoa",
-    "fr": "Shanghai → Gênes"
-   }
-  },
-  "related": [
-   "wci",
-   "gri",
-   "ec-futures"
-  ],
-  "seen": [
-   "data",
-   "outlook"
-  ],
-  "status": "live"
- },
- {
-  "id": "ec-futures",
-  "type": "markets",
-  "course": "SKEMA · Strategic Procurement",
-  "name": {
-   "en": "EC futures",
-   "fr": "Contrat EC"
-  },
-  "short": {
-   "en": "A futures contract on container freight from Shanghai to Northern Europe.",
-   "fr": "Un contrat à terme sur le fret conteneur de Shanghai vers l’Europe du Nord."
-  },
-  "definition": {
-   "en": "The EC contract, traded on the Shanghai International Energy Exchange (INE) since August 2023, lets traders bet on the future level of a freight index for the Shanghai → Northern Europe route. Its price is the market’s estimate of that index at the contract’s expiry. Narrows follows the contract closest to expiry.",
-   "fr": "Le contrat EC, coté à la bourse INE de Shanghai depuis août 2023, permet de parier sur le niveau futur d’un indice de fret de la route Shanghai → Europe du Nord. Son prix est l’estimation par le marché de cet indice à l’échéance du contrat. Narrows suit le contrat le plus proche de l’échéance."
-  },
-  "why": {
-   "en": "The EC price says what traders expect for freight in the coming weeks. When it moves away from the current spot rate, the market is anticipating a rise or a fall. It is one of the inputs of the Narrows model.",
-   "fr": "Le prix du contrat EC dit ce que les opérateurs attendent pour le fret dans les semaines qui viennent. Quand il s’écarte du taux spot actuel, le marché anticipe une hausse ou une baisse. C’est l’une des entrées du modèle Narrows."
-  },
-  "unit": {
-   "en": "Index points",
-   "fr": "Points d’indice"
-  },
-  "source": {
-   "en": "INE Shanghai via Sina",
-   "fr": "INE Shanghai via Sina"
-  },
-  "frequency": {
-   "en": "Daily, trading days",
-   "fr": "Quotidienne, jours de cotation"
-  },
-  "lag": {
-   "en": "One day",
-   "fr": "Un jour"
-  },
-  "since": "2023",
-  "live": {
-   "kind": "ec",
-   "chart": "ec_front",
-   "label": {
-    "en": "Front contract",
-    "fr": "Contrat le plus proche"
-   }
-  },
-  "related": [
-   "spot-rate",
-   "wci",
-   "prediction-market"
-  ],
-  "seen": [
-   "data",
-   "ticker"
-  ],
-  "status": "live"
- },
- {
-  "id": "gri",
-  "type": "freight",
-  "course": "SKEMA · Strategic Procurement",
-  "name": {
-   "en": "General rate increase (GRI)",
-   "fr": "Hausse générale de tarif (GRI)"
-  },
-  "short": {
-   "en": "A price increase that a shipping line announces in advance for a whole route.",
-   "fr": "Une hausse de prix qu’un armateur annonce à l’avance pour toute une route."
-  },
-  "definition": {
-   "en": "A GRI is an increase that a carrier announces for all shipments on a route from a given date, often the 1st or the 15th of the month. Announced increases are not always fully applied: they test whether the market can bear a higher price.",
-   "fr": "Une GRI est une hausse qu’un armateur annonce pour toutes les expéditions d’une route à partir d’une date donnée, souvent le 1er ou le 15 du mois. Les hausses annoncées ne s’appliquent pas toujours en entier : elles testent si le marché peut supporter un prix plus élevé."
-  },
-  "why": {
-   "en": "A wave of GRIs often shows in the WCI the following week. For a buyer, it is a signal to book before the date or to negotiate.",
-   "fr": "Une vague de GRI se voit souvent dans le WCI la semaine suivante. Pour un acheteur, c’est le signal pour réserver avant la date ou pour négocier."
-  },
-  "unit": {
-   "en": "US dollars per container",
-   "fr": "Dollars par conteneur"
-  },
-  "source": {
-   "en": "Carrier announcements",
-   "fr": "Annonces des armateurs"
-  },
-  "frequency": {
-   "en": "Irregular",
-   "fr": "Irrégulière"
-  },
-  "lag": {
-   "en": "Announced in advance",
-   "fr": "Annoncée à l’avance"
-  },
-  "since": "",
-  "live": {
-   "kind": "none"
-  },
-  "related": [
-   "spot-rate",
-   "wci"
-  ],
-  "seen": [
-   "data"
-  ],
-  "status": "live"
- },
- {
-  "id": "prediction-market",
-  "type": "markets",
-  "course": "MITx SC0x · Supply Chain Analytics",
-  "name": {
-   "en": "Prediction market",
-   "fr": "Marché de prédiction"
-  },
-  "short": {
-   "en": "A market where people bet on future events; prices read as probabilities.",
-   "fr": "Un marché où l’on parie sur des événements futurs ; les prix se lisent comme des probabilités."
-  },
-  "definition": {
-   "en": "On a prediction market, each question (“more than 300 ships through Suez this week?”) trades between 0 and 1 dollar. A price of 0.70 means the market gives the event about a 70 % chance. Kalshi, regulated in the United States, and Polymarket list weekly questions on the chokepoints.",
-   "fr": "Sur un marché de prédiction, chaque question (« plus de 300 navires à Suez cette semaine ? ») s’échange entre 0 et 1 dollar. Un prix de 0,70 veut dire que le marché donne environ 70 % de chances à l’événement. Kalshi, régulé aux États-Unis, et Polymarket proposent chaque semaine des questions sur les détroits."
-  },
-  "why": {
-   "en": "The odds sum up what many traders expect, with money at stake. Narrows compares its own forecasts with them: if Narrows cannot do better than the market, it has to say so.",
-   "fr": "Les cotes résument ce qu’attendent de nombreux opérateurs qui engagent leur argent. Narrows compare ses propres prévisions avec elles : s’il ne fait pas mieux que le marché, il doit le dire."
-  },
-  "unit": {
-   "en": "Probability (0 to 100 %)",
-   "fr": "Probabilité (0 à 100 %)"
-  },
-  "source": {
-   "en": "Kalshi, Polymarket",
-   "fr": "Kalshi, Polymarket"
-  },
-  "frequency": {
-   "en": "Continuous, read daily",
-   "fr": "En continu, relevé chaque jour"
-  },
-  "lag": {
-   "en": "None",
-   "fr": "Aucun"
-  },
-  "since": "2026",
-  "live": {
-   "kind": "none"
-  },
-  "related": [
-   "rps",
-   "ec-futures"
-  ],
-  "seen": [
-   "outlook"
-  ],
-  "status": "live"
- },
- {
-  "id": "rps",
-  "type": "concepts",
-  "course": "MITx SC1x · Supply Chain Fundamentals",
-  "name": {
-   "en": "RPS score",
-   "fr": "Score RPS"
-  },
-  "short": {
-   "en": "The score that grades a probability forecast of up, stable or down. Lower is better.",
-   "fr": "Le score qui note une prévision en probabilités de hausse, stabilité ou baisse. Plus bas = mieux."
-  },
-  "definition": {
-   "en": "The ranked probability score compares the probabilities given with what happened, taking the order of the outcomes into account: saying “stable” when it went up is less wrong than saying “down”. It goes from 0, a perfect and confident forecast, to 1.",
-   "fr": "Le ranked probability score compare les probabilités annoncées à ce qui s’est passé, en tenant compte de l’ordre des résultats : dire « stable » quand ça a monté est moins faux que dire « baisse ». Il va de 0, une prévision juste et assumée, à 1."
-  },
-  "why": {
-   "en": "A hit rate only says if the direction was right. The RPS also rewards being confident when right and cautious when unsure. Narrows publishes its RPS every week next to the score of “nothing changes”.",
-   "fr": "Un taux de réussite dit seulement si la direction était bonne. Le RPS récompense aussi le fait d’être confiant quand on a raison et prudent quand on doute. Narrows publie son RPS chaque semaine à côté de celui de « rien ne change »."
-  },
-  "example": {
-   "en": "Forecast: ▲ 60 %, = 30 %, ▼ 10 %. Freight went up. RPS = ((0.10)² + (0.40)²) / 2 = 0.085: a good score.",
-   "fr": "Prévision : ▲ 60 %, = 30 %, ▼ 10 %. Le fret a monté. RPS = ((0,10)² + (0,40)²) / 2 = 0,085 : un bon score."
-  },
-  "unit": {
-   "en": "Score from 0 to 1",
-   "fr": "Score de 0 à 1"
-  },
-  "source": {
-   "en": "Narrows",
-   "fr": "Narrows"
-  },
-  "frequency": {
-   "en": "Weekly",
-   "fr": "Hebdomadaire"
-  },
-  "lag": {
-   "en": "1 or 4 weeks, the forecast horizon",
-   "fr": "1 ou 4 semaines, l’horizon de la prévision"
-  },
-  "since": "2024",
-  "live": {
-   "kind": "none"
-  },
-  "related": [
-   "prediction-market",
-   "normal-week"
-  ],
-  "seen": [
-   "outlook",
-   "method"
-  ],
-  "status": "live"
- }
+  {
+    "id": "wci",
+    "status": "live",
+    "type": "freight",
+    "name": {
+      "en": "Drewry World Container Index (WCI)",
+      "fr": "World Container Index de Drewry (WCI)"
+    },
+    "short": {
+      "en": "The weekly spot price to ship one 40-foot container on the main East–West routes.",
+      "fr": "Le prix spot hebdomadaire pour expédier un conteneur de 40 pieds sur les grandes routes Est–Ouest."
+    },
+    "definition": {
+      "en": "The World Container Index is published every Thursday by Drewry, a maritime research firm based in London. It gives the spot price, in US dollars, to ship one 40-foot container on eight East–West routes, all charges included, plus their average, the composite. A spot price is the price paid for a box booked now, as opposed to a contract rate agreed for a year.",
+      "fr": "Le World Container Index est publié chaque jeudi par Drewry, un cabinet d’études maritimes basé à Londres. Il donne le prix spot, en dollars, pour expédier un conteneur de 40 pieds sur huit routes Est–Ouest, frais compris, ainsi que leur moyenne, le composite. Un prix spot est le prix payé pour un conteneur réservé maintenant, par opposition à un tarif contractuel fixé pour un an."
+    },
+    "why": {
+      "en": "For a buyer, the WCI is the quickest public read of what moving goods from Asia costs this week. Contract rates follow it with a delay, and carriers use its moves to justify surcharges. Narrows forecasts the two Asia–Europe routes: Shanghai → Rotterdam and Shanghai → Genoa.",
+      "fr": "Pour un acheteur, le WCI est la lecture publique la plus rapide de ce que coûte cette semaine le transport depuis l’Asie. Les tarifs contractuels le suivent avec retard, et les armateurs s’appuient sur ses hausses pour justifier des surcharges. Narrows prévoit les deux routes Asie–Europe : Shanghai → Rotterdam et Shanghai → Gênes."
+    },
+    "example": {
+      "en": "A 40-foot container holds about 67 m³. At {rtm} per box, a shipment of 10,000 items in one container carries a freight cost of about {per_item} per item.",
+      "fr": "Un conteneur de 40 pieds contient environ 67 m³. À {rtm} le conteneur, un envoi de 10 000 articles dans un conteneur porte un coût de fret d’environ {per_item} par article."
+    },
+    "unit": {
+      "en": "US dollars per 40-foot container ($/40ft)",
+      "fr": "Dollars par conteneur de 40 pieds ($/40ft)"
+    },
+    "source": {
+      "en": "Drewry, published figures",
+      "fr": "Drewry, chiffres publiés"
+    },
+    "frequency": {
+      "en": "Weekly, on Thursday",
+      "fr": "Hebdomadaire, le jeudi"
+    },
+    "lag": {
+      "en": "None: published the same day",
+      "fr": "Aucun : publié le jour même"
+    },
+    "since": "2019",
+    "live": {
+      "kind": "drewry",
+      "key": "shanghai_rotterdam",
+      "chart": "rotterdam"
+    },
+    "related": [
+      "feu",
+      "spot-rate",
+      "ec-futures",
+      "gri"
+    ],
+    "seen": [
+      "data",
+      "outlook",
+      "ticker"
+    ],
+    "course": "Strategic Procurement"
+  },
+  {
+    "id": "transit",
+    "type": "traffic",
+    "course": "Advanced Supply Chain Risk Management",
+    "name": {
+      "en": "Transit",
+      "fr": "Transit"
+    },
+    "short": {
+      "en": "One ship passing through a chokepoint, counted once.",
+      "fr": "Le passage d’un navire dans un détroit, compté une fois."
+    },
+    "definition": {
+      "en": "A transit is counted each time a ship crosses one of the chokepoints followed by PortWatch, whatever its size or cargo: container ship, tanker, bulk carrier. Narrows shows the number of transits per day, averaged over the last 7 days to smooth out daily noise.",
+      "fr": "Un transit est compté chaque fois qu’un navire traverse l’un des détroits suivis par PortWatch, quels que soient sa taille et son chargement : porte-conteneurs, pétrolier, vraquier. Narrows affiche le nombre de transits par jour, en moyenne sur les 7 derniers jours pour lisser le bruit d’un jour à l’autre."
+    },
+    "why": {
+      "en": "Transits are the first sign that a route is being avoided. When container ships stop crossing Suez, they sail around Africa instead: longer voyages, fewer ships available, and freight prices tend to follow a few weeks later.",
+      "fr": "Les transits sont le premier signe qu’une route est évitée. Quand les porte-conteneurs ne passent plus par Suez, ils font le tour de l’Afrique : trajets plus longs, moins de navires disponibles, et les prix du fret suivent souvent quelques semaines plus tard."
+    },
+    "unit": {
+      "en": "Ships per day (7-day average)",
+      "fr": "Navires par jour (moyenne sur 7 jours)"
+    },
+    "source": {
+      "en": "IMF PortWatch, from ship AIS data",
+      "fr": "IMF PortWatch, à partir des données AIS des navires"
+    },
+    "frequency": {
+      "en": "Daily, shown as a 7-day average",
+      "fr": "Quotidienne, affichée en moyenne sur 7 jours"
+    },
+    "lag": {
+      "en": "A few days",
+      "fr": "Quelques jours"
+    },
+    "since": "2019",
+    "live": {
+      "kind": "strait",
+      "key": "suez",
+      "chart": "suez",
+      "label": {
+        "en": "Suez",
+        "fr": "Suez"
+      }
+    },
+    "related": [
+      "chokepoint",
+      "ais",
+      "normal-week"
+    ],
+    "seen": [
+      "map",
+      "data",
+      "outlook"
+    ],
+    "status": "live"
+  },
+  {
+    "id": "chokepoint",
+    "type": "traffic",
+    "course": "Advanced Supply Chain Risk Management",
+    "name": {
+      "en": "Chokepoint",
+      "fr": "Détroit"
+    },
+    "short": {
+      "en": "A narrow sea passage that a large share of world trade must go through.",
+      "fr": "Un passage maritime étroit par lequel doit transiter une grande part du commerce mondial."
+    },
+    "definition": {
+      "en": "A chokepoint is a strait or canal with no easy alternative. Narrows follows six of them on the Asia–Europe trade: Malacca, Hormuz, Bab el-Mandeb, Suez, Gibraltar and the Cape of Good Hope. The Cape is not a strait but the detour that ships take when the Red Sea is avoided.",
+      "fr": "Un détroit, au sens de Narrows, est un passage ou un canal sans alternative simple. Narrows en suit six sur la route Asie–Europe : Malacca, Ormuz, Bab el-Mandeb, Suez, Gibraltar et le cap de Bonne-Espérance. Le Cap n’est pas un détroit mais le détour pris par les navires quand la mer Rouge est évitée."
+    },
+    "why": {
+      "en": "A single blocked passage can lengthen thousands of voyages at once. For a buyer, the chokepoints are where a supply risk shows up first, before it reaches prices and delivery dates.",
+      "fr": "Un seul passage bloqué peut rallonger des milliers de trajets d’un coup. Pour un acheteur, c’est dans les détroits qu’un risque d’approvisionnement apparaît en premier, avant d’atteindre les prix et les délais."
+    },
+    "unit": {
+      "en": "None: a place",
+      "fr": "Aucune : un lieu"
+    },
+    "source": {
+      "en": "IMF PortWatch for traffic",
+      "fr": "IMF PortWatch pour le trafic"
+    },
+    "frequency": {
+      "en": "Daily, shown as a 7-day average",
+      "fr": "Quotidienne, affichée en moyenne sur 7 jours"
+    },
+    "lag": {
+      "en": "A few days",
+      "fr": "Quelques jours"
+    },
+    "since": "2019",
+    "live": {
+      "kind": "none"
+    },
+    "related": [
+      "transit",
+      "cape-share",
+      "normal-week"
+    ],
+    "seen": [
+      "map",
+      "method"
+    ],
+    "status": "live"
+  },
+  {
+    "id": "ais",
+    "type": "traffic",
+    "course": "Supply Chain Fundamentals",
+    "name": {
+      "en": "AIS",
+      "fr": "AIS"
+    },
+    "short": {
+      "en": "The radio transponder that ships use to broadcast their position.",
+      "fr": "Le transpondeur radio par lequel les navires diffusent leur position."
+    },
+    "definition": {
+      "en": "AIS, the Automatic Identification System, is a transponder that broadcasts a ship’s identity, position, speed and course every few seconds. It is mandatory on large ships on international voyages. Satellites and coastal stations pick up these signals; PortWatch turns them into daily transit counts.",
+      "fr": "L’AIS, ou système d’identification automatique, est un transpondeur qui diffuse toutes les quelques secondes l’identité, la position, la vitesse et le cap d’un navire. Il est obligatoire sur les grands navires en voyage international. Des satellites et des stations côtières captent ces signaux ; PortWatch en tire des comptages quotidiens de transits."
+    },
+    "why": {
+      "en": "All traffic figures on Narrows come from AIS. Their limit is simple: a ship that switches its transponder off is not counted. In Hormuz, many ships cross that way, so the figure there is a floor, not a full count.",
+      "fr": "Tous les chiffres de trafic de Narrows viennent de l’AIS. Leur limite est simple : un navire qui coupe son transpondeur n’est pas compté. À Ormuz, beaucoup de navires passent ainsi : le chiffre y est un plancher, pas un comptage complet."
+    },
+    "unit": {
+      "en": "None: a data source",
+      "fr": "Aucune : une source de données"
+    },
+    "source": {
+      "en": "IMF PortWatch, from ship AIS data",
+      "fr": "IMF PortWatch, à partir des données AIS des navires"
+    },
+    "frequency": {
+      "en": "Continuous signal, counted daily",
+      "fr": "Signal continu, compté chaque jour"
+    },
+    "lag": {
+      "en": "A few days",
+      "fr": "Quelques jours"
+    },
+    "since": "2019",
+    "live": {
+      "kind": "none"
+    },
+    "related": [
+      "transit",
+      "chokepoint"
+    ],
+    "seen": [
+      "method"
+    ],
+    "status": "live"
+  },
+  {
+    "id": "normal-week",
+    "type": "concepts",
+    "course": "Supply Chain Analytics",
+    "name": {
+      "en": "Normal week",
+      "fr": "Semaine normale"
+    },
+    "short": {
+      "en": "The traffic expected in a given week of the year when nothing special happens.",
+      "fr": "Le trafic attendu une semaine donnée de l’année quand il ne se passe rien de particulier."
+    },
+    "definition": {
+      "en": "For each week of the year, the normal is the average traffic of the same week in 2019 and in 2023, two years without a major crisis. 2020 to 2022 are left out (Covid, port congestion), and so is 2023 after October: in November and December the normal therefore rests on 2019 alone.",
+      "fr": "Pour chaque semaine de l’année, la normale est la moyenne du trafic de la même semaine en 2019 et en 2023, deux années sans crise majeure. Les années 2020 à 2022 sont exclues (Covid, ports saturés), ainsi que 2023 après octobre : en novembre et décembre, la normale repose donc sur 2019 seule."
+    },
+    "why": {
+      "en": "Traffic has seasons: Chinese New Year, summer, the run-up to Christmas. Comparing with the same week of a normal year avoids mistaking a season for a crisis. Every gap “vs normal” on Narrows is measured this way.",
+      "fr": "Le trafic a ses saisons : Nouvel An chinois, été, approche de Noël. Comparer avec la même semaine d’une année normale évite de prendre une saison pour une crise. Chaque écart « vs normale » de Narrows est mesuré ainsi."
+    },
+    "unit": {
+      "en": "Ships per day",
+      "fr": "Navires par jour"
+    },
+    "source": {
+      "en": "Narrows, from IMF PortWatch",
+      "fr": "Narrows, à partir d’IMF PortWatch"
+    },
+    "frequency": {
+      "en": "Fixed per week of the year",
+      "fr": "Fixe pour chaque semaine de l’année"
+    },
+    "lag": {
+      "en": "None",
+      "fr": "Aucun"
+    },
+    "since": "2019",
+    "live": {
+      "kind": "normal",
+      "key": "suez",
+      "label": {
+        "en": "Suez",
+        "fr": "Suez"
+      }
+    },
+    "related": [
+      "transit",
+      "chokepoint"
+    ],
+    "seen": [
+      "map",
+      "method"
+    ],
+    "status": "live"
+  },
+  {
+    "id": "cape-share",
+    "type": "traffic",
+    "course": "Company and Supply Chain Strategy",
+    "name": {
+      "en": "Cape share",
+      "fr": "Part du Cap"
+    },
+    "short": {
+      "en": "Of the ships going between the Indian Ocean and Europe, the share that sails around Africa.",
+      "fr": "Parmi les navires qui vont de l’océan Indien vers l’Europe, la part qui fait le tour de l’Afrique."
+    },
+    "definition": {
+      "en": "The Cape share is the number of transits at the Cape of Good Hope divided by the transits at the Cape and at Suez together. It reads the choice between the two routes: when it rises, ships are avoiding the Red Sea.",
+      "fr": "La part du Cap est le nombre de transits au cap de Bonne-Espérance divisé par les transits au Cap et à Suez réunis. Elle mesure le choix entre les deux routes : quand elle monte, les navires évitent la mer Rouge."
+    },
+    "why": {
+      "en": "Going around the Cape adds about 7 to 10 days at sea (about 8 at 16 knots) between Asia and Northern Europe. More days at sea means more stock in transit for the buyer, and fewer ships available, which pushes freight prices up.",
+      "fr": "Le passage par le Cap ajoute environ 7 à 10 jours de mer (environ 8 à 16 nœuds) entre l’Asie et l’Europe du Nord. Plus de jours en mer, c’est plus de stock en transit pour l’acheteur et moins de navires disponibles, ce qui pousse les prix du fret à la hausse."
+    },
+    "unit": {
+      "en": "Percent of transits",
+      "fr": "Pourcentage des transits"
+    },
+    "source": {
+      "en": "Narrows, from IMF PortWatch",
+      "fr": "Narrows, à partir d’IMF PortWatch"
+    },
+    "frequency": {
+      "en": "Daily, shown as a 7-day average",
+      "fr": "Quotidienne, affichée en moyenne sur 7 jours"
+    },
+    "lag": {
+      "en": "A few days",
+      "fr": "Quelques jours"
+    },
+    "since": "2019",
+    "live": {
+      "kind": "cape_share",
+      "chart": "cape_share",
+      "label": {
+        "en": "Cape share",
+        "fr": "Part du Cap"
+      }
+    },
+    "related": [
+      "chokepoint",
+      "transit",
+      "wci"
+    ],
+    "seen": [
+      "outlook",
+      "map"
+    ],
+    "status": "live"
+  },
+  {
+    "id": "feu",
+    "type": "freight",
+    "course": "Supply Chain Fundamentals",
+    "name": {
+      "en": "40-foot container (FEU)",
+      "fr": "Conteneur de 40 pieds (FEU)"
+    },
+    "short": {
+      "en": "The standard box of Asia–Europe trade, about 12 metres long.",
+      "fr": "La boîte standard du commerce Asie–Europe, longue d’environ 12 mètres."
+    },
+    "definition": {
+      "en": "FEU stands for forty-foot equivalent unit. A 40-foot container is about 12 m long and holds about 67 m³. It counts as two TEU, the 20-foot unit used to measure ship capacity. Freight prices such as the WCI are quoted per 40-foot container.",
+      "fr": "FEU signifie forty-foot equivalent unit, unité équivalente à 40 pieds. Un conteneur de 40 pieds mesure environ 12 m de long et contient environ 67 m³. Il vaut deux EVP (TEU en anglais), l’unité de 20 pieds qui sert à mesurer la capacité des navires. Les prix du fret comme le WCI sont donnés par conteneur de 40 pieds."
+    },
+    "why": {
+      "en": "A buyer pays freight per box, but sells per item. Dividing the price of a box by the number of items it holds gives the freight cost per item, the figure that matters in a landed cost.",
+      "fr": "Un acheteur paie le fret par conteneur, mais vend à l’article. Diviser le prix d’un conteneur par le nombre d’articles qu’il contient donne le coût de fret par article, le chiffre qui compte dans un coût rendu."
+    },
+    "unit": {
+      "en": "One container",
+      "fr": "Un conteneur"
+    },
+    "source": {
+      "en": "Industry standard (ISO)",
+      "fr": "Norme du secteur (ISO)"
+    },
+    "frequency": {
+      "en": "Not applicable",
+      "fr": "Sans objet"
+    },
+    "lag": {
+      "en": "Not applicable",
+      "fr": "Sans objet"
+    },
+    "since": "",
+    "live": {
+      "kind": "none"
+    },
+    "related": [
+      "wci",
+      "spot-rate"
+    ],
+    "seen": [
+      "data"
+    ],
+    "status": "live"
+  },
+  {
+    "id": "spot-rate",
+    "type": "freight",
+    "course": "Strategic Procurement",
+    "name": {
+      "en": "Spot rate",
+      "fr": "Taux spot"
+    },
+    "short": {
+      "en": "The price to ship a container booked now, as opposed to a yearly contract rate.",
+      "fr": "Le prix pour expédier un conteneur réservé maintenant, par opposition à un tarif contractuel annuel."
+    },
+    "definition": {
+      "en": "The spot rate is the price a shipper pays for one shipment booked on the open market, at today’s conditions. Large shippers also sign contracts, often for a year, at a fixed or index-linked rate. The spot rate moves every week; the contract rate follows it with a delay.",
+      "fr": "Le taux spot est le prix qu’un chargeur paie pour une expédition réservée sur le marché libre, aux conditions du jour. Les grands chargeurs signent aussi des contrats, souvent annuels, à un tarif fixe ou indexé. Le taux spot bouge chaque semaine ; le tarif contractuel le suit avec retard."
+    },
+    "why": {
+      "en": "A buyer who knows where the spot rate is heading can choose when to book, whether to sign a contract and for how long. Narrows forecasts the direction of the spot rate on two Asia–Europe routes.",
+      "fr": "Un acheteur qui sait où va le taux spot peut choisir quand réserver, s’il faut signer un contrat et pour combien de temps. Narrows prévoit la direction du taux spot sur deux routes Asie–Europe."
+    },
+    "unit": {
+      "en": "US dollars per container",
+      "fr": "Dollars par conteneur"
+    },
+    "source": {
+      "en": "Drewry WCI for Narrows",
+      "fr": "Le WCI de Drewry pour Narrows"
+    },
+    "frequency": {
+      "en": "Weekly",
+      "fr": "Hebdomadaire"
+    },
+    "lag": {
+      "en": "None",
+      "fr": "Aucun"
+    },
+    "since": "2019",
+    "live": {
+      "kind": "drewry",
+      "key": "shanghai_genoa",
+      "chart": "genoa",
+      "label": {
+        "en": "Shanghai → Genoa",
+        "fr": "Shanghai → Gênes"
+      }
+    },
+    "related": [
+      "wci",
+      "gri",
+      "ec-futures"
+    ],
+    "seen": [
+      "data",
+      "outlook"
+    ],
+    "status": "live"
+  },
+  {
+    "id": "ec-futures",
+    "type": "markets",
+    "course": "Strategic Procurement",
+    "name": {
+      "en": "EC futures",
+      "fr": "Contrat EC"
+    },
+    "short": {
+      "en": "A futures contract on container freight from Shanghai to Northern Europe.",
+      "fr": "Un contrat à terme sur le fret conteneur de Shanghai vers l’Europe du Nord."
+    },
+    "definition": {
+      "en": "The EC contract, traded on the Shanghai International Energy Exchange (INE) since August 2023, lets traders bet on the future level of a freight index for the Shanghai → Northern Europe route. Its price is the market’s estimate of that index at the contract’s expiry. Narrows follows the contract closest to expiry.",
+      "fr": "Le contrat EC, coté à la bourse INE de Shanghai depuis août 2023, permet de parier sur le niveau futur d’un indice de fret de la route Shanghai → Europe du Nord. Son prix est l’estimation par le marché de cet indice à l’échéance du contrat. Narrows suit le contrat le plus proche de l’échéance."
+    },
+    "why": {
+      "en": "The EC price says what traders expect for freight in the coming weeks. When it moves away from the current spot rate, the market is anticipating a rise or a fall. It is one of the inputs of the Narrows model.",
+      "fr": "Le prix du contrat EC dit ce que les opérateurs attendent pour le fret dans les semaines qui viennent. Quand il s’écarte du taux spot actuel, le marché anticipe une hausse ou une baisse. C’est l’une des entrées du modèle Narrows."
+    },
+    "unit": {
+      "en": "Index points",
+      "fr": "Points d’indice"
+    },
+    "source": {
+      "en": "INE Shanghai via Sina",
+      "fr": "INE Shanghai via Sina"
+    },
+    "frequency": {
+      "en": "Daily, trading days",
+      "fr": "Quotidienne, jours de cotation"
+    },
+    "lag": {
+      "en": "One day",
+      "fr": "Un jour"
+    },
+    "since": "2023",
+    "live": {
+      "kind": "ec",
+      "chart": "ec_front",
+      "label": {
+        "en": "Front contract",
+        "fr": "Contrat le plus proche"
+      }
+    },
+    "related": [
+      "spot-rate",
+      "wci",
+      "prediction-market"
+    ],
+    "seen": [
+      "data",
+      "ticker"
+    ],
+    "status": "live"
+  },
+  {
+    "id": "gri",
+    "type": "freight",
+    "course": "Strategic Procurement",
+    "name": {
+      "en": "General rate increase (GRI)",
+      "fr": "Hausse générale de tarif (GRI)"
+    },
+    "short": {
+      "en": "A price increase that a shipping line announces in advance for a whole route.",
+      "fr": "Une hausse de prix qu’un armateur annonce à l’avance pour toute une route."
+    },
+    "definition": {
+      "en": "A GRI is an increase that a carrier announces for all shipments on a route from a given date, often the 1st or the 15th of the month. Announced increases are not always fully applied: they test whether the market can bear a higher price.",
+      "fr": "Une GRI est une hausse qu’un armateur annonce pour toutes les expéditions d’une route à partir d’une date donnée, souvent le 1er ou le 15 du mois. Les hausses annoncées ne s’appliquent pas toujours en entier : elles testent si le marché peut supporter un prix plus élevé."
+    },
+    "why": {
+      "en": "A wave of GRIs often shows in the WCI the following week. For a buyer, it is a signal to book before the date or to negotiate.",
+      "fr": "Une vague de GRI se voit souvent dans le WCI la semaine suivante. Pour un acheteur, c’est le signal pour réserver avant la date ou pour négocier."
+    },
+    "unit": {
+      "en": "US dollars per container",
+      "fr": "Dollars par conteneur"
+    },
+    "source": {
+      "en": "Carrier announcements",
+      "fr": "Annonces des armateurs"
+    },
+    "frequency": {
+      "en": "Irregular",
+      "fr": "Irrégulière"
+    },
+    "lag": {
+      "en": "Announced in advance",
+      "fr": "Annoncée à l’avance"
+    },
+    "since": "",
+    "live": {
+      "kind": "none"
+    },
+    "related": [
+      "spot-rate",
+      "wci"
+    ],
+    "seen": [
+      "data"
+    ],
+    "status": "live"
+  },
+  {
+    "id": "prediction-market",
+    "type": "markets",
+    "course": "Supply Chain Analytics",
+    "name": {
+      "en": "Prediction market",
+      "fr": "Marché de prédiction"
+    },
+    "short": {
+      "en": "A market where people bet on future events; prices read as probabilities.",
+      "fr": "Un marché où l’on parie sur des événements futurs ; les prix se lisent comme des probabilités."
+    },
+    "definition": {
+      "en": "On a prediction market, each question (“more than 300 ships through Suez this week?”) trades between 0 and 1 dollar. A price of 0.70 means the market gives the event about a 70 % chance. Kalshi, regulated in the United States, and Polymarket list weekly questions on the chokepoints.",
+      "fr": "Sur un marché de prédiction, chaque question (« plus de 300 navires à Suez cette semaine ? ») s’échange entre 0 et 1 dollar. Un prix de 0,70 veut dire que le marché donne environ 70 % de chances à l’événement. Kalshi, régulé aux États-Unis, et Polymarket proposent chaque semaine des questions sur les détroits."
+    },
+    "why": {
+      "en": "The odds sum up what many traders expect, with money at stake. Narrows compares its own forecasts with them: if Narrows cannot do better than the market, it has to say so.",
+      "fr": "Les cotes résument ce qu’attendent de nombreux opérateurs qui engagent leur argent. Narrows compare ses propres prévisions avec elles : s’il ne fait pas mieux que le marché, il doit le dire."
+    },
+    "unit": {
+      "en": "Probability (0 to 100 %)",
+      "fr": "Probabilité (0 à 100 %)"
+    },
+    "source": {
+      "en": "Kalshi, Polymarket",
+      "fr": "Kalshi, Polymarket"
+    },
+    "frequency": {
+      "en": "Continuous, read daily",
+      "fr": "En continu, relevé chaque jour"
+    },
+    "lag": {
+      "en": "None",
+      "fr": "Aucun"
+    },
+    "since": "2026",
+    "live": {
+      "kind": "none"
+    },
+    "related": [
+      "rps",
+      "ec-futures"
+    ],
+    "seen": [
+      "outlook"
+    ],
+    "status": "live"
+  },
+  {
+    "id": "rps",
+    "type": "concepts",
+    "course": "Supply Chain Fundamentals",
+    "name": {
+      "en": "RPS score",
+      "fr": "Score RPS"
+    },
+    "short": {
+      "en": "The score that grades a probability forecast of up, stable or down. Lower is better.",
+      "fr": "Le score qui note une prévision en probabilités de hausse, stabilité ou baisse. Plus bas = mieux."
+    },
+    "definition": {
+      "en": "The ranked probability score compares the probabilities given with what happened, taking the order of the outcomes into account: saying “stable” when it went up is less wrong than saying “down”. It goes from 0, a perfect and confident forecast, to 1.",
+      "fr": "Le ranked probability score compare les probabilités annoncées à ce qui s’est passé, en tenant compte de l’ordre des résultats : dire « stable » quand ça a monté est moins faux que dire « baisse ». Il va de 0, une prévision juste et assumée, à 1."
+    },
+    "why": {
+      "en": "A hit rate only says if the direction was right. The RPS also rewards being confident when right and cautious when unsure. Narrows publishes its RPS every week next to the score of “nothing changes”.",
+      "fr": "Un taux de réussite dit seulement si la direction était bonne. Le RPS récompense aussi le fait d’être confiant quand on a raison et prudent quand on doute. Narrows publie son RPS chaque semaine à côté de celui de « rien ne change »."
+    },
+    "example": {
+      "en": "Forecast: ▲ 60 %, = 30 %, ▼ 10 %. Freight went up. RPS = ((0.10)² + (0.40)²) / 2 = 0.085: a good score.",
+      "fr": "Prévision : ▲ 60 %, = 30 %, ▼ 10 %. Le fret a monté. RPS = ((0,10)² + (0,40)²) / 2 = 0,085 : un bon score."
+    },
+    "unit": {
+      "en": "Score from 0 to 1",
+      "fr": "Score de 0 à 1"
+    },
+    "source": {
+      "en": "Narrows",
+      "fr": "Narrows"
+    },
+    "frequency": {
+      "en": "Weekly",
+      "fr": "Hebdomadaire"
+    },
+    "lag": {
+      "en": "1 or 4 weeks, the forecast horizon",
+      "fr": "1 ou 4 semaines, l’horizon de la prévision"
+    },
+    "since": "2024",
+    "live": {
+      "kind": "none"
+    },
+    "related": [
+      "prediction-market",
+      "normal-week"
+    ],
+    "seen": [
+      "outlook",
+      "method"
+    ],
+    "status": "live"
+  }
 ]

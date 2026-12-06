@@ -148,3 +148,4 @@
 :root[data-theme=dark] .nr{--paper:#0F1A2C;--card:#16233A;--ink:#F1ECE3;--sea:#AEBBCD;--sky:#2A3A55;--up:#FF8A80;--dn:#5FD0BB;--muted:#9AA6B6;--line:#2A3A55}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .nr{--paper:#0F1A2C;--card:#16233A;--ink:#F1ECE3;--sea:#AEBBCD;--sky:#2A3A55;--up:#FF8A80;--dn:#5FD0BB;--muted:#9AA6B6;--line:#2A3A55}}
 @media (min-width:1100px){.nr-duo.nr-trio{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.nr-tk-sp{display:none}}
