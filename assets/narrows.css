@@ -681,3 +681,14 @@ a.gcard:hover{border-color:var(--ink)}a.gcard:hover b{text-decoration:underline}
 .sl-one{padding:0}
 .sl-src{padding:10px 0 0;border:0}
 .msum{background:none;border:0;padding:0;margin:12px 0 30px}
+/* ticker: one flat band, no glow, no frame */
+.ticker .wk{background:transparent;box-shadow:none;border:0;height:auto;padding:0 4px 0 12px}
+.ticker .track{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18px);mask-image:linear-gradient(90deg,transparent 0,#000 18px)}
+/* data tabs: darker and bolder */
+.dtabs a{color:var(--ink);font-weight:500}.dtabs a.on{font-weight:700}
+/* method: limits as clean cards, figures centred in their card, section number in the title */
+.trust .lim{background:var(--card);border:1px solid var(--rule);border-left:4px solid var(--normal);border-top:1px solid var(--rule);padding:10px 14px;margin-bottom:8px;gap:2px}
+.trust .lim.g{border-left-color:var(--down)}.trust .lim.r{border-left-color:var(--below)}
+.sl-fig{display:flex;flex-direction:column;justify-content:center}
+.sl-n{font:500 .8em/1 var(--mono);color:var(--sea-text);margin-right:6px}
+.site-foot h3{margin-bottom:6px}.site-foot .fupd{margin:0 0 6px;font-weight:600;color:var(--t-ink)}
