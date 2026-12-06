@@ -329,5 +329,5 @@ def traffic_live(lang: str, data_dir: Path) -> list[dict]:
                     if not share else {"up": _L(lang, "More via the Cape", "Plus par le Cap"), "down": _L(lang, "Less via the Cape", "Moins par le Cap"), "stable": _L(lang, "Steady", "Stable")}[k],
                     "p": _pct(lang, 100 * p[k], 0), "pd": round(100 * p["down"]), "ps": round(100 * p["stable"]), "pu": round(100 * p["up"]),
                     "now": (_n(lang, lvl, 0) + " %") if share else (_n(lang, lvl, 1) + _L(lang, " ships/d", " nav./j")),
-                    "weak": float(r["skill_pct"]) < 5, "hz": r["target"] == "hormuz", "target_week": _d(lang, dt.date.fromisoformat(r["target_week"]))})
+                    "weak": float(r["skill_pct"]) < 5, "hz": r["target"] == "hormuz", "lvl": _n(lang, lvl, 0 if lvl >= 10 else 1), "few": lvl < 2, "norm": _n(lang, float(r["normal"]), 0), "target_week": _d(lang, dt.date.fromisoformat(r["target_week"]))})
     return out
