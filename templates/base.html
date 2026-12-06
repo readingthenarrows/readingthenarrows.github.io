@@ -33,7 +33,7 @@
 <link rel="stylesheet" href="/assets/narrows.css?v={{ v }}">
 <script>try{var nt=localStorage.getItem("narrows-theme");if(nt)document.documentElement.dataset.theme=nt}catch(e){}</script>
 </head>
-<body>
+<body data-page="{{ page }}">
 <a class="skip" href="#main">{{ t.skip }}</a>
 
 <div class="ticker" role="region" aria-label="{{ L('Market ticker', 'Bandeau des marchés') }}">
@@ -98,6 +98,8 @@
 </footer>
 <script src="/assets/ticker.js?v={{ v }}" defer></script>
 <script src="/assets/theme.js?v={{ v }}" defer></script>
+<script type="application/json" id="gtips" data-up="{{ up }}" data-more="{{ L('See the note', 'Voir la fiche') }}">{{ gtips | safe }}</script>
+<script src="/assets/gtips.js?v={{ v }}" defer></script>
 {% block scripts %}{% endblock %}
 </body>
 </html>

@@ -18,7 +18,7 @@ from pathlib import Path
 
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from outlook import current_bets, forecast_slots, live_forecasts, monthly_bars, perf_periods, score_history  # noqa: E402
+from outlook import traffic_live, current_bets, forecast_slots, live_forecasts, monthly_bars, perf_periods, score_history  # noqa: E402
 from xlsx_export import export as xlsx_export  # noqa: E402
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
@@ -284,9 +284,76 @@ def alert_view(d: dict, rows: list[dict], lang: str) -> list[dict]:
                     "corridor": t["corridors"][ck] if ck else L_(lang, "All routes", "Toutes les routes"),
                     "level": s["level"], "level_txt": t["level"][s["level"]], "level_short": t["level_short"][s["level"]],
                     "since": (lambda dd: f"{t['months'][dd.month - 1]} {dd.year}" if dd else "\u2014")(streak_start(rows, k)),
-                    "sev": (SEVERITY[s["level"]], abs(s["gap_pct"]))})
+                    "sev": (SEVERITY[s["level"]], abs(s["gap_pct"])),
+                    "w_now": round(100 * s["n_total"] / max(s["n_total"], s["normal"]), 1), "w_norm": round(100 * s["normal"] / max(s["n_total"], s["normal"]), 1)})
     return sorted(out, key=lambda a: a["sev"], reverse=True)
 
+
+GTERMS = {"wci": (["WCI"], ["WCI"]), "spot-rate": (["spot"], ["spot"]), "normal-week": (["normal week"], ["semaine normale"]),
+          "rps": (["RPS"], ["RPS"]), "cape-share": (["Cape share"], ["part du Cap"]), "ec-futures": (["EC futures"], ["contrat EC"]),
+          "prediction-market": (["prediction market"], ["marché de prédiction"]), "feu": (["40-foot"], ["40 pieds"])}
+
+
+def gtips(gl: list[dict], lang: str, up: str) -> str:
+    by = {g["id"]: g for g in gl if g["status"] == "live"}
+    out = []
+    for gid, (en, fr) in GTERMS.items():
+        g = by.get(gid)
+        if not g:
+            continue
+        lv = g.get("live") or {}
+        out.append({"t": (fr if lang == "fr" else en)[0], "n": g["name"], "s": g.get("short", ""), "v": lv.get("value", ""), "c": lv.get("chg", ""), "u": g["url"]})
+    return json.dumps(out, ensure_ascii=False).replace("</", "<\\/")
+
+
+def buyer_view(d: dict, lang: str, data_dir: Path) -> dict:
+    """Three short lines for a buyer (price, risk, lead time), computed from this week's data. A reading, not advice."""
+    import csv as _csv
+    f = data_dir / "data" / "model" / "forecasts_week.csv"
+    fc = {}
+    if f.exists():
+        with f.open(encoding="utf-8") as fh:
+            for r in _csv.DictReader(fh):
+                fc[(r["target"], int(r["h"]))] = r
+    out = []
+    r1 = fc.get(("shanghai_rotterdam", 1))
+    v = d["drewry"].get("shanghai_rotterdam")
+    chg = fmt_pct(100 * (v[0] / v[1] - 1), lang, 1) if v else ""
+    if r1:
+        pu, pd_ = float(r1["p_up"]), float(r1["p_down"])
+        if pu >= .5:
+            out.append({"k": "price", "icon": "▲", "cls": "up", "h": L_(lang, "Book early rather than wait", "Réserver tôt plutôt qu’attendre"),
+                        "t": L_(lang, f"Freight to Rotterdam {chg} this week; a rise is likely ({fmt_pct(100 * pu, lang, 0).lstrip('+')}).", f"Fret vers Rotterdam {chg} cette semaine ; hausse probable ({fmt_pct(100 * pu, lang, 0).lstrip('+')}).")})
+        elif pd_ >= .5:
+            out.append({"k": "price", "icon": "▼", "cls": "down", "h": L_(lang, "Waiting may pay", "Attendre peut payer"),
+                        "t": L_(lang, f"A fall is likely ({fmt_pct(100 * pd_, lang, 0).lstrip('+')}).", f"Baisse probable ({fmt_pct(100 * pd_, lang, 0).lstrip('+')}).")})
+        else:
+            out.append({"k": "price", "icon": "=", "cls": "flat", "h": L_(lang, "No rush", "Pas d’urgence"), "t": L_(lang, "No clear direction this week.", "Pas de direction nette cette semaine.")})
+    bab = d["straits"].get("bab_el_mandeb")
+    if bab and bab["gap_pct"] < -25:
+        out.append({"k": "risk", "icon": "!", "cls": "risk", "h": L_(lang, "Keep a Cape option", "Garder une option par le Cap"),
+                    "t": L_(lang, f"Bab el-Mandeb is still {fmt_pct(bab['gap_pct'], lang, 0)} below normal.", f"Bab el-Mandeb reste à {fmt_pct(bab['gap_pct'], lang, 0)} de la normale.")})
+    else:
+        out.append({"k": "risk", "icon": "●", "cls": "flat", "h": L_(lang, "Red Sea risk contained", "Risque mer Rouge contenu"), "t": L_(lang, "Traffic close to normal at Bab el-Mandeb.", "Trafic proche de la normale à Bab el-Mandeb.")})
+    c, su = d["straits"].get("cape"), d["straits"].get("suez")
+    share = 100 * c["n_total"] / (c["n_total"] + su["n_total"]) if c and su else None
+    if share and share > 55:
+        out.append({"k": "lead", "icon": "⏱", "cls": "ink", "h": L_(lang, "Plan about a week of margin", "Prévoir environ une semaine de marge"),
+                    "t": L_(lang, f"{fmt_num(share, lang, 0)} % of ships still go round the Cape (about 8 days longer).", f"{fmt_num(share, lang, 0)} % des navires passent encore par le Cap (environ 8 jours de plus).")})
+    else:
+        out.append({"k": "lead", "icon": "⏱", "cls": "ink", "h": L_(lang, "Lead times close to normal", "Délais proches de la normale"), "t": L_(lang, "Most ships use Suez again.", "La plupart des navires repassent par Suez.")})
+    wk = None
+    if r1:
+        pu = float(r1["p_up"])
+        k = max(("p_up", "p_stable", "p_down"), key=lambda c_: float(r1[c_]))
+        n10 = round(10 * float(r1[k]))
+        word = {"p_up": L_(lang, "rise", "monterait"), "p_down": L_(lang, "fall", "baisserait"), "p_stable": L_(lang, "hold steady", "resterait stable")}[k]
+        wk = {"n": n10, "cls": {"p_up": "up", "p_down": "down", "p_stable": "flat"}[k],
+              "txt": L_(lang, f"Out of 10 weeks like this one, freight from Shanghai to Rotterdam would {word} {n10} times.",
+                        f"Sur 10 semaines comme celle-ci, le fret Shanghai – Rotterdam {word} {n10} fois."),
+              "sub": L_(lang, f"Forecast for the week of {fmt_date(dt.date.fromisoformat(r1['target_week']), lang)} · today {_money(v[0], lang) if v else ''} per container",
+                        f"Prévision pour la semaine du {fmt_date(dt.date.fromisoformat(r1['target_week']), lang)} · aujourd’hui {_money(v[0], lang) if v else ''} le conteneur")}
+    return {"rows": out, "week": wk}
 
 
 def history(rows: list[dict], key: str, n: int = 26) -> list[dict]:
@@ -467,7 +534,7 @@ def mini_chart(hist: list[dict], state: str, lang: str) -> str:
     Y = lambda v: top + (H - top - bot) * (1 - min(200.0, max(0.0, v)) / 200)
     X = lambda i: left + (W - left - right) * i / (len(hist) - 1)
     vals = [100 * q["v"] / q["nl"] if q["nl"] else 100 for q in hist]
-    col = {"below": "#C62828", "above": "#1565C0", "normal": "#737D8C"}[state]
+    col = {"below": "#C62828", "above": "#1F4E8C", "normal": "#737D8C"}[state]
     line = " ".join(f"{'M' if i == 0 else 'L'}{X(i):.1f},{Y(v):.1f}" for i, v in enumerate(vals))
     area = line + f" L{X(len(vals) - 1):.1f},{Y(100):.1f} L{X(0):.1f},{Y(100):.1f} Z"
     last = vals[-1]
@@ -658,12 +725,15 @@ def build(data_dir: Path, out: Path, today: dt.date | None = None, private: Path
         ctx["notes"] = notes
         gl = glossary_view(lang, dpd, d)
         ctx["glossary"] = gl
+        ctx["gtips"] = gtips(gl, lang, "")
         ctx["site"] = json.loads((ROOT / "data" / "site.json").read_text(encoding="utf-8")) if (ROOT / "data" / "site.json").exists() else {}
         ctx["xlsx"] = xinfo
         ctx["ol"] = {"slots": forecast_slots(lang, data_dir, d["straits"], d["drewry"]),
                      "bets": current_bets(lang, data_dir, d["straits"]),
                      "hist": score_history(lang, data_dir), "perf": perf_periods(lang, data_dir),
-                     "bars": monthly_bars(lang, data_dir), "live": live_forecasts(lang, data_dir, d["drewry"])}
+                     "bars": monthly_bars(lang, data_dir), "live": live_forecasts(lang, data_dir, d["drewry"]), "traffic": traffic_live(lang, data_dir)}
+        ctx["buyer"] = buyer_view(d, lang, data_dir)
+        ctx["transit"] = {"suez": 27, "cape": 35, "extra": 8}
         ctx["gtypes"] = [(k, v[1 if lang == "fr" else 0]) for k, v in GTYPES.items()]
         for key, fname, tpl in PAGES:
             html = env.get_template(tpl).render(page=key, file=fname, **ctx)

@@ -8,7 +8,7 @@ from openpyxl import Workbook
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.utils import get_column_letter
 
-INK, STONE, CARD, RULE, RED, BLUE = "16233A", "F1ECE3", "FAF8F4", "DCD5C8", "C62828", "1565C0"
+INK, STONE, CARD, RULE, RED, BLUE = "16233A", "F1ECE3", "FAF8F4", "DCD5C8", "C62828", "1F4E8C"
 COLS = ["suez", "bab_el_mandeb", "hormuz", "cape", "malacca", "gibraltar"]
 NAMES = {"en": {"suez": "Suez", "bab_el_mandeb": "Bab el-Mandeb", "hormuz": "Hormuz", "cape": "Cape of Good Hope", "malacca": "Malacca", "gibraltar": "Gibraltar"},
          "fr": {"suez": "Suez", "bab_el_mandeb": "Bab el-Mandeb", "hormuz": "Ormuz", "cape": "Cap de Bonne-Espérance", "malacca": "Malacca", "gibraltar": "Gibraltar"}}

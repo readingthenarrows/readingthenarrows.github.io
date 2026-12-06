@@ -310,3 +310,24 @@ def live_forecasts(lang: str, data_dir: Path, drewry: dict) -> list[dict]:
                     "data_week": _d(lang, wk), "made": _d(lang, mk), "trial": r["status"] == "trial",
                     "now": (((_n(lang, cur[0]) + " $") if lang == "fr" else "$" + _n(lang, cur[0])) if cur else "")})
     return out
+
+
+def traffic_live(lang: str, data_dir: Path) -> list[dict]:
+    """This week's traffic forecasts (trial), from data/model/traffic_week.csv in the Narrows repo."""
+    rows = _csv(data_dir / "data" / "model" / "traffic_week.csv")
+    names = {"suez": "Suez", "bab": "Bab el-Mandeb", "hormuz": _L(lang, "Hormuz", "Ormuz"), "cape_share": _L(lang, "Share via the Cape", "Part du Cap")}
+    order = ["suez", "bab", "cape_share", "hormuz"]
+    out = []
+    for r in sorted(rows, key=lambda r: (int(r["h"]), order.index(r["target"]) if r["target"] in order else 9)):
+        p = {"down": float(r["p_down"]), "stable": float(r["p_stable"]), "up": float(r["p_up"])}
+        k = max(p, key=p.get)
+        share = r["unit"] == "pt"
+        lvl = float(r["level"])
+        out.append({"name": names.get(r["target"], r["target"]), "h": int(r["h"]), "dir": k,
+                    "icon": {"up": "▲", "down": "▼", "stable": "="}[k],
+                    "lab": {"up": _L(lang, "More ships", "Plus de navires"), "down": _L(lang, "Fewer ships", "Moins de navires"), "stable": _L(lang, "Steady", "Stable")}[k]
+                    if not share else {"up": _L(lang, "More via the Cape", "Plus par le Cap"), "down": _L(lang, "Less via the Cape", "Moins par le Cap"), "stable": _L(lang, "Steady", "Stable")}[k],
+                    "p": _pct(lang, 100 * p[k], 0), "pd": round(100 * p["down"]), "ps": round(100 * p["stable"]), "pu": round(100 * p["up"]),
+                    "now": (_n(lang, lvl, 0) + " %") if share else (_n(lang, lvl, 1) + _L(lang, " ships/d", " nav./j")),
+                    "weak": float(r["skill_pct"]) < 5, "hz": r["target"] == "hormuz", "target_week": _d(lang, dt.date.fromisoformat(r["target_week"]))})
+    return out

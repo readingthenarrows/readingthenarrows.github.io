@@ -3,70 +3,73 @@
 {% block body %}
 {{ m.head(L('Outlook', 'Prévisions'), L('Where Asia–Europe freight goes next, every Friday, with the score to prove it.', 'Où va le fret Asie–Europe, chaque vendredi, avec le score pour le prouver.')) }}
 
-{% set pf = ol.perf %}
-<section class="perf" aria-labelledby="perf-h">
-  <div class="perf-h"><h2 id="perf-h">{{ L('Narrows vs “nothing changes”', 'Narrows face à « rien ne change »') }}</h2>
-    <span class="tag">{{ L('Simulated history', 'Historique simulé') }} · {{ L('to', 'au') }} {{ pf.last }}</span></div>
-  <div class="perf-grid">
-    {% for r in pf.rows %}
-    <div class="pcell{% if loop.last %} main{% endif %}"><span class="label">{{ r.lab }}</span><span class="fig {{ r.cls }}">{{ r.gain }}</span>
-      <span class="u">{{ L('less error', 'd’erreur en moins') }}</span><span class="u">{{ r.hit }} {{ L('right directions', 'de bonnes directions') }} · {{ r.n }} {{ L('forecasts', 'prév.') }}</span></div>
-    {% endfor %}
-  </div>
-  <p class="perf-n">{{ L('Gain = how much lower the Narrows RPS error is than a forecaster who always says “nothing changes”. WCI Rotterdam and Genoa, 1 and 4 weeks ahead.', 'Gain = de combien l’erreur RPS de Narrows est plus basse que celle d’un prévisionniste qui dirait toujours « rien ne change ». WCI Rotterdam et Gênes, à 1 et 4 semaines.') }} <a href="#scores">{{ L('Details', 'Détails') }} →</a></p>
+{% if buyer.week %}
+<section class="wk">
+  <b class="wkt">{{ buyer.week.txt | replace(buyer.week.n|string ~ ' fois', '<span class="' ~ buyer.week.cls ~ '">' ~ buyer.week.n ~ ' fois</span>') | replace(buyer.week.n|string ~ ' times', '<span class="' ~ buyer.week.cls ~ '">' ~ buyer.week.n ~ ' times</span>') | safe }}</b>
+  <div class="wks" role="img" aria-label="{{ buyer.week.n }} / 10">{% for i in range(10) %}<svg width="40" height="26" viewBox="0 0 38 24" aria-hidden="true" class="{{ buyer.week.cls if i < buyer.week.n else 'off' }}"><path d="M2 14h34l-5 8H7z"/><rect x="8" y="6" width="9" height="7"/><rect x="19" y="3" width="9" height="10"/></svg>{% endfor %}</div>
+  <span class="wkn">{{ buyer.week.sub }}</span>
 </section>
+{% endif %}
 
-<section class="how3" aria-label="{{ L('How it works', 'Comment ça marche') }}">
-  <div><span class="hn">1</span><b>{{ L('Data known on Thursday', 'Les données du jeudi') }}</b><span>{{ L('Traffic through 6 chokepoints, Drewry WCI, EC futures, Brent.', 'Trafic de 6 détroits, WCI Drewry, contrat EC, Brent.') }}</span></div>
-  <div><span class="hn">2</span><b>{{ L('Three models, averaged', 'Trois modèles, moyennés') }}</b><span>{{ L('Logistic regression, boosting, random forest; trained on 3 years of weeks.', 'Régression logistique, boosting, forêt aléatoire ; entraînés sur 3 ans de semaines.') }}</span></div>
-  <div><span class="hn">3</span><b>{{ L('Locked, then scored', 'Verrouillé, puis noté') }}</b><span>{{ L('Locked Thursday 18:00 UTC, published Friday, never deleted.', 'Verrouillé jeudi 18 h UTC, publié vendredi, jamais effacé.') }}</span></div>
-  <a class="how-more" href="method.html">{{ L('Full method', 'Méthode complète') }} →</a>
+{% set pf = ol.perf %}
+<section class="perf2" aria-labelledby="perf-h">
+  <div class="p2h"><h2 id="perf-h">{{ L('Less error than “nothing changes”', 'Erreur en moins que « rien ne change »') }}</h2><span>{{ L('Simulated history to', 'Historique simulé au') }} {{ pf.last }}</span></div>
+  <div class="p2g">{% for r in pf.rows %}<div><span class="p2l">{{ r.lab }}</span><b class="{{ r.cls }}">{{ r.gain }}</b><span class="p2u">{{ r.hit }} {{ L('right directions', 'bonnes directions') }} · {{ r.n }} {{ L('forecasts', 'prév.') }}</span></div>{% endfor %}</div>
 </section>
 
 <section class="sec" id="week">
-  <div class="sec-h"><h2>{{ L('This week’s forecasts', 'Les prévisions de la semaine') }}</h2>
+  <div class="sec-h"><h2>{{ L('This week’s freight forecasts', 'Les prévisions de fret de la semaine') }}</h2>
     {% if ol.live %}<span class="tag trial">{{ L('Trial', 'Essai') }} · {{ L('Thursday data,', 'données du jeudi') }} {{ ol.live[0].data_week }}</span>{% endif %}</div>
-  <div class="fc-grid">
+  <div class="frows card">
+    <div class="frh"><span>{{ L('Route', 'Route') }}</span><span>{{ L('Horizon', 'Horizon') }}</span><span>{{ L('Verdict', 'Verdict') }}</span><span>{{ L('Probabilities', 'Probabilités') }}</span></div>
     {% for f in ol.live %}
-    <article class="fc {{ f.dir }}">
-      <header><span class="label">{{ L('Drewry WCI', 'WCI Drewry') }}</span><b>{{ f.name }}</b><span class="label">{{ L('in 1 week', 'dans 1 semaine') if f.h == 1 else L('in 4 weeks', 'dans 4 semaines') }} · {{ f.target_week }}</span></header>
-      <div class="fc-main"><span class="fc-ic">{{ f.icon }}</span><span class="nb3 l"><span class="fig">{{ f.p }}</span><span class="d">{{ f.lab }} · {{ f.word }}</span></span></div>
-      <div class="pbar" role="img" aria-label="▼ {{ f.pd_t }} · = {{ f.ps_t }} · ▲ {{ f.pu_t }}"><i class="dn" style="width:{{ f.pd }}%"></i><i class="st" style="width:{{ f.ps }}%"></i><i class="up" style="width:{{ f.pu }}%"></i></div>
-      <div class="pleg"><span>▼ {{ f.pd_t }}</span><span>= {{ f.ps_t }}</span><span>▲ {{ f.pu_t }}</span></div>
-      <dl class="idc"><dt>{{ L('Now', 'Actuel') }}</dt><dd class="num">{{ f.now }}</dd>
-        <dt>{{ L('8 in 10 between', '8 sur 10 entre') }}</dt><dd class="num">{{ f.lo }} {{ L('and', 'et') }} {{ f.hi }}</dd>
-        <dt>{{ L('Stable means', 'Stable =') }}</dt><dd class="num">± {{ f.band }}</dd></dl>
-    </article>
+    <div class="fr">
+      <span class="fr1"><b>{{ f.name }}</b><span>{{ L('today', 'aujourd’hui') }} {{ f.now }}</span></span>
+      <span class="fr2"><b>{{ L('1 week', '1 semaine') if f.h == 1 else L('4 weeks', '4 semaines') }}</b><span>{{ L('to', 'au') }} {{ f.target_week }}</span></span>
+      <b class="fr3 {{ f.dir }}">{{ f.icon }} {{ f.lab }} {{ f.p }}</b>
+      <span class="fr4">
+        <span class="pb"><i class="dn" style="width:{{ f.pd }}%">{% if f.pd >= 14 %}▼ {{ f.pd_t }}{% endif %}</i><i class="st" style="width:{{ f.ps }}%">{% if f.ps >= 14 %}= {{ f.ps_t }}{% endif %}</i><i class="up" style="width:{{ f.pu }}%">{% if f.pu >= 14 %}▲ {{ f.pu_t }}{% endif %}</i></span>
+        <span class="frg">{{ L('8 times in 10:', '8 fois sur 10 :') }} <b>{{ f.lo }} {{ L('to', 'à') }} {{ f.hi }}</b>{% if f.h == 4 %} · {{ L('wider: four weeks leave time for one piece of news to change everything', 'plus large : 4 semaines laissent le temps à une nouvelle de tout changer') }}{% endif %}</span>
+      </span>
+    </div>
     {% endfor %}
   </div>
-  <div class="fc-traffic">
-    <span class="label">{{ L('Traffic forecasts', 'Prévisions de trafic') }}</span>
-    <div class="ftl">{% for s in ol.slots if s.kind == 'traffic' and s.h == 1 %}<span><b>{{ s.name }}</b><span class="num">{{ s.current }}</span></span>{% endfor %}</div>
-    <span class="tag">{{ L('From 1 January 2027', 'Dès le 1er janvier 2027') }}</span>
-  </div>
-  {% if ol.live and ol.live[0].trial %}<p class="label src">{{ L('Trial run computed on', 'Essai calculé le') }} {{ ol.live[0].made }} {{ L('with the data known on Thursday. Official, locked forecasts start on Friday 1 January 2027.', 'avec les données connues le jeudi. Les prévisions officielles et verrouillées commencent le vendredi 1er janvier 2027.') }}</p>{% endif %}
 </section>
+
+{% if ol.traffic %}
+<section class="sec" id="traffic">
+  <div class="sec-h"><h2>{{ L('Traffic forecasts', 'Les prévisions de trafic') }}</h2><span class="tag trial">{{ L('Trial', 'Essai') }}</span></div>
+  <div class="frows card">
+    <div class="frh"><span>{{ L('Chokepoint', 'Détroit') }}</span><span>{{ L('Horizon', 'Horizon') }}</span><span>{{ L('Verdict', 'Verdict') }}</span><span>{{ L('Probabilities', 'Probabilités') }}</span></div>
+    {% for f in ol.traffic %}
+    <div class="fr{% if f.weak %} weak{% endif %}">
+      <span class="fr1"><b>{{ f.name }}</b><span>{{ L('last week', 'semaine passée') }} {{ f.now }}</span></span>
+      <span class="fr2"><b>{{ L('1 week', '1 semaine') if f.h == 1 else L('4 weeks', '4 semaines') }}</b><span>{{ L('to', 'au') }} {{ f.target_week }}</span></span>
+      <b class="fr3 t{{ f.dir }}">{{ f.icon }} {{ f.lab }} {{ f.p }}</b>
+      <span class="fr4"><span class="pb"><i class="dn" style="width:{{ f.pd }}%">{% if f.pd >= 14 %}▼ {{ f.pd }} %{% endif %}</i><i class="st" style="width:{{ f.ps }}%">{% if f.ps >= 14 %}= {{ f.ps }} %{% endif %}</i><i class="up t" style="width:{{ f.pu }}%">{% if f.pu >= 14 %}▲ {{ f.pu }} %{% endif %}</i></span>
+        {% if f.weak and f.hz %}<span class="frg weakn">{{ L('Low reliability: the model barely beats the reference here, and Hormuz traffic is far outside anything it has seen.', 'Fiabilité faible : ici le modèle fait à peine mieux que la référence, et le trafic d’Ormuz est très loin de tout ce qu’il a connu.') }}</span>{% elif f.weak %}<span class="frg weakn">{{ L('Low reliability at this horizon: the model barely beats the reference.', 'Fiabilité faible à cet horizon : le modèle fait à peine mieux que la référence.') }}</span>{% endif %}</span>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
 
 <section class="sec" id="bets">
   <div class="sec-h"><h2>{{ L('The market’s bets', 'Les paris du moment') }}</h2>{% if ol.bets.taken %}<span class="label">{{ ol.bets.taken }}</span>{% endif %}</div>
-  <div class="bexpl"><b>{{ L('What is a prediction market?', 'Un marché de prédiction, c’est quoi ?') }}</b>
-    <span>{{ L('On Kalshi (regulated in the US) and Polymarket, people bet real money on questions such as “more than 300 ships through Suez this week?”. The price of a bet reads as a probability: the crowd’s forecast, which Narrows has to beat.', 'Sur Kalshi (régulé aux États-Unis) et Polymarket, on parie de l’argent sur des questions comme « plus de 300 navires à Suez cette semaine ? ». Le prix d’un pari se lit comme une probabilité : la prévision de la foule, que Narrows doit battre.') }}</span></div>
-  <div class="duel-grid">
-    {% for b in ol.bets.cards %}
-    <article class="duel">
-      <header><b>{{ L('How many ships through', 'Combien de navires à') }} {{ b.name }} ?</b><span class="label">{{ b.period }}</span></header>
-      <div class="dv">
-        <div class="side mk"><span class="label">{{ L('The market says', 'Le marché dit') }}</span><span class="fig">{{ b.mid }}</span><span class="u">{{ L('ships in the week', 'navires dans la semaine') }}</span></div>
-        <span class="vs">VS</span>
-        <div class="side nw"><span class="label">Narrows</span><span class="fig soon">?</span><span class="u">{{ L('from 1 Jan', 'dès le 1er janv.') }}</span></div>
-      </div>
-      {% if b.lo and b.hi %}<div class="rng"><span class="label">{{ L('8 chances in 10', '8 chances sur 10') }}</span><span class="num">{{ b.lo }} – {{ b.hi }}</span></div>{% endif %}
-      <div class="ctx"><span>{{ L('Last week', 'Semaine dernière') }} <b class="num">{{ b.last }}</b></span><span>{{ L('Normal', 'Normale') }} <b class="num">{{ b.normal }}</b></span><span class="label">{{ b.venue }}</span></div>
-    </article>
-    {% endfor %}
+  {% set b0 = ol.bets.cards[0] if ol.bets.cards else None %}
+  {% if b0 %}
+  <div class="bet1 card">
+    <div class="b1q"><b>{{ L('How many ships will pass', 'Combien de navires passeront') }} {{ b0.name }} {{ L('from', 'du') }} {{ b0.period }} ?</b><span>{{ L('Narrows enters the game on 1 January: we will publish who was right.', 'Narrows entre dans le jeu le 1er janvier : on publiera qui avait raison.') }}</span></div>
+    <div class="b1n"><div><span>{{ L('The bettors', 'Les parieurs') }}</span><b>{{ b0.mid }}</b></div><div class="nw"><span>Narrows</span><b class="soon">{{ L('from 1 Jan', 'dès le 1er janv.') }}</b></div><div><span>{{ L('Usually', 'D’habitude') }}</span><b>{{ b0.normal }}</b></div></div>
   </div>
-  {% if ol.bets.extra %}<div class="bextra"><span class="label">{{ ol.bets.extra.venue }}</span><span>{{ ol.bets.extra.q }}</span><span class="nb3"><span class="fig">{{ ol.bets.extra.p }}</span><span class="u">{{ L('chance', 'de chances') }}</span></span></div>{% endif %}
-  <p class="label src">{{ L('Odds shown for information only. Narrows takes no bet and links to no betting platform.', 'Cotes affichées à titre d’information. Narrows ne parie pas et ne renvoie vers aucune plateforme de paris.') }}</p>
+  {% if ol.bets.cards|length > 1 %}
+  <div class="bet2 card">
+    <div class="b2r b2h"><b>{{ L('Other bets (ships in the week)', 'Les autres paris (navires dans la semaine)') }}</b><span>{{ L('Bettors', 'Parieurs') }}</span><span>{{ L('Usually', 'D’habitude') }}</span></div>
+    {% for b in ol.bets.cards[1:] %}<div class="b2r"><span>{{ b.name }} · {{ b.period }}</span><b>{{ b.mid }}</b><span>{{ b.normal }}</span></div>{% endfor %}
+  </div>{% endif %}
+  {% endif %}
+  <p class="bexp">{{ L('On Kalshi (regulated in the US) and Polymarket, people bet money on questions like these; the price of a bet reads as a probability.', 'Sur Kalshi (régulé aux États-Unis) et Polymarket, on parie de l’argent sur ce type de question ; le prix d’un pari se lit comme une probabilité.') }}
+    {{ L('Odds shown for information only. Narrows takes no bet and links to no betting platform.', 'Cotes affichées à titre d’information. Narrows ne parie pas et ne renvoie vers aucune plateforme de paris.') }}</p>
 </section>
 
 <section class="sec" id="scores">

@@ -18,7 +18,7 @@
       const g = (n, d) => cs.getPropertyValue('--m-' + n).trim() || d;
       C = { ink: g('ink', '#16233A'), sea: g('sea', '#A8BCCE'), b1: g('b1', '#B3C5D5'), b2: g('b2', '#BFCFDD'), b3: g('b3', '#CCD9E5'), shallow: g('b3', '#CCD9E5'),
             land: g('land', '#F7F4EE'), coast: g('coast', '#8C8576'), border: g('border', '#D6CDBE'), below: g('below', '#C62828'), normal: g('normal', '#737D8C'),
-            above: g('above', '#1565C0'), card: g('card', '#FAF8F4'), rule: g('rule', '#DCD5C8'), sec: g('sec', '#3D5270'), stone: g('stone', '#F1ECE3'), red: g('red', '#C62828') };
+            above: g('above', '#1F4E8C'), card: g('card', '#FAF8F4'), rule: g('rule', '#DCD5C8'), sec: g('sec', '#3D5270'), stone: g('stone', '#F1ECE3'), red: g('red', '#C62828') };
     };
     readC();
     const R = Math.PI / 180, EARTH = 6371;
@@ -410,3 +410,14 @@
     if (D.start) select(D.start);
   }
 }
+
+/* Buyer panel: opens under the button, closes on ×, Escape or a click outside. */
+(function () {
+  const b = document.querySelector('.buybtn'), p = document.getElementById('buy-panel');
+  if (!b || !p) return;
+  const set = (o) => { p.hidden = !o; b.setAttribute('aria-expanded', String(o)); };
+  b.addEventListener('click', (e) => { e.stopPropagation(); set(p.hidden); });
+  p.querySelector('.bpx').addEventListener('click', () => set(false));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
+  document.addEventListener('click', (e) => { if (!p.hidden && !p.contains(e.target) && e.target !== b) set(false); });
+})();
