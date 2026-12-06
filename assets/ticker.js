@@ -7,7 +7,7 @@
     tk.classList.add('js');
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     let x = 0, half = 0, speed = 0, dragging = false, lastX = 0, moved = 0, pauseUntil = 0, last = performance.now();
-    const measure = () => { half = run.scrollWidth / 2; speed = half / 110000; };
+    const measure = () => { half = run.scrollWidth / 2; speed = half / 170000; };
     const wrap = () => { if (half > 0) { while (x <= -half) x += half; while (x > 0) x -= half; } };
     const paint = () => { wrap(); run.style.transform = `translateX(${x}px)`; };
     const frame = (now) => {

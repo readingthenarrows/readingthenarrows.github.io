@@ -612,3 +612,7 @@ a.gcard:hover{border-color:var(--ink)}a.gcard:hover b{text-decoration:underline}
 .gtip{position:absolute;z-index:50;background:var(--card);border:1px solid var(--rule);box-shadow:0 8px 22px rgba(10,19,34,.16);display:grid;gap:6px;padding:14px 16px;font-size:14px;line-height:1.45}
 .gtip>b{font-size:16px}.gtip>span{color:var(--sea-text)}.gtip .gv{color:var(--ink);font-family:var(--mono);padding-top:6px;border-top:1px solid var(--rule)}.gtip .gv i{font-style:normal;color:var(--muted);font-size:12px}
 .gtip a{font-weight:600;font-size:13px}
+.dtabs{position:sticky;top:69px;z-index:20;display:flex;gap:26px;overflow-x:auto;background:var(--stone);border-bottom:1px solid var(--rule);padding:0 2px;margin-bottom:18px;scrollbar-width:none}
+.dtabs a{padding:12px 0;font-size:15px;color:var(--sea-text);text-decoration:none;white-space:nowrap;border-bottom:3px solid transparent}
+.dtabs a:hover{color:var(--ink)}.dtabs a.on{color:var(--ink);font-weight:600;border-bottom-color:var(--ink)}
+@media(max-width:980px){.dtabs{top:0}}

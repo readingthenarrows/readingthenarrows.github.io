@@ -2,8 +2,11 @@
 {% block title %}{{ L('Data', 'Données') }}{% endblock %}
 {% block body %}
 <link rel="stylesheet" href="/assets/datapage.css?v={{ v }}">
+<nav class="dtabs" aria-label="{{ L('On this page', 'Sur cette page') }}">
+  {% for id, en, fr in [('indices','Freight','Le fret'),('straits','Traffic','Le trafic'),('drivers','What moves freight','Les liens'),('compare','Compare','Comparer'),('history','History','Historique'),('download','Download','Télécharger')] %}<a href="#{{ id }}">{{ L(en, fr) }}</a>{% endfor %}
+</nav>
 {{ data_body | safe }}
-<div class="dl"><div class="dlbox">
+<div class="dl" id="download"><div class="dlbox">
   <div class="dlt"><span class="label">{{ L('Download', 'Télécharger') }}</span><b>{{ L('Chokepoint traffic, Excel file', 'Trafic des détroits, fichier Excel') }}</b>
     <ul class="dlmeta">
       <li><span class="label">{{ L('Contains', 'Contient') }}</span>{{ L('6 chokepoints · ships per day and gap to 2019, every week', '6 détroits · navires par jour et écart à 2019, chaque semaine') }}</li>
@@ -18,5 +21,7 @@
 <script src="/assets/d3.v7.9.0.min.js?v={{ v }}"></script>
 <script src="/assets/datadash.js?v={{ v }}"></script>
 <script src="/assets/datapage.js?v={{ v }}"></script>
-<script>window.__narrowsStart();</script>
+<script>window.__narrowsStart();
+(function(){const L=[...document.querySelectorAll('.dtabs a')],S=L.map(a=>document.getElementById(a.hash.slice(1))).filter(Boolean);
+if(!('IntersectionObserver' in window))return;const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){L.forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id));}})},{rootMargin:'-30% 0px -60% 0px'});S.forEach(s=>io.observe(s));})();</script>
 {% endblock %}

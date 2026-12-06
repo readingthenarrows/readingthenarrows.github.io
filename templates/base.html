@@ -36,14 +36,14 @@
 <body data-page="{{ page }}">
 <a class="skip" href="#main">{{ t.skip }}</a>
 
-<div class="ticker" role="region" aria-label="{{ L('Market ticker', 'Bandeau des marchés') }}">
+{% if page in ("outlook", "data") %}<div class="ticker" role="region" aria-label="{{ L('Market ticker', 'Bandeau des marchés') }}">
   <span class="wk"><i aria-hidden="true"></i>{{ ticker_week }}</span>
   <div class="track"><div class="run">
     {% for pass in [1, 2] %}
     {% for it in ticker %}<span class="it"{% if pass == 2 %} aria-hidden="true"{% endif %}><span class="k">{{ it.k }}</span><span class="v">{{ it.v }}</span><span class="{{ it.cls }}">{{ it.c }}</span></span>{% endfor %}
     {% endfor %}
   </div></div>
-</div>
+</div>{% endif %}
 
 <header class="site-head">
   <div class="wrap hbar">
