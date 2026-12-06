@@ -7,8 +7,8 @@
   <p class="lede">{{ L('When a chokepoint closes, ships take detours and shipping costs more a few weeks later. Narrows counts ships through six chokepoints every day to see it coming.', 'Quand un détroit se bloque, les navires font des détours et le transport coûte plus cher quelques semaines plus tard. Narrows compte chaque jour les navires de six détroits pour le voir venir.') }}</p>
   <ol class="steps">
     <li><span class="si"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5z" fill="currentColor"/></svg></span><span><b>{{ L('We count the ships', 'On compte les navires') }}</b><span>{{ L('In six chokepoints, every day, against a normal week.', 'Dans six détroits, chaque jour, face à une semaine normale.') }}</span></span></li>
-    <li><span class="si"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z M3 7.5 12 12l9-4.5 M12 12v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><span><b>{{ L('We forecast freight', 'On prévoit le fret') }}</b><span>{{ L('Up, steady or down for an Asia–Europe container, 1 and 4 weeks ahead.', 'Hausse, stable ou baisse d’un conteneur Asie–Europe, à 1 et 4 semaines.') }}</span></span></li>
-    <li><span class="si g"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 14 10 22 12 14 14 12 22 10 14 2 12 10 10z" fill="currentColor"/></svg></span><span><b>{{ L('We score ourselves in public', 'On se note en public') }}</b><span>{{ L('Each forecast is locked on Thursday, then scored. Nothing is deleted.', 'Chaque prévision est verrouillée le jeudi, puis notée. Rien n’est effacé.') }}</span></span></li>
+    <li><span class="si"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z M3 7.5 12 12l9-4.5 M12 12v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><span><b>{{ L('We forecast freight', 'On prévoit le fret') }}</b><span>{{ L('Up, steady or down for a container, 1 and 4 weeks ahead.', 'Hausse, stable ou baisse du conteneur, à 1 et 4 semaines.') }}</span></span></li>
+    <li><span class="si g"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 14 10 22 12 14 14 12 22 10 14 2 12 10 10z" fill="currentColor"/></svg></span><span><b>{{ L('We score ourselves in public', 'On se note en public') }}</b><span>{{ L('Locked on Thursday, scored later. Nothing is deleted.', 'Verrouillée le jeudi, notée ensuite. Rien n’est effacé.') }}</span></span></li>
   </ol>
 </div>
 <div class="split mapsplit">
@@ -33,11 +33,11 @@
         <div class="lg"><span class="lgt">{{ L('Chokepoints', 'Détroits') }}</span>
           <span><i class="dia below"></i>{{ L('below normal', 'sous la normale') }}</span><span><i class="dia normal"></i>{{ L('normal', 'normal') }}</span><span><i class="dia above"></i>{{ L('above normal', 'au-dessus') }}</span></div>
         <div class="lg"><span class="lgt">{{ L('Routes', 'Routes') }}</span>
-          <span><i class="rl below"></i>{{ L('fewer ships than normal', 'moins de navires que la normale') }}</span><span><i class="rl above"></i>{{ L('more ships', 'plus de navires') }}</span></div>
+          <span><i class="rl below"></i>{{ L('fewer ships', 'moins de navires') }}</span><span><i class="rl above"></i>{{ L('more ships', 'plus de navires') }}</span></div>
         <div class="lg"><span class="lgt">{{ L('Ships', 'Navires') }}</span>
-          <span><svg width="16" height="8" viewBox="0 0 16 8" aria-hidden="true"><path d="M15 4 L11 1 L1 1 L1 7 L11 7 Z" fill="#16233A"/><path d="M15 4 L11 1 L11 7 Z" fill="#C62828"/></svg>{{ L('1 symbol ≈ 25 ships heading for Europe', '1 symbole ≈ 25 navires en route vers l’Europe') }}</span></div>
+          <span><svg width="16" height="8" viewBox="0 0 16 8" aria-hidden="true"><path d="M15 4 L11 1 L1 1 L1 7 L11 7 Z" fill="#16233A"/><path d="M15 4 L11 1 L11 7 Z" fill="#C62828"/></svg>{{ L('1 symbol ≈ 25 ships to Europe', '1 symbole ≈ 25 navires vers l’Europe') }}</span></div>
         <div class="lg"><span class="lgt">{{ L('News', 'Actualité') }}</span>
-          <span><svg width="14" height="14" viewBox="14 14 172 172" aria-hidden="true"><path d="M182 100 L115 115 L100 100 L115 85 Z M100 182 L85 115 L100 100 L115 115 Z M18 100 L85 85 L100 100 L85 115 Z" fill="#16233A"/><path d="M100 18 L115 85 L100 100 L85 85 Z" fill="#C62828"/></svg>{{ L('news note: click to open', 'fiche news : cliquer pour l’ouvrir') }}</span></div>
+          <span><svg width="14" height="14" viewBox="14 14 172 172" aria-hidden="true"><path d="M182 100 L115 115 L100 100 L115 85 Z M100 182 L85 115 L100 100 L115 115 Z M18 100 L85 85 L100 100 L85 115 Z" fill="#16233A"/><path d="M100 18 L115 85 L100 100 L85 85 Z" fill="#C62828"/></svg>{{ L('news note, click to open', 'fiche news, cliquer pour ouvrir') }}</span></div>
       </div>
       <div id="map-detail" class="mapdetail" aria-live="polite" hidden></div>
     </div>
@@ -60,7 +60,7 @@
     </section>
 
     <section class="delay">
-      <div class="dlh"><h2>{{ L('The detour around Africa', 'Le détour par l’Afrique') }}</h2>
+      <div class="dlh"><h2>{{ L('The great detour', 'Le grand détournement') }}</h2>
         <p>{{ L('When the Red Sea is too risky, ships avoid the Suez Canal and sail around Africa by the Cape of Good Hope. The voyage gets longer:', 'Quand la mer Rouge est trop risquée, les navires évitent le canal de Suez et contournent l’Afrique par le cap de Bonne-Espérance. Le trajet s’allonge :') }}</p></div>
       {% for r in transit.routes %}
       <div class="drow">

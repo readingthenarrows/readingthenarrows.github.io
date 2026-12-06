@@ -28,7 +28,7 @@
 
 <section class="sec" id="week">
   <div class="sec-h"><h2>{{ L('This week’s freight forecasts', 'Les prévisions de fret de la semaine') }}</h2>
-    {% if ol.live %}<span class="tag trial">{{ L('Trial', 'Essai') }} · {{ L('Thursday data,', 'données du jeudi') }} {{ ol.live[0].data_week }}</span>{% endif %}</div>
+    {% if ol.live %}<span class="label">{{ L('Thursday data,', 'Données du jeudi') }} {{ ol.live[0].data_week }}</span>{% endif %}</div>
   <div class="frows card">
     <div class="frh"><span>{{ L('Route', 'Route') }}</span><span>{{ L('Horizon', 'Horizon') }}</span><span>{{ L('Verdict', 'Verdict') }}</span><span>{{ L('Probabilities', 'Probabilités') }}</span></div>
     {% for f in ol.live %}
@@ -47,7 +47,7 @@
 
 {% if ol.traffic %}
 <section class="sec" id="traffic">
-  <div class="sec-h"><h2>{{ L('Traffic forecasts', 'Les prévisions de trafic') }}</h2><span class="tag trial">{{ L('Trial', 'Essai') }}</span></div>
+  <div class="sec-h"><h2>{{ L('Traffic forecasts', 'Les prévisions de trafic') }}</h2></div>
   <div class="frows card">
     <div class="frh"><span>{{ L('Chokepoint', 'Détroit') }}</span><span>{{ L('Horizon', 'Horizon') }}</span><span>{{ L('Verdict', 'Verdict') }}</span><span>{{ L('Probabilities', 'Probabilités') }}</span></div>
     {% for f in ol.traffic %}
@@ -83,7 +83,7 @@
 </section>
 
 <section class="sec" id="scores">
-  <div class="sec-h"><h2>{{ L('Track record, month by month', 'Historique, mois par mois') }}</h2><span class="tag">{{ L('Simulated history', 'Historique simulé') }}</span></div>
+  <div class="sec-h"><h2>{{ L('Track record, month by month', 'Historique, mois par mois') }}</h2><span class="tag">{{ L('Tested on past data', 'Testé sur l’historique') }}</span></div>
   <div class="card">
     <div class="sec-h"><h3>{{ L('Gain over “nothing changes”, WCI routes', 'Gain face à « rien ne change », routes WCI') }}</h3><span class="lg"><i class="sq good"></i>{{ L('Narrows better', 'Narrows meilleur') }} <i class="sq bad"></i>{{ L('Narrows worse', 'Narrows moins bon') }}</span></div>
     {{ ol.bars | safe }}
