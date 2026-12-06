@@ -350,9 +350,9 @@
     const hav = (a, b) => { const p1 = a[1] * R, p2 = b[1] * R, dl = (b[0] - a[0]) * R, dp = p2 - p1; return 2 * EARTH * Math.asin(Math.sqrt(Math.sin(dp / 2) ** 2 + Math.cos(p1) * Math.cos(p2) * Math.sin(dl / 2) ** 2)); };
     const geoLen = (ll) => ll.slice(1).reduce((t, q, i) => t + hav(ll[i], q), 0);
     const flowOf = { trunk: () => ((S.suez?.n || 0) + (S.cape?.n || 0)) / 2, suez: () => (S.suez?.n || 0) / 2, genoa: () => 0.3 * (S.suez?.n || 0) / 2, cape: () => (S.cape?.n || 0) / 2, gulf: () => (S.hormuz?.n || 0) / 2 };
-    const ROUTE_OF = { trunk: null, suez: 'red_sea_suez', genoa: 'red_sea_suez', cape: 'cape', gulf: 'gulf_hormuz' };
-    const LANES = [['trunk', TRUNK], ['suez', SUEZ], ['genoa', GENOA], ['cape', CAPE], ['gulf', GULF]].map(([k, ll]) => {
-      const km = geoLen(ll), n = Math.max(0, Math.round(flowOf[k]() * km / KM_DAY / SHIPS_PER_DOT));
+    const ROUTE_OF = { sec: null, trunk: null, suez: 'red_sea_suez', genoa: 'red_sea_suez', cape: 'cape', gulf: 'gulf_hormuz' };
+    const LANES = [['trunk', TRUNK], ['suez', SUEZ], ['genoa', GENOA], ['cape', CAPE], ['gulf', GULF], ...SEC.map((ll) => ['sec', ll])].map(([k, ll]) => {
+      const km = geoLen(ll), n = k === 'sec' ? 1 : Math.max(0, Math.round(flowOf[k]() * km / KM_DAY / SHIPS_PER_DOT));
       const ships = []; for (let i = 0; i < n; i++) ships.push({ o: (i + 0.6 * Math.sin(i * 12.9898) ** 2) / Math.max(1, n), dir: k === 'gulf' ? -1 : 1 });
       return { k, ll, km, ships, pts: null, cum: null };
     });
