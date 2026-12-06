@@ -7,7 +7,9 @@
     <h1>{{ L('12 words to read freight like a buyer', '12 mots pour lire le fret comme un acheteur') }}</h1>
     <p class="lede">{{ L('Every value Narrows follows: what it is, where it comes from, and why it matters when you buy from Asia.', 'Chaque valeur suivie par Narrows : ce que c’est, d’où ça vient, et pourquoi ça compte quand on achète en Asie.') }}</p></div>
   <div class="gh-path" aria-hidden="true">
-    {% for k, lab in gtypes %}<span class="gp {{ k }}"><svg viewBox="0 0 24 24"><path d="{{ gico[k] }}" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><b>{{ lab }}</b><span class="num">{{ glossary|selectattr('type', 'equalto', k)|list|length }}</span></span>{% if not loop.last %}<i>→</i>{% endif %}{% endfor %}
+    <span class="gpt">{{ L('The trip of a container', 'Le trajet d’un conteneur') }}</span>
+    <span class="gpr">{% for k, lab in gtypes if k != 'concepts' %}<span class="gp {{ k }}"><svg viewBox="0 0 24 24"><path d="{{ gico[k] }}" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><b>{{ lab }}</b><span class="num">{{ glossary|selectattr('type', 'equalto', k)|list|length }}</span></span>{% if not loop.last %}<i class="gl-ln"></i>{% endif %}{% endfor %}</span>
+    {% for k, lab in gtypes if k == 'concepts' %}<span class="gpt">{{ L('And to read the figures', 'Et pour lire les chiffres') }}</span><span class="gpr"><span class="gp {{ k }} tool"><svg viewBox="0 0 24 24"><path d="{{ gico[k] }}" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><b>{{ lab }}</b><span class="num">{{ glossary|selectattr('type', 'equalto', k)|list|length }}</span></span></span>{% endfor %}
   </div>
 </div>
 <div class="gtools">

@@ -360,8 +360,8 @@ def buyer_view(d: dict, lang: str, data_dir: Path) -> dict:
         wk = {"n": n10, "cls": {"p_up": "up", "p_down": "down", "p_stable": "flat"}[k],
               "txt": L_(lang, f"Out of 10 weeks like this one, freight from Shanghai to Rotterdam would {word} {n10} times.",
                         f"Sur 10 semaines comme celle-ci, le fret Shanghai – Rotterdam {word} {n10} fois."),
-              "sub": L_(lang, f"Forecast for the week of {fmt_date(dt.date.fromisoformat(r1['target_week']), lang)} · today {_money(v[0], lang) if v else ''} per container",
-                        f"Prévision pour la semaine du {fmt_date(dt.date.fromisoformat(r1['target_week']), lang)} · aujourd’hui {_money(v[0], lang) if v else ''} le conteneur")}
+              "sub": L_(lang, f"Forecast for the week to {fmt_date(dt.date.fromisoformat(r1['target_week']), lang, False)} · today {_money(v[0], lang) if v else ''} per container",
+                        f"Prévision pour la semaine au {fmt_date(dt.date.fromisoformat(r1['target_week']), lang, False)} · aujourd’hui {_money(v[0], lang) if v else ''} le conteneur")}
     return {"rows": out, "week": wk}
 
 
@@ -563,7 +563,7 @@ def mini_chart(hist: list[dict], state: str, lang: str) -> str:
 
 
 GLOSSARY_FILE = ROOT / "data" / "glossary.json"
-GTYPES = {"traffic": ("Traffic", "Trafic"), "freight": ("Freight", "Fret"), "markets": ("Markets", "Marchés"), "concepts": ("Concepts", "Notions")}
+GTYPES = {"traffic": ("Traffic", "Trafic"), "freight": ("Freight", "Fret"), "markets": ("Markets", "Marchés"), "concepts": ("Toolbox", "Boîte à outils")}
 
 
 def line_chart(rows: list[dict], key: str, lang: str, n: int = 26, unit: str = "$") -> str:
