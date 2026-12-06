@@ -1,0 +1,7 @@
+<div class="buybox">
+  <button type="button" class="buybtn" aria-expanded="false" aria-controls="buy-panel"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 14 10 22 12 14 14 12 22 10 14 2 12 10 10z" fill="currentColor"/></svg><span>{{ L('What would a buyer do this week?', 'Et que ferait un acheteur cette semaine ?') }}</span><i aria-hidden="true">+</i></button>
+  <div id="buy-panel" class="buypanel" hidden>
+    {% for r in buyer.rows %}<div class="bpr"><span class="bpi {{ r.cls }}">{{ r.icon }}</span><span><b>{{ r.h }}</b><span>{{ r.t }}</span></span></div>{% endfor %}
+    <span class="bpn">{{ L('A reading of the data, not advice.', 'Une lecture des données, pas un conseil.') }}</span>
+  </div>
+</div>

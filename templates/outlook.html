@@ -3,6 +3,12 @@
 {% block body %}
 {{ m.head(L('Outlook', 'Prévisions'), L('Where Asia–Europe freight goes next, every Friday, with the score to prove it.', 'Où va le fret Asie–Europe, chaque vendredi, avec le score pour le prouver.')) }}
 
+<section class="omod">
+  <p><b>{{ L('These are the forecasts of the Narrows model, which I built.', 'Ce sont les prévisions du modèle Narrows, que j’ai construit.') }}</b>
+  {{ L('Every Thursday it reads traffic through the six chokepoints and the latest prices, then gives the chance that Asia–Europe freight goes up, holds steady or goes down. Each forecast is locked before the result is known, then scored in public.', 'Chaque jeudi, il lit le trafic des six détroits et les derniers prix, puis donne la probabilité que le fret Asie–Europe monte, reste stable ou baisse. Chaque prévision est verrouillée avant de connaître le résultat, puis notée en public.') }}
+  <a href="method.html">{{ L('How the model works', 'Comment marche le modèle') }} →</a></p>
+</section>
+
 {% if buyer.week %}
 <section class="wk">
   <b class="wkt">{{ buyer.week.txt | replace(buyer.week.n|string ~ ' fois', '<span class="' ~ buyer.week.cls ~ '">' ~ buyer.week.n ~ ' fois</span>') | replace(buyer.week.n|string ~ ' times', '<span class="' ~ buyer.week.cls ~ '">' ~ buyer.week.n ~ ' times</span>') | safe }}</b>
@@ -11,9 +17,12 @@
 </section>
 {% endif %}
 
+{% include "_buyer.html" %}
+
 {% set pf = ol.perf %}
 <section class="perf2" aria-labelledby="perf-h">
-  <div class="p2h"><h2 id="perf-h">{{ L('Less error than “nothing changes”', 'Erreur en moins que « rien ne change »') }}</h2><span>{{ L('Simulated history to', 'Historique simulé au') }} {{ pf.last }}</span></div>
+  <div class="p2h"><h2 id="perf-h">{{ L('How good is the model? Its score, period by period', 'Le modèle est-il bon ? Son score, période par période') }}</h2><span>{{ L('Test on past data, to', 'Test sur les données passées, au') }} {{ pf.last }}</span></div>
+  <p class="p2x">{{ L('Each big figure compares the model with a naive forecast that says “nothing changes”. +31 % means the model makes 31 % less error. Below: how often it found the right direction (up, steady or down), and how many forecasts were tested.', 'Chaque grand chiffre compare le modèle à une prévision naïve qui dit « rien ne change ». +31 % veut dire que le modèle se trompe 31 % de moins. En dessous : combien de fois il a trouvé la bonne direction (hausse, stable ou baisse), et sur combien de prévisions.') }}</p>
   <div class="p2g">{% for r in pf.rows %}<div><span class="p2l">{{ r.lab }}</span><b class="{{ r.cls }}">{{ r.gain }}</b><span class="p2u">{{ r.hit }} {{ L('right directions', 'bonnes directions') }} · {{ r.n }} {{ L('forecasts', 'prév.') }}</span></div>{% endfor %}</div>
 </section>
 
@@ -56,6 +65,7 @@
 
 <section class="sec" id="bets">
   <div class="sec-h"><h2>{{ L('The market’s bets', 'Les paris du moment') }}</h2>{% if ol.bets.taken %}<span class="label">{{ ol.bets.taken }}</span>{% endif %}</div>
+  <p class="p2x bx">{{ L('On betting sites, people bet money on how many ships will pass a chokepoint in a given week. The middle of their bets shows what they expect. From 1 January, Narrows will publish its own figure next to theirs, and we will see who gets closer.', 'Sur des sites de paris, des gens misent de l’argent sur le nombre de navires qui passeront un détroit une semaine donnée. Le milieu de leurs paris montre ce qu’ils attendent. À partir du 1er janvier, Narrows publiera son propre chiffre à côté, et on verra qui tombe le plus juste.') }}</p>
   {% set b0 = ol.bets.cards[0] if ol.bets.cards else None %}
   {% if b0 %}
   <div class="bet1 card">

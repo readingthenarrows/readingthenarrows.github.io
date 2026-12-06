@@ -84,6 +84,7 @@
     const nice = (km) => { const p = Math.pow(10, Math.floor(Math.log10(km))); return [1, 2, 5, 10].map((m) => m * p).filter((v) => v <= km).pop(); };
 
     function render() {
+      queueMicrotask(updatePin);
       const small = W < 560, fs = small ? 9 : 10, zoomed = z >= 2.2;
       let s = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="group" aria-label="${esc(D.aria)}"><defs>`;
       s += `<marker id="arr" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L9 5L0 9z" fill="${C.sec}"/></marker>`;
@@ -243,6 +244,27 @@
       panel.hidden = false; fillSpark(h, null, st.state);
       panel.querySelector('.dclose').onclick = () => { sel = null; panel.hidden = true; render(); };
     }
+    // pinned card for a selected news note: stays on the map while the mouse moves, follows pan and zoom, links to the note
+    let pin = null;
+    function updatePin() {
+      const on = sel != null && String(sel).startsWith('n') && !D.compact;
+      if (!on) { if (pin) pin.hidden = true; return; }
+      const i = +String(sel).slice(1), n = D.notes[i]; if (!n) return;
+      if (!pin) {
+        pin = document.createElement('div'); pin.className = 'mappin'; wrap.appendChild(pin);
+        pin.addEventListener('pointerdown', (e) => e.stopPropagation());
+        pin.addEventListener('click', (e) => { if (e.target.closest('.mpx')) { e.preventDefault(); sel = null; render(); if (panel) panel.hidden = true; } });
+      }
+      if (pin.dataset.i !== String(i)) {
+        pin.dataset.i = i;
+        pin.innerHTML = `<button type="button" class="mpx" aria-label="×">×</button><span class="label">${esc(n.date_txt)} · ${esc(n.corridor)}</span><b>${esc(n.title)}</b><span class="fx ${n.fx_dir}">${esc(n.fx_txt)}</span><a href="${esc((D.up || '') + n.url)}">${esc(D.txt.read)} →</a>`;
+      }
+      const [x, y] = P(n.lon, n.lat); pin.hidden = false;
+      const w = pin.offsetWidth, h = pin.offsetHeight;
+      let left = x + 16, top = y - h / 2;
+      if (left + w > W - 8) left = x - w - 16;
+      pin.style.left = Math.max(8, left) + 'px'; pin.style.top = Math.max(8, Math.min(H - h - 8, top)) + 'px';
+    }
     function showNote(i) {
       const n = D.notes[i]; if (!panel || !n) return;
       const st = S[n.strait] || {};
@@ -304,7 +326,7 @@
       const g = e.target.closest && e.target.closest('.cp');
       const key = g ? (g.dataset.key || 'n' + g.dataset.note) : null;
       if (key !== hov) { hov = key; render(); }
-      if (!g) { tip.hidden = true; wrap.style.cursor = ''; return; }
+      if (!g || (g.dataset.note != null && sel === 'n' + g.dataset.note)) { tip.hidden = true; wrap.style.cursor = g ? 'pointer' : ''; return; }
       wrap.style.cursor = 'pointer';
       if (g.dataset.key) { const st = S[g.dataset.key]; tip.innerHTML = `<span class="label">${esc(st.corridor)}</span><b>${esc(st.name)}</b> · <span class="num">${esc(st.n_txt)}</span> ${esc(D.txt.ships)}<br><span class="st ${st.state}">${{ below: '▼', normal: '●', above: '▲' }[st.state]} ${esc(st.gap)} ${esc(D.txt.vs)}</span>`; }
       else { const n = D.notes[+g.dataset.note]; tip.innerHTML = `<span class="label">${esc(n.date_txt)} · ${esc(n.corridor)}</span><b>${esc(n.title)}</b><br><span class="fx ${n.fx_dir}">${esc(n.fx_txt)}</span>`; }
@@ -346,7 +368,7 @@
 
     // ---- moving ships: flows estimated from chokepoint traffic (ships/day × voyage time at 16 knots)
     const cvs = document.getElementById('map-ships'), ctx2 = cvs && cvs.getContext('2d');
-    const KM_DAY = 711, SHIPS_PER_DOT = 25, SEC_PER_DAY = 2.4;
+    const KM_DAY = 711, SHIPS_PER_DOT = 25, SEC_PER_DAY = 6;  // 1 day at sea = 6 s on screen at full view
     const hav = (a, b) => { const p1 = a[1] * R, p2 = b[1] * R, dl = (b[0] - a[0]) * R, dp = p2 - p1; return 2 * EARTH * Math.asin(Math.sqrt(Math.sin(dp / 2) ** 2 + Math.cos(p1) * Math.cos(p2) * Math.sin(dl / 2) ** 2)); };
     const geoLen = (ll) => ll.slice(1).reduce((t, q, i) => t + hav(ll[i], q), 0);
     const flowOf = { trunk: () => ((S.suez?.n || 0) + (S.cape?.n || 0)) / 2, suez: () => (S.suez?.n || 0) / 2, genoa: () => 0.3 * (S.suez?.n || 0) / 2, cape: () => (S.cape?.n || 0) / 2, gulf: () => (S.hormuz?.n || 0) / 2 };
@@ -354,7 +376,7 @@
     const LANES = [['trunk', TRUNK], ['suez', SUEZ], ['genoa', GENOA], ['cape', CAPE], ['gulf', GULF], ...SEC.map((ll) => ['sec', ll])].map(([k, ll]) => {
       const km = geoLen(ll), n = k === 'sec' ? 1 : Math.max(0, Math.round(flowOf[k]() * km / KM_DAY / SHIPS_PER_DOT));
       const ships = []; for (let i = 0; i < n; i++) ships.push({ o: (i + 0.6 * Math.sin(i * 12.9898) ** 2) / Math.max(1, n), dir: k === 'gulf' ? -1 : 1 });
-      return { k, ll, km, ships, pts: null, cum: null };
+      return { k, ll, km, ships, pts: null, cum: null, ph: 0 };
     });
     function buildLaneGeom() {
       LANES.forEach((L) => {
@@ -377,14 +399,18 @@
       return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, (b[0] - a[0]) / seg, (b[1] - a[1]) / seg];
     }
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let visibleNow = true, t0 = performance.now();
+    let visibleNow = true, tPrev = performance.now();
     function drawShips(now) {
       if (!ctx2 || !LANES[0].pts) return;
-      const days = still ? 0 : (now - t0) / 1000 / SEC_PER_DAY, len = W < 560 ? 10 : 13, wid = W < 560 ? 3.2 : 4.2;
+      // advance each lane by elapsed time; divided by the zoom so ships keep the same on-screen speed when zooming,
+      // and feeder lanes run at a third of the speed so their single ship drifts rather than darts
+      const dt = still ? 0 : Math.min(0.1, (now - tPrev) / 1000); tPrev = now;
+      const len = W < 560 ? 10 : 13, wid = W < 560 ? 3.2 : 4.2;
+      LANES.forEach((L) => { L.ph = (L.ph + dt / SEC_PER_DAY * KM_DAY / L.km / Math.max(1, z) * (L.k === 'sec' ? 0.3 : 1)) % 1; });
       ctx2.clearRect(0, 0, W, H);
       const fr0 = focusRoute();
       LANES.forEach((L) => {
-        const step = days * KM_DAY / L.km;
+        const step = L.ph;
         ctx2.globalAlpha = fr0 && ROUTE_OF[L.k] !== fr0 && L.k !== 'trunk' ? 0.25 : 1;
         L.ships.forEach((sh) => {
           let fr = (sh.o + step) % 1; if (sh.dir < 0) fr = 1 - fr;
@@ -417,13 +443,3 @@
   }
 }
 
-/* Buyer panel: opens under the button, closes on ×, Escape or a click outside. */
-(function () {
-  const b = document.querySelector('.buybtn'), p = document.getElementById('buy-panel');
-  if (!b || !p) return;
-  const set = (o) => { p.hidden = !o; b.setAttribute('aria-expanded', String(o)); };
-  b.addEventListener('click', (e) => { e.stopPropagation(); set(p.hidden); });
-  p.querySelector('.bpx').addEventListener('click', () => set(false));
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
-  document.addEventListener('click', (e) => { if (!p.hidden && !p.contains(e.target) && e.target !== b) set(false); });
-})();

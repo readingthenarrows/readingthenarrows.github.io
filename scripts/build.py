@@ -742,7 +742,7 @@ def build(data_dir: Path, out: Path, today: dt.date | None = None, private: Path
                      "hist": score_history(lang, data_dir), "perf": perf_periods(lang, data_dir),
                      "bars": monthly_bars(lang, data_dir), "live": live_forecasts(lang, data_dir, d["drewry"]), "traffic": traffic_live(lang, data_dir)}
         ctx["buyer"] = buyer_view(d, lang, data_dir)
-        ctx["transit"] = {"suez": 27, "cape": 35, "extra": 8}
+        ctx["transit"] = {"max": 35, "routes": [{"name": L_(lang, "Shanghai to Rotterdam", "Shanghai – Rotterdam"), "suez": 27, "cape": 35}, {"name": L_(lang, "Shanghai to Genoa", "Shanghai – Gênes"), "suez": 23, "cape": 35}]}
         ctx["gtypes"] = [(k, v[1 if lang == "fr" else 0]) for k, v in GTYPES.items()]
         for key, fname, tpl in PAGES:
             html = env.get_template(tpl).render(page=key, file=fname, **ctx)

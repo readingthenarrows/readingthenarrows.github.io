@@ -31,7 +31,7 @@
     <p class="lede">{{ L('MSc Global Supply Chain Management & Procurement, SKEMA Business School · MITx MicroMasters in Supply Chain Management, in progress', 'MSc Global Supply Chain Management & Procurement, SKEMA Business School · MicroMasters MITx en Supply Chain Management, en cours') }}</p>
     <div class="ab-cta"><b>{{ L('Looking for a strategic role in procurement or supply chain from May 2027, in Europe.', 'En recherche d’un poste stratégique en achats ou supply chain à partir de mai 2027, en Europe.') }}</b>
       <span class="ab-btns"><a class="btn dlbtn" href="{{ site.linkedin }}" rel="noopener">LinkedIn →</a>{% if site.email %}<a class="btn" href="mailto:{{ site.email }}">{{ L('Email', 'E-mail') }}</a>{% endif %}</span></div>
-    <section class="built" aria-labelledby="built-h"><h2 id="built-h">{{ L('What I built', 'Ce que j’ai construit') }}</h2>
+    <section class="built" aria-labelledby="built-h"><h2 id="built-h">{{ L('Narrows in a few figures', 'Narrows en quelques chiffres') }}</h2>
       <div class="bg">
         <div><b>≈ 8 800</b><span>{{ L('lines of code (Python, JavaScript, HTML, CSS)', 'lignes de code (Python, JavaScript, HTML, CSS)') }}</span></div>
         <div><b>8</b><span>{{ L('automatic data jobs on GitHub', 'collectes et calculs automatiques sur GitHub') }}</span></div>
@@ -40,6 +40,7 @@
         <div><b>452</b><span>{{ L('forecasts tested on past data', 'prévisions testées sur l’historique') }}</span></div>
       </div></section>
     <section class="sec"><h2>{{ L('Why Narrows', 'Pourquoi Narrows') }}</h2>
+      <p class="prose">{{ L('I have long been passionate about geopolitics and how it reaches the goods we buy. The idea for Narrows came after a documentary on the “great detour”: container ships leaving the Red Sea to sail around Africa by the Cape of Good Hope.', 'Je suis passionné de géopolitique depuis longtemps, et de la façon dont elle se répercute jusqu’aux produits qu’on achète. L’idée de Narrows est venue après un documentaire sur le « grand détournement » : ces porte-conteneurs qui quittent la mer Rouge pour contourner l’Afrique par le cap de Bonne-Espérance.') }}</p>
       <p class="prose">{{ L('Freight prices react to what happens at a few narrow passages: Suez, Bab el-Mandeb, Hormuz, the Cape. Narrows reads the traffic through those chokepoints every week, forecasts Asia–Europe container freight one and four weeks ahead, and scores itself in public against the market.', 'Les prix du fret réagissent à ce qui se passe dans quelques passages étroits : Suez, Bab el-Mandeb, Ormuz, le Cap. Narrows lit chaque semaine le trafic de ces détroits, prévoit le fret conteneur Asie–Europe à une et quatre semaines, et se note en public face au marché.') }}</p></section>
     <section class="sec"><h2>{{ L('Link with my thesis', 'Lien avec ma thèse') }}</h2>
       <p class="prose">{{ L('Narrows feeds my master’s thesis, “Reading the Narrows”: does chokepoint traffic improve Asia–Europe container freight rate forecasts beyond news and market signals?', 'Narrows nourrit ma thèse de master, « Reading the Narrows » : le trafic des détroits améliore-t-il la prévision du fret conteneur Asie–Europe au-delà des news et des signaux de marché ?') }}</p></section>
@@ -54,7 +55,7 @@
   <div class="sec-h"><h2>{{ L('Built on my coursework: the formulas behind Narrows', 'Construit sur mes cours : les formules derrière Narrows') }}</h2></div>
   <div class="crs">
     {% for school, name, items in courses %}
-    <div class="crs-c"><div class="crs-h"><span class="label">{{ school }}</span><b>{{ name }}</b></div>
+    <div class="crs-c"><div class="crs-h"><b>{{ name }}</b></div>
       {% for f, n, use, href in items %}
       <a class="crs-i" href="{{ href }}"><code>{{ f }}</code><span class="crs-n">{{ n }}</span><span class="crs-u">{{ use }}</span></a>
       {% endfor %}

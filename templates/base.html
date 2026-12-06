@@ -36,7 +36,7 @@
 <body data-page="{{ page }}">
 <a class="skip" href="#main">{{ t.skip }}</a>
 
-{% if page in ("outlook", "data") %}<div class="ticker" role="region" aria-label="{{ L('Market ticker', 'Bandeau des marchés') }}">
+{% if page in ("map", "outlook", "data") %}<div class="ticker" role="region" aria-label="{{ L('Market ticker', 'Bandeau des marchés') }}">
   <span class="wk"><i aria-hidden="true"></i>{{ ticker_week }}</span>
   <div class="track"><div class="run">
     {% for pass in [1, 2] %}
@@ -100,6 +100,7 @@
 <script src="/assets/theme.js?v={{ v }}" defer></script>
 <script type="application/json" id="gtips" data-up="{{ up }}" data-more="{{ L('See the note', 'Voir la fiche') }}">{{ gtips | safe }}</script>
 <script src="/assets/gtips.js?v={{ v }}" defer></script>
+<script src="/assets/buyer.js?v={{ v }}" defer></script>
 {% block scripts %}{% endblock %}
 </body>
 </html>

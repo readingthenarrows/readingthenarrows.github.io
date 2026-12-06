@@ -20,7 +20,7 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='14 14 172 172'%3E%3Cpath d='M182 100 L115 115 L100 100 L115 85 Z M100 182 L85 115 L100 100 L115 115 Z M18 100 L85 85 L100 100 L85 115 Z' fill='%2316233A'/%3E%3Cpath d='M100 18 L115 85 L100 100 L85 85 Z' fill='%23C62828'/%3E%3C/svg%3E">
 <link rel="alternate" hreflang="fr" href="fr/about.html">
 <link rel="preload" href="/assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/narrows.css?v=a3c7c676">
+<link rel="stylesheet" href="/assets/narrows.css?v=47e5b171">
 <script>try{var nt=localStorage.getItem("narrows-theme");if(nt)document.documentElement.dataset.theme=nt}catch(e){}</script>
 </head>
 <body data-page="about">
@@ -56,7 +56,7 @@
     <p class="lede">MSc Global Supply Chain Management &amp; Procurement, SKEMA Business School · MITx MicroMasters in Supply Chain Management, in progress</p>
     <div class="ab-cta"><b>Looking for a strategic role in procurement or supply chain from May 2027, in Europe.</b>
       <span class="ab-btns"><a class="btn dlbtn" href="https://www.linkedin.com/in/ethanbreysse" rel="noopener">LinkedIn →</a><a class="btn" href="mailto:ethanbreysse.pro@gmail.com">Email</a></span></div>
-    <section class="built" aria-labelledby="built-h"><h2 id="built-h">What I built</h2>
+    <section class="built" aria-labelledby="built-h"><h2 id="built-h">Narrows in a few figures</h2>
       <div class="bg">
         <div><b>≈ 8 800</b><span>lines of code (Python, JavaScript, HTML, CSS)</span></div>
         <div><b>8</b><span>automatic data jobs on GitHub</span></div>
@@ -65,6 +65,7 @@
         <div><b>452</b><span>forecasts tested on past data</span></div>
       </div></section>
     <section class="sec"><h2>Why Narrows</h2>
+      <p class="prose">I have long been passionate about geopolitics and how it reaches the goods we buy. The idea for Narrows came after a documentary on the “great detour”: container ships leaving the Red Sea to sail around Africa by the Cape of Good Hope.</p>
       <p class="prose">Freight prices react to what happens at a few narrow passages: Suez, Bab el-Mandeb, Hormuz, the Cape. Narrows reads the traffic through those chokepoints every week, forecasts Asia–Europe container freight one and four weeks ahead, and scores itself in public against the market.</p></section>
     <section class="sec"><h2>Link with my thesis</h2>
       <p class="prose">Narrows feeds my master’s thesis, “Reading the Narrows”: does chokepoint traffic improve Asia–Europe container freight rate forecasts beyond news and market signals?</p></section>
@@ -78,31 +79,31 @@
 <section class="sec" id="courses">
   <div class="sec-h"><h2>Built on my coursework: the formulas behind Narrows</h2></div>
   <div class="crs">
-    <div class="crs-c"><div class="crs-h"><span class="label">MITx SC0x</span><b>Supply Chain Analytics</b></div>
+    <div class="crs-c"><div class="crs-h"><b>Supply Chain Analytics</b></div>
       <a class="crs-i" href="method.html#alerts"><code>z = (x − μ) / σ</code><span class="crs-n">Standard score</span><span class="crs-u">Alerts: a gap is marked beyond 2σ of the usual weekly variation, strong beyond 3σ.</span></a>
       <a class="crs-i" href="method.html#model"><code>P(y ≤ k) = 1 / (1 + e^−(θₖ − βx))</code><span class="crs-n">Ordinal logistic regression</span><span class="crs-u">One of the three models: probability of down, stable or up.</span></a>
       <a class="crs-i" href="data.html"><code>ρ(x, y) ≠ causality</code><span class="crs-n">Correlation vs causation</span><span class="crs-u">Narrows measures a lead of traffic over prices, not a cause.</span></a>
       <a class="crs-i" href="outlook.html#scores"><code>train ≤ t, test &gt; t</code><span class="crs-n">Out-of-sample test</span><span class="crs-u">2024–2026 replayed week by week with only the data known that Thursday.</span></a>
     </div>
-    <div class="crs-c"><div class="crs-h"><span class="label">MITx SC1x</span><b>Supply Chain Fundamentals</b></div>
+    <div class="crs-c"><div class="crs-h"><b>Supply Chain Fundamentals</b></div>
       <a class="crs-i" href="outlook.html"><code>Fₜ₊₁ = Aₜ</code><span class="crs-n">Naive forecast</span><span class="crs-u">The “nothing changes” reference that Narrows has to beat.</span></a>
       <a class="crs-i" href="index.html"><code>MA₇ = (Aₜ + … + Aₜ₋₆) / 7</code><span class="crs-n">Moving average</span><span class="crs-u">Transits shown as a 7-day average, like the prediction markets.</span></a>
       <a class="crs-i" href="method.html#normal"><code>Seasonal index = week / year average</code><span class="crs-n">Seasonality</span><span class="crs-u">The normal week: the same week of 2019 and 2023.</span></a>
       <a class="crs-i" href="glossary/cape-share.html"><code>Pipeline stock = D × L</code><span class="crs-n">Pipeline inventory</span><span class="crs-u">The Cape detour adds about 8 days at sea: more stock in transit for the buyer.</span></a>
     </div>
-    <div class="crs-c"><div class="crs-h"><span class="label">MITx SC3x</span><b>Supply Chain Dynamics</b></div>
+    <div class="crs-c"><div class="crs-h"><b>Supply Chain Dynamics</b></div>
       <a class="crs-i" href="glossary/cape-share.html"><code>L = λ × W</code><span class="crs-n">Little’s law</span><span class="crs-u">Longer voyages tie up more ships at sea for the same flow: less capacity, dearer freight.</span></a>
       <a class="crs-i" href="data.html"><code>delay τ in a feedback loop</code><span class="crs-n">Delays and feedback</span><span class="crs-u">Traffic moves first, prices follow: Narrows measures that delay.</span></a>
     </div>
-    <div class="crs-c"><div class="crs-h"><span class="label">SKEMA</span><b>Advanced Supply Chain Risk Management</b></div>
+    <div class="crs-c"><div class="crs-h"><b>Advanced Supply Chain Risk Management</b></div>
       <a class="crs-i" href="notes.html"><code>Risk = probability × impact</code><span class="crs-n">Risk assessment</span><span class="crs-u">Each news note gives a direction, a strength and an expected delay.</span></a>
       <a class="crs-i" href="index.html"><code>early warning</code><span class="crs-n">Early-warning system</span><span class="crs-u">The map of six chokepoints and their alert levels.</span></a>
     </div>
-    <div class="crs-c"><div class="crs-h"><span class="label">SKEMA</span><b>Strategic Procurement</b></div>
+    <div class="crs-c"><div class="crs-h"><b>Strategic Procurement</b></div>
       <a class="crs-i" href="glossary/spot-rate.html"><code>spot vs contract</code><span class="crs-n">Buying strategy</span><span class="crs-u">Why a buyer follows the WCI spot rate and the EC futures.</span></a>
       <a class="crs-i" href="glossary/wci.html"><code>cost per item = freight / items per box</code><span class="crs-n">Landed cost</span><span class="crs-u">The worked example on every freight entry of the glossary.</span></a>
     </div>
-    <div class="crs-c"><div class="crs-h"><span class="label">SKEMA</span><b>Research Methods</b></div>
+    <div class="crs-c"><div class="crs-h"><b>Research Methods</b></div>
       <a class="crs-i" href="glossary/rps.html"><code>RPS = ½ Σₖ (Pₖ − Oₖ)²</code><span class="crs-n">Ranked probability score</span><span class="crs-u">Every forecast is scored; gain = 1 − RPS / RPS of “nothing changes”.</span></a>
       <a class="crs-i" href="method.html#scores"><code>pre-registration</code><span class="crs-n">Locked forecasts</span><span class="crs-u">Locked every Thursday before the outcome, dated on GitHub, never deleted.</span></a>
     </div>
@@ -129,15 +130,16 @@
     </div>
     <div>
       <h3>Last update</h3>
-      <p class="num">Sun 6 Dec 14:05 UTC</p>
+      <p class="num">Sun 6 Dec 15:37 UTC</p>
       <p>Traffic data: week <span class="num">48 (29 Nov)</span>. PortWatch publishes a few days late, so nothing here is real time.</p>
     </div>
   </div>
   <div class="legal"><div class="wrap"><span>© 2026 Narrows · readingthenarrows.github.io</span></div></div>
 </footer>
-<script src="/assets/ticker.js?v=a3c7c676" defer></script>
-<script src="/assets/theme.js?v=a3c7c676" defer></script>
-<script type="application/json" id="gtips" data-up="" data-more="See the note">[{"t": "WCI", "n": "Drewry World Container Index (WCI)", "s": "The weekly spot price to ship one 40-foot container on the main East–West routes.", "v": "$3,994", "c": "+14.6 % vs last week", "u": "glossary/wci.html"}, {"t": "spot", "n": "Spot rate", "s": "The price to ship a container booked now, as opposed to a yearly contract rate.", "v": "$5,577", "c": "+16.1 % vs last week", "u": "glossary/spot-rate.html"}, {"t": "normal week", "n": "Normal week", "s": "The traffic expected in a given week of the year when nothing special happens.", "v": "53.4/day", "c": "actual: 42.1/day", "u": "glossary/normal-week.html"}, {"t": "RPS", "n": "RPS score", "s": "The score that grades a probability forecast of up, stable or down. Lower is better.", "v": "", "c": "", "u": "glossary/rps.html"}, {"t": "Cape share", "n": "Cape share", "s": "Of the ships going between the Indian Ocean and Europe, the share that sails around Africa.", "v": "63%", "c": "", "u": "glossary/cape-share.html"}, {"t": "EC futures", "n": "EC futures", "s": "A futures contract on container freight from Shanghai to Northern Europe.", "v": "2,368", "c": "−0.5 % vs previous day", "u": "glossary/ec-futures.html"}, {"t": "prediction market", "n": "Prediction market", "s": "A market where people bet on future events; prices read as probabilities.", "v": "", "c": "", "u": "glossary/prediction-market.html"}, {"t": "40-foot", "n": "40-foot container (FEU)", "s": "The standard box of Asia–Europe trade, about 12 metres long.", "v": "", "c": "", "u": "glossary/feu.html"}]</script>
-<script src="/assets/gtips.js?v=a3c7c676" defer></script>
+<script src="/assets/ticker.js?v=47e5b171" defer></script>
+<script src="/assets/theme.js?v=47e5b171" defer></script>
+<script type="application/json" id="gtips" data-up="" data-more="See the note">[{"t": "WCI", "n": "Drewry World Container Index (WCI)", "s": "The weekly spot price to ship one 40-foot container on the main East–West routes.", "v": "$3,994", "c": "+14.6 % vs last week", "u": "glossary/wci.html"}, {"t": "spot", "n": "Spot rate", "s": "The price to ship a container booked now, as opposed to a yearly contract rate.", "v": "$5,577", "c": "+16.1 % vs last week", "u": "glossary/spot-rate.html"}, {"t": "normal week", "n": "Normal week", "s": "The traffic expected in a given week of the year when nothing special happens.", "v": "53.4/day", "c": "actual: 42.1/day", "u": "glossary/normal-week.html"}, {"t": "RPS", "n": "RPS score", "s": "The score that grades a probability forecast of up, stable or down. Lower is better.", "v": "", "c": "", "u": "glossary/rps.html"}, {"t": "Cape share", "n": "Cape share", "s": "Of the ships going between the Indian Ocean and Europe, the share that sails around Africa.", "v": "63%", "c": "", "u": "glossary/cape-share.html"}, {"t": "EC futures", "n": "EC futures", "s": "A futures contract on container freight from Shanghai to Northern Europe.", "v": "2,885", "c": "+0.3 % vs previous day", "u": "glossary/ec-futures.html"}, {"t": "prediction market", "n": "Prediction market", "s": "A market where people bet on future events; prices read as probabilities.", "v": "", "c": "", "u": "glossary/prediction-market.html"}, {"t": "40-foot", "n": "40-foot container (FEU)", "s": "The standard box of Asia–Europe trade, about 12 metres long.", "v": "", "c": "", "u": "glossary/feu.html"}]</script>
+<script src="/assets/gtips.js?v=47e5b171" defer></script>
+<script src="/assets/buyer.js?v=47e5b171" defer></script>
 </body>
 </html>

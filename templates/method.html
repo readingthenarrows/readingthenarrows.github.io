@@ -27,9 +27,10 @@
       <div class="lim r"><b>{{ L('What we cannot know', 'Ce qu’on ne sait pas') }}</b><span>{{ L('A sudden shock (attack, peace deal) before it happens.', 'Un choc soudain (attaque, accord de paix) avant qu’il arrive.') }}</span></div></div>
   </div>
 </section>
-<nav class="toc" aria-label="Sections"><a href="#normal"><span class="num">01</span> {{ L('Normal', 'Normale') }}</a><a href="#alerts"><span class="num">02</span> {{ L('Alerts', 'Alertes') }}</a><a href="#routes"><span class="num">03</span> {{ L('Routes', 'Routes') }}</a><a href="#model"><span class="num">04</span> {{ L('Model', 'Modèle') }}</a><a href="#scores"><span class="num">05</span> {{ L('Scores', 'Scores') }}</a><a href="#versions"><span class="num">06</span> {{ L('Versions', 'Versions') }}</a><a href="#limits"><span class="num">07</span> {{ L('Limits', 'Limites') }}</a></nav>
+<h2 class="toch">{{ L('The seven rules of the method', 'Les sept règles de la méthode') }}</h2>
+<nav class="toc mtoc" aria-label="Sections"><a href="#normal"><span class="num">01</span> {{ L('Normal', 'Normale') }}</a><a href="#alerts"><span class="num">02</span> {{ L('Alerts', 'Alertes') }}</a><a href="#routes"><span class="num">03</span> {{ L('Routes', 'Routes') }}</a><a href="#model"><span class="num">04</span> {{ L('Model', 'Modèle') }}</a><a href="#scores"><span class="num">05</span> {{ L('Scores', 'Scores') }}</a><a href="#versions"><span class="num">06</span> {{ L('Versions', 'Versions') }}</a><a href="#limits"><span class="num">07</span> {{ L('Limits', 'Limites') }}</a></nav>
 <div class="slides">
-<section class="slide" id="normal"><header class="sl-top"><span class="label">01 · {{ L('Normal', 'Normale') }}</span><span class="label">Narrows · {{ L('Method', 'Méthode') }}</span></header>
+<section class="slide" id="normal"><header class="sl-top"><span class="label">01 · {{ L('Normal', 'Normale') }}</span></header>
 <h2 class="sl-title">{{ L('A normal week is the same week of 2019 and 2023, two crisis-free years', 'Une semaine normale, c’est la même semaine en 2019 et 2023, deux années sans crise') }}</h2><div class="sl-body"><div class="sl-fig"><figure class="mfig"><svg viewBox="0 0 360 150" role="img" aria-label="{{ L('Normal week: average of 2019 and 2023', 'Semaine normale : moyenne de 2019 et 2023') }}">
     <g font-family="Geist Mono, monospace" font-size="11" fill="#3D5270">
       <rect x="30" y="40" width="60" height="80" fill="#BFCEDC"/><text x="60" y="138" text-anchor="middle">2019</text>
@@ -42,7 +43,7 @@
 <li><b class="num">{{ L('2020–22', '2020–22') }}</b><span>{{ L('left out: Covid and port congestion', 'exclues : Covid et ports saturés') }}</span></li>
 <li><b class="num">{{ L('Nov–Dec', 'nov.–déc.') }}</b><span>{{ L('2019 alone, since the Red Sea crisis began in late 2023', '2019 seule, la crise de la mer Rouge ayant commencé fin 2023') }}</span></li>
 </ol></div><footer class="sl-src label">{{ L('Source: ', 'Source : ') }}{{ L('IMF PortWatch; Narrows', 'IMF PortWatch ; Narrows') }}</footer></section>
-<section class="slide" id="alerts"><header class="sl-top"><span class="label">02 · {{ L('Alerts', 'Alertes') }}</span><span class="label">Narrows · {{ L('Method', 'Méthode') }}</span></header>
+<section class="slide" id="alerts"><header class="sl-top"><span class="label">02 · {{ L('Alerts', 'Alertes') }}</span></header>
 <h2 class="sl-title">{{ L('A gap counts when it is far larger than the usual week-to-week variation', 'Un écart compte quand il dépasse nettement la variation habituelle d’une semaine à l’autre') }}</h2><div class="sl-body"><div class="sl-fig"><figure class="mfig"><svg viewBox="0 0 360 150" role="img" aria-label="{{ L('Usual range and alert thresholds', 'Variation habituelle et seuils d’alerte') }}">
     <g font-family="Geist Mono, monospace" font-size="10.5">
       <rect x="20" y="20" width="250" height="110" fill="#FAF8F4" stroke="#DCD5C8"/>
@@ -57,7 +58,7 @@
 <li><b class="num">{{ L('3σ', '3σ') }}</b><span>{{ L('beyond 3 times: strong gap', 'au-delà de 3 fois : écart fort') }}</span></li>
 <li><b class="num">{{ L('%', '%') }}</b><span>{{ L('the reader sees the gap in %, e.g. Suez −21 % vs normal', 'le lecteur voit l’écart en %, ex. Suez −21 % vs normale') }}</span></li>
 </ol></div><footer class="sl-src label">{{ L('Source: ', 'Source : ') }}{{ L('Narrows, per chokepoint', 'Narrows, par détroit') }}</footer></section>
-<section class="slide" id="routes"><header class="sl-top"><span class="label">03 · {{ L('Routes', 'Routes') }}</span><span class="label">Narrows · {{ L('Method', 'Méthode') }}</span></header>
+<section class="slide" id="routes"><header class="sl-top"><span class="label">03 · {{ L('Routes', 'Routes') }}</span></header>
 <h2 class="sl-title">{{ L('Six chokepoints, three routes from Asia to Europe', 'Six détroits, trois routes de l’Asie vers l’Europe') }}</h2><div class="sl-body"><div class="sl-fig"><figure class="mfig"><svg viewBox="0 0 400 150" role="img" aria-label="{{ L('The three routes', 'Les trois routes') }}">
     <g font-family="Geist, sans-serif" font-size="11" fill="#16233A">
       <path d="M330 75 H250" stroke="#737D8C" stroke-width="2"/><path d="M250 75 C200 75 190 35 140 35 H30" stroke="#C62828" stroke-width="2" fill="none"/>
@@ -71,7 +72,7 @@
 <li><b class="num">{{ L('Malacca', 'Malacca') }}</b><span>{{ L('the entry common to all three', 'l’entrée commune aux trois') }}</span></li>
 <li><b class="num">{{ L('1 driver', '1 détroit') }}</b><span>{{ L('each route shows its chokepoint furthest from normal', 'chaque route affiche son détroit le plus éloigné de la normale') }}</span></li>
 </ol></div><footer class="sl-src label">{{ L('Source: ', 'Source : ') }}{{ L('Narrows', 'Narrows') }}</footer></section>
-<section class="slide" id="model"><header class="sl-top"><span class="label">04 · {{ L('Model', 'Modèle') }}</span><span class="label">Narrows · {{ L('Method', 'Méthode') }}</span></header>
+<section class="slide" id="model"><header class="sl-top"><span class="label">04 · {{ L('Model', 'Modèle') }}</span></header>
 <h2 class="sl-title">{{ L('Three simple models, averaged, give a direction and its probability', 'Trois modèles simples, moyennés, donnent une direction et sa probabilité') }}</h2><div class="sl-body"><div class="sl-fig"><figure class="mfig"><div class="flow">
     <span>{{ L('Data known on Thursday', 'Données connues le jeudi') }}</span><i>→</i><span>{{ L('3 methods, averaged', '3 méthodes, moyennées') }}</span><i>→</i><span class="pr"><b class="up">▲ 62 %</b><b>= 25 %</b><b class="dn">▼ 13 %</b></span><i>→</i><span>{{ L('Locked Thu 18:00 UTC, published Friday', 'Verrouillé jeu. 18 h UTC, publié vendredi') }}</span>
   </div><figcaption class="label">{{ L('Example of output, not a forecast', 'Exemple de sortie, pas une prévision') }}</figcaption></figure></div><ol class="sl-pts">
@@ -79,7 +80,7 @@
 <li><b class="num">{{ L('3 models', '3 modèles') }}</b><span>{{ L('logistic regression, gradient boosting, random forest, averaged', 'régression logistique, boosting, forêt aléatoire, moyennés') }}</span></li>
 <li><b class="num">{{ L('▲ = ▼', '▲ = ▼') }}</b><span>{{ L('“stable” = a move inside a band fixed in advance per series', '« stable » = un mouvement dans une bande fixée à l’avance par série') }}</span></li>
 </ol></div><footer class="sl-src label">{{ L('Source: ', 'Source : ') }}{{ L('Narrows model v0.1, settings fixed on 10 Nov 2026', 'Modèle Narrows v0.1, réglages fixés le 10 nov. 2026') }}</footer></section>
-<section class="slide" id="scores"><header class="sl-top"><span class="label">05 · {{ L('Scores', 'Scores') }}</span><span class="label">Narrows · {{ L('Method', 'Méthode') }}</span></header>
+<section class="slide" id="scores"><header class="sl-top"><span class="label">05 · {{ L('Scores', 'Scores') }}</span></header>
 <h2 class="sl-title">{{ L('Narrows is scored in public against “nothing changes”', 'Narrows se note en public face à « rien ne change »') }}</h2><div class="sl-body"><div class="sl-fig"><figure class="mfig"><div class="scorebars">
     <div><span class="label">Narrows</span><i style="width:{{ 167*0.35 }}%"></i><b>{{ L("0.167","0,167") }}</b></div>
     <div><span class="label">{{ L('Nothing changes', 'Rien ne change') }}</span><i class="ref" style="width:{{ 240*0.35 }}%"></i><b>{{ L("0.240","0,240") }}</b></div>
@@ -88,13 +89,13 @@
 <li><b class="num">{{ L('59 %', '59 %') }}</b><span>{{ L('right direction over 452 simulated forecasts', 'de bonnes directions sur 452 prévisions simulées') }}</span></li>
 <li><b class="num">{{ L('0', '0') }}</b><span>{{ L('forecasts deleted: every one stays on GitHub', 'prévision effacée : chacune reste sur GitHub') }}</span></li>
 </ol></div><footer class="sl-src label">{{ L('Source: ', 'Source : ') }}{{ L('Narrows simulated history, Aug 2024 – Oct 2026', 'Historique simulé Narrows, août 2024 – oct. 2026') }}</footer></section>
-<section class="slide" id="versions"><header class="sl-top"><span class="label">06 · {{ L('Versions', 'Versions') }}</span><span class="label">Narrows · {{ L('Method', 'Méthode') }}</span></header>
+<section class="slide" id="versions"><header class="sl-top"><span class="label">06 · {{ L('Versions', 'Versions') }}</span></header>
 <h2 class="sl-title">{{ L('Each model change gets a version; old versions keep running', 'Chaque changement de modèle prend une version ; les anciennes continuent de tourner') }}</h2><div class="sl-body"><div class="sl-fig"><figure class="mfig"><div class="timeline"><span><b>v0.1</b>{{ L('10 Nov 2026 · settings fixed', '10 nov. 2026 · réglages fixés') }}</span><span><b>{{ L('1 Jan 2027', '1er janv. 2027') }}</b>{{ L('first official forecasts', 'premières prévisions officielles') }}</span><span class="soon"><b>v0.2</b>{{ L('end of Feb 2027 · compared with v0.1', 'fin févr. 2027 · comparée à la v0.1') }}</span></div></figure></div><ol class="sl-pts">
 <li><b class="num">{{ L('v0.1', 'v0.1') }}</b><span>{{ L('settings fixed on 10 November 2026, before any forecast', 'réglages fixés le 10 novembre 2026, avant toute prévision') }}</span></li>
 <li><b class="num">{{ L('1 Jan', '1er janv.') }}</b><span>{{ L('first official, locked forecasts', 'premières prévisions officielles et verrouillées') }}</span></li>
 <li><b class="num">{{ L('v0.2', 'v0.2') }}</b><span>{{ L('scored side by side with v0.1, never replacing it silently', 'notée à côté de la v0.1, sans la remplacer en silence') }}</span></li>
 </ol></div><footer class="sl-src label">{{ L('Source: ', 'Source : ') }}{{ L('GitHub, readingthenarrows/Narrows', 'GitHub, readingthenarrows/Narrows') }}</footer></section>
-<section class="slide" id="limits"><header class="sl-top"><span class="label">07 · {{ L('Limits', 'Limites') }}</span><span class="label">Narrows · {{ L('Method', 'Méthode') }}</span></header><h2 class="sl-title">{{ L('What the data cannot see', 'Ce que les données ne voient pas') }}</h2><div class="sl-one"><ul class="lim">
+<section class="slide" id="limits"><header class="sl-top"><span class="label">07 · {{ L('Limits', 'Limites') }}</span></header><h2 class="sl-title">{{ L('What the data cannot see', 'Ce que les données ne voient pas') }}</h2><div class="sl-one"><ul class="lim">
     <li>{{ L('Traffic is counted from ship transponders (AIS). In Hormuz many ships cross with transponders off: the figure is a floor.', 'Le trafic est compté à partir des transpondeurs des navires (AIS). À Ormuz, beaucoup de navires passent transpondeur éteint : le chiffre est un plancher.') }}</li>
     <li>{{ L('PortWatch publishes a few days late, so nothing on Narrows is real time.', 'PortWatch publie avec quelques jours de retard : rien sur Narrows n’est en temps réel.') }}</li>
     <li>{{ L('The normal rests on two reference years, and on 2019 alone for November and December.', 'La normale repose sur deux années de référence, et sur 2019 seule pour novembre et décembre.') }}</li>
