@@ -383,5 +383,275 @@
     }
    }
   ]
+ },
+ {
+  "id": "2026-10-asia-port-congestion",
+  "date": "2026-10-01",
+  "strait": "malacca",
+  "corridor": "asia",
+  "lon": 103.8,
+  "lat": 1.3,
+  "type": {
+   "en": "Port congestion",
+   "fr": "Congestion portuaire"
+  },
+  "title": {
+   "en": "Asian ports jammed: only one ship in three on time",
+   "fr": "Ports d’Asie saturés : un navire sur trois à l’heure"
+  },
+  "summary": {
+   "en": "Typhoons and knock-on delays have clogged Asia’s big container ports since the summer. In August only 32 % of container ships arrived on time, and late ships were more than a week behind schedule.",
+   "fr": "Typhons et retards en cascade engorgent les grands ports à conteneurs d’Asie depuis l’été. En août, seuls 32 % des porte-conteneurs sont arrivés à l’heure, et les navires en retard l’étaient de plus d’une semaine."
+  },
+  "happened": {
+   "en": "Sea-Intelligence reports that all 14 of Asia’s busiest container ports lost schedule reliability this summer, after typhoons and wider supply chain disruption. In August, 32.2 % of ships arrived on time at Asian ports and late ships averaged 7.28 days of delay; at Shanghai only 12 % berthed on time. Analysts expect the congestion to last into 2027, and Drewry’s intra-Asia index has reached record levels. The jam also pushes carriers back to the shorter Suez route to free up ships. Late October brought the first signs of easing after the restocking rush.",
+   "fr": "Selon Sea-Intelligence, les 14 plus grands ports à conteneurs d’Asie ont tous perdu en ponctualité cet été, après des typhons et des perturbations en chaîne. En août, 32,2 % des navires sont arrivés à l’heure dans les ports d’Asie, et les navires en retard avaient 7,28 jours de retard en moyenne ; à Shanghai, seuls 12 % ont accosté à l’heure. Des analystes voient la congestion durer jusqu’en 2027, et l’indice intra-Asie de Drewry atteint des records. L’engorgement pousse aussi les armateurs à revenir par Suez, plus court, pour libérer des navires. Fin octobre, la congestion montre ses premiers signes de détente après la vague de réassort."
+  },
+  "traffic_fx": {
+   "en": "The strait itself is not blocked: about 60 container ships a day cross Malacca, as in August. The queue is at the ports.",
+   "fr": "Le détroit lui-même n’est pas bloqué : environ 60 porte-conteneurs par jour passent Malacca, comme en août. La file d’attente est dans les ports."
+  },
+  "freight_fx": {
+   "dir": "up",
+   "strength": {
+    "en": "Moderate",
+    "fr": "Modérée"
+   },
+   "delay": {
+    "en": "1 to 4 weeks",
+    "fr": "1 à 4 semaines"
+   },
+   "en": "Ships waiting at anchor are ships not carrying cargo: congestion absorbs capacity and supports Asia–Europe rates.",
+   "fr": "Un navire à l’ancre ne transporte rien : la congestion absorbe de la capacité et soutient les taux Asie–Europe."
+  },
+  "goods": {
+   "en": [
+    "Consumer goods",
+    "Electronics",
+    "Components",
+    "Holiday stock"
+   ],
+   "fr": [
+    "Biens de consommation",
+    "Électronique",
+    "Composants",
+    "Stocks de fin d’année"
+   ]
+  },
+  "chart": {
+   "key": "malacca",
+   "series": "container",
+   "from": "2026-08-02"
+  },
+  "sources": [
+   {
+    "name": "Seatrade Maritime News (Sea-Intelligence)",
+    "date": "2026-10-01",
+    "url": "https://seatrade-maritime.com/ports-logistics/only-12-of-container-ships-berthed-on-time-at-shanghai-in-august"
+   },
+   {
+    "name": "Seatrade Maritime News",
+    "date": "2026-09-03",
+    "url": "https://seatrade-maritime.com/ports-logistics/over-50-of-vessels-delayed-at-asia-s-busiest-container-ports"
+   },
+   {
+    "name": "The Philippine Star",
+    "date": "2026-10-13",
+    "url": "https://philstar.com/business/2026-10-13/2562720/asian-port-congestion-seen-lasting-until-2027/amp"
+   },
+   {
+    "name": "Bloomberg",
+    "date": "2026-10-28",
+    "url": "https://news.bgov.com/international-trade/port-congestion-in-asia-shows-signs-of-easing-supply-lines"
+   },
+   {
+    "name": "IMF PortWatch",
+    "date": "2026-11-29",
+    "url": "https://portwatch.imf.org"
+   }
+  ],
+  "brief": [
+   {
+    "en": "Only 32 % of container ships arrived on time at Asian ports in August, 12 % at Shanghai (Sea-Intelligence).",
+    "fr": "Seuls 32 % des porte-conteneurs sont arrivés à l’heure dans les ports d’Asie en août, 12 % à Shanghai (Sea-Intelligence)."
+   },
+   {
+    "en": "Late ships averaged 7.3 days behind schedule, after typhoons and knock-on disruption.",
+    "fr": "Les navires en retard l’étaient de 7,3 jours en moyenne, après des typhons et des retards en cascade."
+   },
+   {
+    "en": "The jam pushes carriers back to Suez; first signs of easing at the end of October.",
+    "fr": "L’engorgement pousse les armateurs à revenir par Suez ; premiers signes de détente fin octobre."
+   }
+  ],
+  "impacts": [
+   {
+    "area": "traffic",
+    "dir": "flat",
+    "text": {
+     "en": "About 60 container ships/day through Malacca, as in August: the queue is in the ports, not the strait.",
+     "fr": "Environ 60 porte-conteneurs/j à Malacca, comme en août : la file est dans les ports, pas dans le détroit."
+    }
+   },
+   {
+    "area": "leadtime",
+    "dir": "up",
+    "text": {
+     "en": "Late ships 7.3 days behind on average in August.",
+     "fr": "Retard moyen des navires en retard : 7,3 jours en août."
+    }
+   },
+   {
+    "area": "freight",
+    "dir": "up",
+    "text": {
+     "en": "Ships at anchor carry nothing: congestion absorbs capacity and supports rates.",
+     "fr": "Un navire à l’ancre ne transporte rien : la congestion absorbe de la capacité et soutient les taux."
+    }
+   },
+   {
+    "area": "buyer",
+    "dir": "watch",
+    "text": {
+     "en": "Add a buffer to Asian departure dates and compare carriers’ schedule reliability.",
+     "fr": "Prévoir une marge sur les dates de départ d’Asie et comparer la ponctualité des armateurs."
+    }
+   }
+  ]
+ },
+ {
+  "id": "2026-11-bab-el-mandeb-withdrawal",
+  "date": "2026-11-15",
+  "strait": "bab_el_mandeb",
+  "corridor": "red_sea_suez",
+  "lon": 44.6,
+  "lat": 11.4,
+  "type": {
+   "en": "Threat to a chokepoint",
+   "fr": "Menace sur un détroit"
+  },
+  "title": {
+   "en": "Bab el-Mandeb: government forces pull back, Houthis hold the strait’s shore",
+   "fr": "Bab el-Mandeb : le gouvernement se retire, les Houthis tiennent la rive du détroit"
+  },
+  "summary": {
+   "en": "On 15 November, forces of Yemen’s recognised government withdrew from the area overlooking Bab el-Mandeb, after a month-long offensive. The Houthis now hold the shore of the strait that the Suez return depends on.",
+   "fr": "Le 15 novembre, les forces du gouvernement yéménite reconnu se sont retirées de la zone qui domine Bab el-Mandeb, après un mois d’offensive. Les Houthis tiennent désormais la rive du détroit dont dépend le retour par Suez."
+  },
+  "happened": {
+   "en": "The Houthis pushed south along Yemen’s Red Sea coast in September and reached Perim island. In October, government forces launched a campaign to retake the coast and said they had recaptured Dhubab and Mokha. On 15 November the Southern Armed Forces announced they were redeploying from Dhubab airport and the Bab el-Mandeb area towards Aden, leaving the Houthis in control. The withdrawal gives them more leverage over the strait while Iran disrupts Hormuz. No recent attack on merchant ships had been reported in the Red Sea in mid-November, but the threat is rated substantial, and after coalition strikes on Hodeidah the Houthis threatened Saudi Red Sea ports.",
+   "fr": "En septembre, les Houthis ont avancé vers le sud le long de la côte yéménite de la mer Rouge, jusqu’à l’île de Perim. En octobre, les forces gouvernementales ont lancé une campagne pour reprendre la côte et ont annoncé avoir repris Dhubab et Mokha. Le 15 novembre, les Forces armées du Sud ont annoncé leur redéploiement depuis l’aéroport de Dhubab et la zone de Bab el-Mandeb vers Aden, laissant les Houthis maîtres du terrain. Ce retrait leur donne plus de poids sur le détroit, au moment où l’Iran perturbe Ormuz. Mi-novembre, aucune attaque récente contre des navires de commerce n’était signalée en mer Rouge, mais la menace reste jugée substantielle, et après des frappes de la coalition sur Hodeïda, les Houthis ont menacé les ports saoudiens de la mer Rouge."
+  },
+  "traffic_fx": {
+   "en": "No drop yet: about 25 ships a day cross Bab el-Mandeb, half a normal week, a level stable since September.",
+   "fr": "Pas de baisse à ce stade : environ 25 navires par jour passent Bab el-Mandeb, moitié moins qu’une semaine normale, un niveau stable depuis septembre."
+  },
+  "freight_fx": {
+   "dir": "up",
+   "strength": {
+    "en": "Weak for now",
+    "fr": "Faible pour l’instant"
+   },
+   "delay": {
+    "en": "2 to 6 weeks if attacks resume",
+    "fr": "2 à 6 semaines si les attaques reprennent"
+   },
+   "en": "Today a risk, not a shock. If attacks on ships resumed, carriers could send Asia–Europe services back around the Cape, which would push rates up.",
+   "fr": "Aujourd’hui un risque, pas un choc. Si les attaques contre les navires reprenaient, les armateurs pourraient renvoyer leurs services Asie–Europe par le Cap, ce qui ferait monter les taux."
+  },
+  "goods": {
+   "en": [
+    "Containers Asia–Europe",
+    "Crude oil",
+    "Refined products",
+    "Grain"
+   ],
+   "fr": [
+    "Conteneurs Asie–Europe",
+    "Pétrole brut",
+    "Produits raffinés",
+    "Céréales"
+   ]
+  },
+  "chart": {
+   "key": "bab_el_mandeb",
+   "series": "total",
+   "from": "2026-08-02"
+  },
+  "sources": [
+   {
+    "name": "Reuters via bdnews24",
+    "date": "2026-11-15",
+    "url": "https://bdnews24.com/world/middle-east/r8b9fw1nht"
+   },
+   {
+    "name": "The National",
+    "date": "2026-11-15",
+    "url": "https://www.thenationalnews.com/news/mena/2026/11/15/southern-yemeni-forces-withdraw-from-area-near-bab-al-mandab/"
+   },
+   {
+    "name": "Lloyd’s List Intelligence",
+    "date": "2026-11-12",
+    "url": "https://www.lloydslistintelligence.com/resources/blog/red-sea-brief---12-november-2026"
+   },
+   {
+    "name": "Seatrade Maritime News",
+    "date": "2026-11-25",
+    "url": "https://www.seatrade-maritime.com/security/four-vessels-hit-in-hormuz-as-houthis-threaten-saudi-ports"
+   },
+   {
+    "name": "IMF PortWatch",
+    "date": "2026-11-29",
+    "url": "https://portwatch.imf.org"
+   }
+  ],
+  "brief": [
+   {
+    "en": "15 Nov.: government-aligned forces leave Dhubab and the Bab el-Mandeb area; the Houthis hold the shore.",
+    "fr": "15 nov. : les forces pro-gouvernementales quittent Dhubab et la zone de Bab el-Mandeb ; les Houthis tiennent la rive."
+   },
+   {
+    "en": "It ends a month-long government offensive to retake the coast lost in September.",
+    "fr": "Fin d’un mois d’offensive gouvernementale pour reprendre la côte perdue en septembre."
+   },
+   {
+    "en": "No recent attack on ships in mid-November, but the Houthis threaten Saudi Red Sea ports.",
+    "fr": "Pas d’attaque récente contre des navires mi-novembre, mais les Houthis menacent les ports saoudiens de la mer Rouge."
+   }
+  ],
+  "impacts": [
+   {
+    "area": "traffic",
+    "dir": "flat",
+    "text": {
+     "en": "About 25 ships/day, half of normal, stable since September: no drop yet.",
+     "fr": "Environ 25 navires/j, moitié de la normale, stable depuis septembre : pas de baisse à ce stade."
+    }
+   },
+   {
+    "area": "freight",
+    "dir": "watch",
+    "text": {
+     "en": "A risk, not a shock: renewed attacks could send services back to the Cape and lift rates.",
+     "fr": "Un risque, pas un choc : une reprise des attaques renverrait des services par le Cap et ferait monter les taux."
+    }
+   },
+   {
+    "area": "leadtime",
+    "dir": "watch",
+    "text": {
+     "en": "A return to the Cape would add 10 to 14 days to Asia–Europe voyages.",
+     "fr": "Un retour par le Cap ajouterait 10 à 14 jours aux trajets Asie–Europe."
+    }
+   },
+   {
+    "area": "buyer",
+    "dir": "watch",
+    "text": {
+     "en": "Keep a Cape option and rerouting clauses in 2027 contracts.",
+     "fr": "Garder une option Cap et des clauses de déroutement dans les contrats 2027."
+    }
+   }
+  ]
  }
 ]
