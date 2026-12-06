@@ -6,7 +6,7 @@
   let T; try { T = JSON.parse(el.textContent); } catch (e) { return; }
   const up = el.dataset.up || '', more = el.dataset.more || '→';
   const root = document.getElementById('main'); if (!root) return;
-  const skip = 'A,BUTTON,B,.fr1,.fr2,.fr3,H1,H2,H3,SVG,SCRIPT,STYLE,TEXTAREA,INPUT,LABEL,.gl,.tag,.label,.ticker,.maptop,.mapbox,.buypanel,.frh,.pb,dialog,table';
+  const skip = 'A,BUTTON,B,.steps,.chev,.kpi4,.scard,.bg,.wk,.fr1,.fr2,.fr3,H1,H2,H3,SVG,SCRIPT,STYLE,TEXTAREA,INPUT,LABEL,.gl,.tag,.label,.ticker,.maptop,.mapbox,.buypanel,.frh,.pb,dialog,table';
   const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const tip = document.createElement('div'); tip.className = 'gtip'; tip.hidden = true; document.body.appendChild(tip);
   let cur = null;

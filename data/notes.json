@@ -240,8 +240,8 @@
     "area": "leadtime",
     "dir": "down",
     "text": {
-     "en": "Suez saves about 10 to 14 days at sea compared with the Cape.",
-     "fr": "Suez évite environ 10 à 14 jours de mer par rapport au Cap."
+     "en": "Suez saves about 8 days at sea compared with the Cape (7 to 10 depending on speed).",
+     "fr": "Suez évite environ 8 jours de mer par rapport au Cap (7 à 10 selon la vitesse)."
     }
    },
    {
@@ -640,8 +640,8 @@
     "area": "leadtime",
     "dir": "watch",
     "text": {
-     "en": "A return to the Cape would add 10 to 14 days to Asia–Europe voyages.",
-     "fr": "Un retour par le Cap ajouterait 10 à 14 jours aux trajets Asie–Europe."
+     "en": "A return to the Cape would add about 8 days to Asia–Europe voyages.",
+     "fr": "Un retour par le Cap ajouterait environ 8 jours aux trajets Asie–Europe."
     }
    },
    {

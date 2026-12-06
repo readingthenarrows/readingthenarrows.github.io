@@ -288,8 +288,8 @@
    "fr": "La part du Cap est le nombre de transits au cap de Bonne-Espérance divisé par les transits au Cap et à Suez réunis. Elle mesure le choix entre les deux routes : quand elle monte, les navires évitent la mer Rouge."
   },
   "why": {
-   "en": "Going around the Cape adds about 10 to 14 days at sea between Asia and Northern Europe. More days at sea means more stock in transit for the buyer, and fewer ships available, which pushes freight prices up.",
-   "fr": "Le passage par le Cap ajoute environ 10 à 14 jours de mer entre l’Asie et l’Europe du Nord. Plus de jours en mer, c’est plus de stock en transit pour l’acheteur et moins de navires disponibles, ce qui pousse les prix du fret à la hausse."
+   "en": "Going around the Cape adds about 7 to 10 days at sea (about 8 at 16 knots) between Asia and Northern Europe. More days at sea means more stock in transit for the buyer, and fewer ships available, which pushes freight prices up.",
+   "fr": "Le passage par le Cap ajoute environ 7 à 10 jours de mer (environ 8 à 16 nœuds) entre l’Asie et l’Europe du Nord. Plus de jours en mer, c’est plus de stock en transit pour l’acheteur et moins de navires disponibles, ce qui pousse les prix du fret à la hausse."
   },
   "unit": {
    "en": "Percent of transits",

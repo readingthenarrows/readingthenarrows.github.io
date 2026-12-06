@@ -2,6 +2,31 @@
 {% block title %}{{ t.nav.method }}{% endblock %}
 {% block body %}
 {{ m.head(L('Method', 'Méthode'), L('Seven rules, one page each: what Narrows does, with what it can and cannot say.', 'Sept règles, une page chacune : ce que fait Narrows, avec ce que ça permet de dire et ce que ça ne permet pas.')) }}
+<section class="msum">
+  <h2>{{ L('Chokepoint traffic signals the price of freight: our model makes 31 % less error than a simple “nothing changes”', 'Le trafic des détroits annonce le prix du fret : notre modèle se trompe 31 % de moins qu’un simple « rien ne change »') }}</h2>
+  <ol class="chev">
+    <li><b>{{ L('We observe', 'On observe') }}</b><span>{{ L('Traffic through 6 chokepoints, every day', 'Le trafic de 6 détroits, chaque jour') }}</span><i>IMF PortWatch · AIS</i></li>
+    <li><b>{{ L('We compare', 'On compare') }}</b><span>{{ L('To a normal week (2019 and 2023)', 'À une semaine normale (2019 et 2023)') }}</span><i>{{ L('Gap in %', 'Écart en %') }}</i></li>
+    <li class="k"><b>{{ L('We forecast', 'On prévoit') }}</b><span>{{ L('Freight up, steady or down, 1 and 4 weeks ahead', 'Hausse, stable ou baisse du fret, à 1 et 4 semaines') }}</span><i>{{ L('3 models averaged', '3 modèles moyennés') }}</i></li>
+    <li><b>{{ L('We score ourselves', 'On se note') }}</b><span>{{ L('In public, every week, against “nothing changes”', 'En public, chaque semaine, contre « rien ne change »') }}</span><i>{{ L('RPS score', 'Score RPS') }}</i></li>
+  </ol>
+  <div class="kpi4">
+    <div><b class="g">−31 %</b><span>{{ L('error vs “nothing changes”', 'd’erreur par rapport à « rien ne change »') }}</span></div>
+    <div><b>59 %</b><span>{{ L('right directions (up / steady / down)', 'de bonnes directions (hausse / stable / baisse)') }}</span></div>
+    <div><b>452</b><span>{{ L('forecasts tested on past data', 'prévisions testées sur l’historique') }}</span></div>
+    <div><b>{{ L('1–4 wk', '1–4 sem.') }}</b><span>{{ L('lead of traffic over freight', 'd’avance du trafic sur le fret') }}</span></div>
+  </div>
+  <div class="trust">
+    <div class="tr-l"><h3>{{ L('How far to trust it? Average error, against the reference', 'À quel point se fier ? Erreur moyenne, comparée à la référence') }}</h3>
+      <div class="tb"><span>{{ L('“Nothing changes”', '« Rien ne change »') }}</span><span class="bar"><i style="width:100%"></i></span><b>{{ L("0.240", "0,240") }}</b></div>
+      <div class="tb"><span>Narrows</span><span class="bar"><i class="g" style="width:70%"></i></span><b>{{ L("0.167", "0,167") }}</b></div>
+      <p>{{ L('Shorter is better. RPS score: 0 = perfect. The reference repeats the past mix of ups, steadies and downs.', 'Plus la barre est courte, mieux c’est. Score RPS : 0 = parfait. La référence répète la répartition passée des hausses, stables et baisses.') }}</p></div>
+    <div class="tr-r"><h3>{{ L('Limits, stated plainly', 'Limites, dites franchement') }}</h3>
+      <div class="lim g"><b>{{ L('What we know well', 'Ce qu’on sait bien') }}</b><span>{{ L('The direction of Asia–Europe freight one week ahead.', 'La direction du fret Asie–Europe à 1 semaine.') }}</span></div>
+      <div class="lim n"><b>{{ L('What we know less', 'Ce qu’on sait moins') }}</b><span>{{ L('The exact size, and the 4-week horizon.', 'L’ampleur exacte, et l’horizon 4 semaines.') }}</span></div>
+      <div class="lim r"><b>{{ L('What we cannot know', 'Ce qu’on ne sait pas') }}</b><span>{{ L('A sudden shock (attack, peace deal) before it happens.', 'Un choc soudain (attaque, accord de paix) avant qu’il arrive.') }}</span></div></div>
+  </div>
+</section>
 <nav class="toc" aria-label="Sections"><a href="#normal"><span class="num">01</span> {{ L('Normal', 'Normale') }}</a><a href="#alerts"><span class="num">02</span> {{ L('Alerts', 'Alertes') }}</a><a href="#routes"><span class="num">03</span> {{ L('Routes', 'Routes') }}</a><a href="#model"><span class="num">04</span> {{ L('Model', 'Modèle') }}</a><a href="#scores"><span class="num">05</span> {{ L('Scores', 'Scores') }}</a><a href="#versions"><span class="num">06</span> {{ L('Versions', 'Versions') }}</a><a href="#limits"><span class="num">07</span> {{ L('Limits', 'Limites') }}</a></nav>
 <div class="slides">
 <section class="slide" id="normal"><header class="sl-top"><span class="label">01 · {{ L('Normal', 'Normale') }}</span><span class="label">Narrows · {{ L('Method', 'Méthode') }}</span></header>
