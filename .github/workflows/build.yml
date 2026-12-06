@@ -4,6 +4,7 @@ name: Build site
 on:
   schedule:
     - cron: "10 7 * * *"    # every day, after the Narrows daily collection (06:15 UTC)
+    - cron: "25 * * * *"    # every hour: picks up the hourly market odds; commits only if a page changed
     - cron: "15 17 * * 4"   # Thursday, after Drewry and the forecast lock
   workflow_dispatch:
   push:
