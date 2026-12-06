@@ -1,26 +1,31 @@
 {% extends "base.html" %}{% import "_macros.html" as m with context %}
 {% block title %}{{ t.nav.about }}{% endblock %}
 {% set courses = [
-  ('MITx SC0x', 'Supply Chain Analytics', [
+  ('', 'Supply Chain Analytics', [
      ('z = (x − μ) / σ', L('Standard score', 'Score z'), L('Alerts: a gap is marked beyond 2σ of the usual weekly variation, strong beyond 3σ.', 'Alertes : un écart est marqué au-delà de 2σ de la variation habituelle, fort au-delà de 3σ.'), 'method.html#alerts'),
      ('P(y ≤ k) = 1 / (1 + e^−(θₖ − βx))', L('Ordinal logistic regression', 'Régression logistique ordinale'), L('One of the three models: probability of down, stable or up.', 'Un des trois modèles : probabilité de baisse, stabilité ou hausse.'), 'method.html#model'),
      ('ρ(x, y) ≠ causality', L('Correlation vs causation', 'Corrélation et causalité'), L('Narrows measures a lead of traffic over prices, not a cause.', 'Narrows mesure une avance du trafic sur les prix, pas une cause.'), 'data.html'),
      (L('train ≤ t, test > t', 'apprentissage ≤ t, test > t'), L('Out-of-sample test', 'Test hors échantillon'), L('2024–2026 replayed week by week with only the data known that Thursday.', '2024–2026 rejoué semaine par semaine avec les seules données connues ce jeudi-là.'), 'outlook.html#scores')]),
-  ('MITx SC1x', 'Supply Chain Fundamentals', [
+  ('', 'Supply Chain Fundamentals', [
      ('Fₜ₊₁ = Aₜ', L('Naive forecast', 'Prévision naïve'), L('The “nothing changes” reference that Narrows has to beat.', 'La référence « rien ne change » que Narrows doit battre.'), 'outlook.html'),
      ('MA₇ = (Aₜ + … + Aₜ₋₆) / 7', L('Moving average', 'Moyenne mobile'), L('Transits shown as a 7-day average, like the prediction markets.', 'Transits affichés en moyenne sur 7 jours, comme les marchés de prédiction.'), 'index.html'),
      (L('Seasonal index = week / year average', 'Indice saisonnier = semaine / moyenne annuelle'), L('Seasonality', 'Saisonnalité'), L('The normal week: the same week of 2019 and 2023.', 'La semaine normale : la même semaine en 2019 et 2023.'), 'method.html#normal'),
      (L('Pipeline stock = D × L', 'Stock en transit = D × L'), L('Pipeline inventory', 'Stock en transit'), L('The Cape detour adds about 8 days at sea: more stock in transit for the buyer.', 'Le détour par le Cap ajoute environ 8 jours de mer : plus de stock en transit pour l’acheteur.'), 'glossary/cape-share.html')]),
-  ('MITx SC3x', 'Supply Chain Dynamics', [
+  ('', 'Supply Chain Dynamics', [
      ('L = λ × W', L('Little’s law', 'Loi de Little'), L('Longer voyages tie up more ships at sea for the same flow: less capacity, dearer freight.', 'Des trajets plus longs immobilisent plus de navires pour le même flux : moins de capacité, fret plus cher.'), 'glossary/cape-share.html'),
      (L('delay τ in a feedback loop', 'délai τ dans une boucle'), L('Delays and feedback', 'Délais et rétroaction'), L('Traffic moves first, prices follow: Narrows measures that delay.', 'Le trafic bouge d’abord, les prix suivent : Narrows mesure ce délai.'), 'data.html')]),
-  ('SKEMA', 'Advanced Supply Chain Risk Management', [
-     (L('Risk = probability × impact', 'Risque = probabilité × impact'), L('Risk assessment', 'Évaluation du risque'), L('Each news note gives a direction, a strength and an expected delay.', 'Chaque fiche news donne une direction, une force et un délai attendu.'), 'notes.html'),
-     (L('early warning', 'alerte précoce'), L('Early-warning system', 'Système d’alerte précoce'), L('The map of six chokepoints and their alert levels.', 'La carte des six détroits et leurs niveaux d’alerte.'), 'index.html')]),
-  ('SKEMA', 'Strategic Procurement', [
+  ('', 'Advanced Supply Chain Risk Management', [
+     (L('GSCPI = Baltic Dry + Harpex + air freight + PMI', 'GSCPI = Baltic Dry + Harpex + fret aérien + PMI'), L('Reading the real economy', 'Lire l’économie réelle'), L('The New York Fed reads supply-chain pressure from freight indices and surveys; Narrows reads it from the chokepoints.', 'La Fed de New York lit la pression sur les chaînes d’approvisionnement dans les indices de fret et les enquêtes ; Narrows la lit dans les détroits.'), 'data.html'),
+     (L('prepare → respond → recover', 'se préparer → réagir → se rétablir'), L('Supply-chain resilience', 'Résilience de la chaîne'), L('Narrows works on the first step: seeing the disruption coming.', 'Narrows travaille la première étape : voir venir la rupture.'), 'index.html'),
+     (L('risk triggers (premortem)', 'déclencheurs de risque (pré-mortem)'), L('Early warning', 'Alerte précoce'), L('The six chokepoints and their alert levels are the triggers a buyer watches.', 'Les six détroits et leurs niveaux d’alerte sont les déclencheurs qu’un acheteur surveille.'), 'method.html#alerts'),
+     (L('lean vs resilient', 'lean ou résilient'), L('How much resilience to buy', 'Combien de résilience acheter'), L('The buyer box: book early, keep a Cape option, add margin, only when the data says so.', 'L’encadré acheteur : réserver tôt, garder une option Cap, ajouter de la marge, seulement quand les données le disent.'), 'index.html')]),
+  ('', 'Leadership, Resilience and Supply Chain Disruptions', [
+     (L('signal → decision → action', 'signal → décision → action'), L('Leading through a crisis', 'Piloter une crise'), L('A procurement director’s account of the chip shortage: the earlier the signal, the more options remain.', 'Le récit d’un directeur achats pendant la crise des semi-conducteurs : plus le signal arrive tôt, plus il reste d’options.'), 'notes.html')]),
+  ('', 'Strategic Procurement', [
+     (L('internal + market assessment → strategy → bid → contract', 'diagnostic interne + marché → stratégie → appel d’offres → contrat'), L('Sourcing process', 'Processus de sourcing'), L('Narrows feeds the market-assessment step for freight.', 'Narrows nourrit l’étape « diagnostic du marché » pour le fret.'), 'outlook.html'),
      (L('spot vs contract', 'spot ou contrat'), L('Buying strategy', 'Stratégie d’achat'), L('Why a buyer follows the WCI spot rate and the EC futures.', 'Pourquoi un acheteur suit le taux spot WCI et le contrat EC.'), 'glossary/spot-rate.html'),
      (L('cost per item = freight / items per box', 'coût/article = fret / articles par conteneur'), L('Landed cost', 'Coût rendu'), L('The worked example on every freight entry of the glossary.', 'L’exemple chiffré de chaque fiche fret du lexique.'), 'glossary/wci.html')]),
-  ('SKEMA', 'Research Methods', [
+  ('', 'Research Methods', [
      ('RPS = ½ Σₖ (Pₖ − Oₖ)²', L('Ranked probability score', 'Score RPS'), L('Every forecast is scored; gain = 1 − RPS / RPS of “nothing changes”.', 'Chaque prévision est notée ; gain = 1 − RPS / RPS de « rien ne change ».'), 'glossary/rps.html'),
      (L('pre-registration', 'pré-enregistrement'), L('Locked forecasts', 'Prévisions verrouillées'), L('Locked every Thursday before the outcome, dated on GitHub, never deleted.', 'Verrouillées chaque jeudi avant le résultat, datées sur GitHub, jamais effacées.'), 'method.html#scores')])] %}
 {% block body %}

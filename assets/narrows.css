@@ -657,3 +657,4 @@ a.gcard:hover{border-color:var(--ink)}a.gcard:hover b{text-decoration:underline}
 .lang{height:36px;box-sizing:border-box}.lang a,.lang span{display:flex;align-items:center;justify-content:center;width:36px;min-width:0;padding:0;font-size:12px}
 .themebtn{width:36px;height:36px;box-sizing:border-box;border-color:var(--ink)}
 .idc{align-items:baseline}.idc dd{line-height:1.45}
+.crs-c:last-child:nth-child(3n+1){grid-column:1/-1}.crs-c:last-child:nth-child(3n+1) .crs-i{display:inline-grid;width:calc(50% - 4px);vertical-align:top}
