@@ -1,16 +1,34 @@
 # readingthenarrows.github.io
 
-Website of [Narrows](https://github.com/readingthenarrows/Narrows): six maritime chokepoints and what they mean for Asia–Europe container freight.
+Website of [Narrows](https://github.com/readingthenarrows/Narrows): ship traffic through six maritime chokepoints, and weekly forecasts of Asia–Europe container freight, scored in public.
 
-Live at **https://readingthenarrows.github.io**. Launch planned for 17 December 2026; a holding page is online until then.
+Live at **https://readingthenarrows.github.io** from 15 December 2026. English at the root, French under `/fr/`.
 
-## Preview
+## Pages
 
-The site in progress lives at **https://readingthenarrows.github.io/preview/** (French: `/preview/fr/`).
+| Page | What it shows |
+| --- | --- |
+| Map | The six chokepoints this week against a normal week, routes, news cards |
+| Data | Freight indices, futures and chokepoint traffic since 2019, with downloads |
+| Outlook | This week's forecasts, the model's score period by period, prediction-market odds for comparison |
+| Glossary | Freight and traffic terms, each with its live value |
+| Method | The seven rules behind the forecasts, and their limits |
+| About · Sources | The project, and where every figure comes from |
 
-- `templates/` – pages (Jinja), shared header, market ticker and footer in `base.html`
-- `assets/narrows.css` – brand guidelines VF (stone, ink, Geist + Geist Mono)
-- `scripts/build.py` – builds `preview/` from the public data of [readingthenarrows/Narrows](https://github.com/readingthenarrows/Narrows)
-- `.github/workflows/build.yml` – rebuilds every day after the data collection, and on Thursdays after the lock
+## How it is built
 
-Build locally: `python scripts/build.py --data ../Narrows --out preview`
+- `scripts/build.py` renders the Jinja templates in `templates/` into static HTML, in both languages, from the public data of [readingthenarrows/Narrows](https://github.com/readingthenarrows/Narrows).
+- `assets/` holds the styles (`narrows.css`), the map and the charts (plain JavaScript), and the self-hosted Geist fonts.
+- `.github/workflows/build.yml` rebuilds the site every hour, after the daily data collection, and on Thursdays after the forecasts are locked. It commits only when a page changes.
+
+Build locally:
+
+```
+python scripts/build.py --data ../Narrows --out preview
+```
+
+## Data
+
+Traffic comes from IMF PortWatch. Drewry World Container Index values are shown with credit and are not redistributed in the downloads. Full source list and conditions: [Sources](https://readingthenarrows.github.io/sources.html).
+
+Information only. Not investment advice.

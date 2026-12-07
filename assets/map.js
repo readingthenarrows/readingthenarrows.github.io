@@ -203,6 +203,17 @@
         t.parentNode.insertBefore(ln, t.parentNode.firstChild.nextSibling);
         t.parentNode.insertBefore(bg, t);
       });
+      // labels never overlap: strait labels and roses first, then ports in rank order, sea names last
+      // (D.ports is sorted by PortWatch container calls); a label that would collide is dropped, its square stays
+      const hit = (a, b) => a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height;
+      const pad = (b, p) => ({ x: b.x - p, y: b.y - p, width: b.width + 2 * p, height: b.height + 2 * p });
+      const taken = [...top.querySelectorAll('text.lbl, g.cp[data-note] > circle:last-of-type')].map((e) => pad(e.getBBox(), 2));
+      top.querySelectorAll('text.port').forEach((t) => {
+        const b = pad(t.getBBox(), 1.5);
+        if (taken.some((o) => hit(b, o))) t.remove(); else taken.push(b);
+      });
+      const o0 = top.getBoundingClientRect();
+      box.querySelectorAll('text.sea').forEach((t) => { const r = t.getBoundingClientRect(), b = { x: r.left - o0.left, y: r.top - o0.top, width: r.width, height: r.height }; if (taken.some((o) => hit(b, o))) t.remove(); });
       if (zoomed && !detail && !detailWanted) {
         detailWanted = true;
         fetch('/assets/geo/detail.json?v=' + (D.v || '')).then((r) => (r.ok ? r.json() : Promise.reject(r.status))).then((g) => { detail = g; render(); }).catch(() => {});
