@@ -147,7 +147,7 @@
       const perStrait = {};
       (D.notes || []).forEach((n, i) => {
         if (!n.rose) return;
-        const sp = S[n.strait], kk = perStrait[n.strait] = (perStrait[n.strait] || 0) + 1;
+        const sk = n.own ? 'own' + i : n.strait, sp = n.own ? null : S[n.strait], kk = perStrait[sk] = (perStrait[sk] || 0) + 1;
         const side = sp && (sp.anchor === 'start' || (small && (sp.key === 'suez' || sp.key === 'hormuz'))) ? -1 : 1;
         const [sx, sy] = sp ? P(sp.lon, sp.lat) : P(n.lon, n.lat), x = sx + side * (15 + (kk - 1) * 22), y = sy - 15;
         const on = sel === 'n' + i || hov === 'n' + i, r = (small ? 9 : 10) + (hov === 'n' + i ? 2 : 0);
@@ -291,12 +291,12 @@
         <p class="label" style="margin:0">${esc(n.sources_line)}</p>`;
       panel.hidden = false; fillSpark(n.hist || st.hist, n.date);
     }
-    function focusRoute() { if (!sel || !String(sel).startsWith('n')) return null; const n = D.notes[+String(sel).slice(1)]; return n ? n.corridor_key : null; }
+    function focusRoute() { if (!sel || !String(sel).startsWith('n')) return null; const n = D.notes[+String(sel).slice(1)]; return n && (D.routes || {})[n.corridor_key] ? n.corridor_key : null; }
     function select(key) {
       sel = key; render();
       if (String(key).startsWith('n')) {
         showNote(+key.slice(1));
-        const n = D.notes[+key.slice(1)], st = n && S[n.strait];
+        const n = D.notes[+key.slice(1)], st = n && (n.own ? { lon: n.lon, lat: n.lat } : S[n.strait]);
         if (st && !D.compact) { z = Math.max(minZ(), Math.min(14, Math.max(z, minZ() * 2.4))); cx = mx(st.lon) * k0; cy = -my(st.lat) * k0; clampView(); render(); }
       } else showStrait(key);
     }

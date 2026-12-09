@@ -51,7 +51,7 @@ T = {
                     "suez": "Suez", "cape": "Cape", "gibraltar": "Gibraltar"},
         "series": {"ec": "EC futures", "brent": "Brent", "maersk": "Maersk", "hapag": "Hapag-Lloyd",
                    "shanghai_rotterdam": "WCI Shanghai→Rotterdam", "shanghai_genoa": "WCI Shanghai→Genoa", "composite": "WCI composite"},
-        "corridors": {"red_sea_suez": "Suez route", "cape": "Cape route", "gulf_hormuz": "Gulf route", "asia": "Asian ports"},
+        "corridors": {"red_sea_suez": "Suez route", "cape": "Cape route", "gulf_hormuz": "Gulf route", "asia": "Asian ports", "europe": "North Europe ports"},
         "corridor_role": {"red_sea_suez": "The shortest way, through the Red Sea and the Suez Canal", "cape": "The detour around Africa, about 8 days longer", "gulf_hormuz": "Oil and gas from the Gulf, through Hormuz"},
         "state": {"below": "Below normal", "normal": "Normal", "above": "Above normal"},
         "level": {"red": "Strong gap", "orange": "Marked gap", "green": "Usual range"},
@@ -84,7 +84,7 @@ T = {
                     "suez": "Suez", "cape": "Cap", "gibraltar": "Gibraltar"},
         "series": {"ec": "Futures EC", "brent": "Brent", "maersk": "Maersk", "hapag": "Hapag-Lloyd",
                    "shanghai_rotterdam": "WCI Shanghai→Rotterdam", "shanghai_genoa": "WCI Shanghai→Gênes", "composite": "WCI composite"},
-        "corridors": {"red_sea_suez": "Route de Suez", "cape": "Route du Cap", "gulf_hormuz": "Route du Golfe", "asia": "Ports d’Asie"},
+        "corridors": {"red_sea_suez": "Route de Suez", "cape": "Route du Cap", "gulf_hormuz": "Route du Golfe", "asia": "Ports d’Asie", "europe": "Ports d’Europe du Nord"},
         "corridor_role": {"red_sea_suez": "La plus courte, par la mer Rouge et le canal de Suez", "cape": "Le détour par l’Afrique, environ 8 jours de plus", "gulf_hormuz": "Le pétrole et le gaz du Golfe, par Ormuz"},
         "state": {"below": "Sous la normale", "normal": "Normal", "above": "Au-dessus de la normale"},
         "level": {"red": "Écart fort", "orange": "Écart marqué", "green": "Écart habituel"},
@@ -475,7 +475,7 @@ def note_view(n: dict, lang: str, rows: list[dict]) -> dict:
     series = n["chart"].get("series")
     chart_lbl = (L_(lang, "Container ships per day · ", "Porte-conteneurs par jour · ") if series == "container" else L_(lang, "Ships per day · ", "Navires par jour · ")) + t["straits"][n["chart"]["key"]]
     return {"id": n["id"], "url": f"notes/{n['id']}.html", "date": n["date"], "date_txt": f"{d.day} {t['months'][d.month - 1]} {d.year}",
-            "strait": n["strait"], "corridor": t["corridors"][n["corridor"]], "corridor_key": n["corridor"], "lon": n["lon"], "lat": n["lat"],
+            "strait": n["strait"], "corridor": t["corridors"][n["corridor"]], "corridor_key": n["corridor"], "lon": n["lon"], "lat": n["lat"], "own": n.get("anchor") == "own",
             "type": n["type"][lang], "title": n["title"][lang], "summary": n["summary"][lang], "happened": n["happened"][lang],
             "traffic_fx": n["traffic_fx"][lang], "fx_dir": n["freight_fx"]["dir"], "fx_txt": f"{icon} {fx[lang]}",
             "fx_strength": n["freight_fx"]["strength"][lang], "fx_delay": n["freight_fx"]["delay"][lang], "freight_fx": n["freight_fx"][lang],
@@ -792,7 +792,7 @@ def build(data_dir: Path, out: Path, today: dt.date | None = None, private: Path
         for n in notes:
             mp = map_payload(d, lang, alert_rows)
             i = next(j for j, q in enumerate(mp["notes"]) if q["id"] == n["id"])
-            lon, lat = GEO[n["strait"]][0], GEO[n["strait"]][1]
+            lon, lat = (n["lon"], n["lat"]) if n["own"] else (GEO[n["strait"]][0], GEO[n["strait"]][1])
             mp["focus"] = [lon - 17, lat - 10, lon + 17, lat + 10]
             mp["compact"] = True
             mp["start"] = f"n{i}"
