@@ -32,3 +32,7 @@ python scripts/build.py --data ../Narrows --out preview
 Traffic comes from IMF PortWatch. Drewry World Container Index values are shown with credit and are not redistributed in the downloads. Full source list and conditions: [Sources](https://readingthenarrows.github.io/sources.html).
 
 Information only. Not investment advice.
+
+## License
+
+Code under the [MIT license](LICENSE). Texts, news cards and charts under [CC BY 4.0](LICENSE-TEXT.md). Third-party data keeps the terms of its source.

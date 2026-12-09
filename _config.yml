@@ -1,0 +1,11 @@
+# GitHub Pages: publish only the built site, not the working files of this repository.
+exclude:
+  - CLAUDE.md
+  - README.md
+  - LICENSE
+  - LICENSE-TEXT.md
+  - templates
+  - scripts
+  - data
+  - .github
+  - .gitignore

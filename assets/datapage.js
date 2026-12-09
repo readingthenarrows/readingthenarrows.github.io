@@ -21,14 +21,14 @@
       scTake: (s, r, c) => (r < 0 ? `Since 2023: the fewer ships through ${s}, the dearer Asia–Europe freight (correlation ${c}).` : `Since 2023: the more ships via ${s}, the dearer Asia–Europe freight (correlation ${c}).`), contract: 'Front contract', rolled: 'roll from', wow: 'vs previous week', yoy: 'vs a year earlier', since: (d) => `Since ${d}`, sinceLow: (d) => `since ${d}`, vsStart: 'change since the start', interp: 'interpolated', na: 'n/a', during: 'During', period: 'over the period', from: 'from', to: 'to', start: 'Start of period', asof: 'Latest Drewry release', noData: 'No data for this period', ecSince: 'EC futures start in August 2023', pick: 'Select at least one series', dashed: 'dashed', twoMax: 'Two units at most in two-axis mode; hidden: ', shown: (n, t) => `Showing ${n} of ${t} weeks`, ongoing: 'ongoing',
       llAria: (t) => `Early signals for ${t}`, llVal: (c, l, n) => (n ? `${c} \u00b7 ${l} wk` : `${c} \u00b7 ${l} week${l > 1 ? 's' : ''} ahead`), llNone: 'no early signal',
       cxTake: (t, o, ro, rb, re) => `${t} moves with ${o} (${ro}) but not with Brent (${rb}); during the Red Sea detour, EC futures tracked it at ${re}.`,
-      scL: (s) => `\u25a0 ${s} traffic vs 2019 (%), left`, scR: 'Shanghai \u2192 Rotterdam ($/40ft), right \u25a0', scTip: (s) => `${s} vs 2019` },
+      scL: (s) => `\u25a0 ${s} traffic vs 2019 (%), left`, scR: 'Shanghai \u2192 Rotterdam (index, 2019 = 100), right \u25a0', scTip: (s) => `${s} vs 2019` },
     fr: { week: 'Semaine du', value: 'Valeur', corrWord: 'Corrélation', weeksN: 'Semaines utilisées',
       lagLabel: (l) => (l === 0 ? 'Même semaine' : l > 0 ? `Série en avance de ${l} sem.` : `Série en retard de ${-l} sem.`),
       llTake: (s, t, l, c, c0) => (l > 0 ? `${s} bouge en premier : son lien le plus fort avec ${t} est à ${l} semaine${l > 1 ? 's' : ''} d’avance (corrélation ${c}, contre ${c0} la même semaine).` : l === 0 ? `${s} et ${t} bougent la même semaine (corrélation ${c}) ; pas d’avance.` : `${s} suit ${t} avec ${-l} semaine${l < -1 ? 's' : ''} de retard (corrélation ${c}).`),
       scTake: (s, r, c) => (r < 0 ? `Depuis 2023 : moins il passe de navires par ${s}, plus le fret Asie–Europe est cher (corrélation ${c}).` : `Depuis 2023 : plus il passe de navires par ${s}, plus le fret Asie–Europe est cher (corrélation ${c}).`), contract: 'Contrat front', rolled: 'relais de', wow: 'vs semaine précédente', yoy: 'vs un an plus tôt', since: (d) => `Depuis le ${d}`, sinceLow: (d) => `depuis le ${d}`, vsStart: 'variation depuis le départ', interp: 'interpolée', na: 'n.d.', during: 'Pendant', period: 'sur la période', from: 'du', to: 'au', start: 'Début de période\u00a0', asof: 'Dernière publication Drewry\u00a0', noData: 'Pas de données sur cette période', ecSince: 'Le contrat EC démarre en août 2023', pick: 'Choisissez au moins une série', dashed: 'pointillés', twoMax: '2 unités maximum en mode 2 axes ; masqué : ', shown: (n, t) => `${n} semaines affichées sur ${t}`, ongoing: 'en cours',
       llAria: (t) => `Signaux avanc\u00e9s pour ${t}`, llVal: (c, l, n) => (n ? `${c} \u00b7 ${l} sem.` : `${c} \u00b7 ${l} sem. d’avance`), llNone: 'pas de signal avanc\u00e9',
       cxTake: (t, o, ro, rb, re) => `${t} bouge avec ${o} (${ro}) mais pas avec le Brent (${rb}) ; pendant le d\u00e9tour par la mer Rouge, le contrat EC le suivait \u00e0 ${re}.`,
-      scL: (s) => `\u25a0 Trafic ${s} vs 2019 (%), gauche`, scR: 'Shanghai \u2192 Rotterdam ($/40ft), droite \u25a0', scTip: (s) => `${s} vs 2019` },
+      scL: (s) => `\u25a0 Trafic ${s} vs 2019 (%), gauche`, scR: 'Shanghai \u2192 Rotterdam (indice, 2019 = 100), droite \u25a0', scTip: (s) => `${s} vs 2019` },
   };
   const COL = {};
   const readCOL = () => {
@@ -94,6 +94,11 @@
   const T = () => TXT[NR.lang];
   const label = (k) => SERIES[k][NR.lang];
   const unit = (k) => (NR.lang === 'fr' && UNIT_FR[SERIES[k].unit]) || SERIES[k].unit;
+  // Drewry WCI: charts carry an index (2019 average = 100); real $ only for the last weeks (licence)
+  const DREWRY = new Set(['rotterdam', 'genoa', 'los_angeles', 'shanghai_new_york', 'composite', 'rotterdam_shanghai', 'los_angeles_shanghai', 'new_york_rotterdam', 'rotterdam_new_york', 'rotterdam_eur', 'genoa_eur']);
+  const idxBase = (k) => { const b = dash.data('drewry_index_base'); return (b.status === 'ok' && b.data[k]) || 2019; };
+  const unitC = (k) => (DREWRY.has(k) ? (NR.lang === 'fr' ? 'indice, ' + idxBase(k) + ' = 100' : 'index, ' + idxBase(k) + ' = 100') : unit(k));
+  const recentLast = (k) => { const d = dash.data('drewry_recent'); if (!ok(d)) return null; const [, l] = firstLast(d.data, k); return l ? { week: l.week, v: l[k] } : null; };
   const fmtVal = (k, v) => (v === null || v === undefined || isNaN(v) ? '' : L().num.format(',.' + ((SERIES[k] && SERIES[k].dec) || 0) + 'f')(v));
   const fmtDate = (s) => (s ? L().time.utcFormat(L().date)(typeof s === 'string' ? parse(s) : s).trim() : '—');
   const fmtPct = (v) => L().num.format('+.1f')(v) + ' %';
@@ -463,12 +468,12 @@
   };
   dash.draw('ix_value', (el) => {
     const k = el.dataset.k;
-    const l = ixLast(k);
+    const l = DREWRY.has(k) ? recentLast(k) : ixLast(k);
     if (!l) { el.textContent = '—'; el.removeAttribute('data-where'); return; }
     el.setAttribute('data-where', 'week=' + l.week);
     el.textContent = fmtVal(k, l.v);
   });
-  dash.draw('ix_date', (el) => { const l = ixLast(el.dataset.k); el.textContent = l ? fmtDate(l.week) : '—'; });
+  dash.draw('ix_date', (el) => { const l = DREWRY.has(el.dataset.k) ? recentLast(el.dataset.k) : ixLast(el.dataset.k); el.textContent = l ? fmtDate(l.week) : '—'; });
   dash.draw('ix_chg', (el) => {
     const k = el.dataset.k;
     const rows = ixRows();
@@ -476,7 +481,7 @@
     el.style.color = '';
     if (!f || !l || f === l) { el.textContent = '—'; return; }
     const pct = (l[k] / f[k] - 1) * 100;
-    el.textContent = fmtPct(pct) + ' (' + L().num.format('+,.' + SERIES[k].dec + 'f')(l[k] - f[k]) + ') ' + T().sinceLow(fmtDate(f.week));
+    el.textContent = fmtPct(pct) + (DREWRY.has(k) ? ' ' : ' (' + L().num.format('+,.' + SERIES[k].dec + 'f')(l[k] - f[k]) + ') ') + T().sinceLow(fmtDate(f.week));
     el.style.color = signColor(pct);
   });
   dash.draw('ix_chart', (el) => {
@@ -534,7 +539,7 @@
         const wow = q && i - j === 1 ? (p.v / q.v - 1) * 100 : null;
         const cc = wow === null ? COL.muted : signColor(wow);
         dot(y(p.v), cc);
-        tipRow(tip, cc, T().value, fmtVal(k, p.v) + ' ' + unit(k) + (p.interp ? ' · ' + T().interp : ''));
+        tipRow(tip, cc, T().value, fmtVal(k, p.v) + ' ' + unitC(k) + (p.interp ? ' · ' + T().interp : ''));
         if (wow !== null) tipRow(tip, cc, T().wow, fmtPct(wow));
         tipRow(tip, signColor(p.v - base), T().since(fmtDate(valid[0].t)), fmtPct((p.v / base - 1) * 100));
         if (k === 'ec_front' && rows[i].ec_contract) {
@@ -614,11 +619,11 @@
           let txt = T().na;
           if (p.raw !== null && p.raw !== undefined) {
             dot(yOf(s)(p.v), s.color);
-            if (mode === 'pct') txt = fmtVal(s.k, p.raw) + ' ' + unit(s.k) + ' · ' + fmtPct(p.v);
+            if (mode === 'pct') txt = fmtVal(s.k, p.raw) + ' ' + unitC(s.k) + ' · ' + fmtPct(p.v);
             else if (mode === 'vs19' || mode === 'yoy') {
               const ships = rows[i][s.k];
               txt = (ships !== null && ships !== undefined ? fmtVal(s.k, ships) + ' ' + unit(s.k) + ' · ' : '') + fmtPct(p.v) + ' ' + (mode === 'yoy' ? 'N-1' : 'vs 2019');
-            } else txt = fmtVal(s.k, p.raw) + ' ' + unit(s.k);
+            } else txt = fmtVal(s.k, p.raw) + ' ' + unitC(s.k);
             if (p.interp) txt += ' · ' + T().interp;
           }
           tipRow(tip, s.color, label(s.k), txt, s.dashed);
@@ -827,7 +832,7 @@
         if (def(a)) { dot(yT(a.v), tc); tipRow(tip, tc, T().scTip(label(NR.scx)), fmtPct(a.v)); }
         const ships = rows[i][NR.scx];
         if (ships !== null && ships !== undefined) tipRow(tip, tc, unit(NR.scx), fmtVal(NR.scx, ships));
-        if (def(b)) { dot(yP(b.v), pc); tipRow(tip, pc, 'Shanghai → Rotterdam', fmtVal('rotterdam', b.v) + ' $/40ft'); }
+        if (def(b)) { dot(yP(b.v), pc); tipRow(tip, pc, 'Shanghai → Rotterdam', fmtVal('rotterdam', b.v) + ' ' + unitC('rotterdam')); }
       },
       scopes: ['all', 'eu'],
     });
@@ -849,7 +854,7 @@
       const tr = document.createElement('tr');
       tr.dataset.key = r.id;
       if (r.date !== lastDate) tr.className = 'nr-evrow';
-      const cells = [r.date !== lastDate ? (NR.lang === 'fr' ? r.event_fr : r.event_en) : '', r.date !== lastDate ? fmtDate(r.date) : '', label(r.index), fmtVal(r.index, r.base) + ' ' + unit(r.index)];
+      const cells = [r.date !== lastDate ? (NR.lang === 'fr' ? r.event_fr : r.event_en) : '', r.date !== lastDate ? fmtDate(r.date) : '', label(r.index), fmtVal(r.index, r.base) + ' ' + unitC(r.index)];
       lastDate = r.date;
       cells.forEach((t, i) => { const td = document.createElement('td'); td.textContent = t; if (i === 0) td.className = 'nr-evname'; tr.append(td); });
       for (const h of ['h1', 'h4', 'h12']) {

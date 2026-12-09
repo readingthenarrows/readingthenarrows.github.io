@@ -36,7 +36,6 @@ T = {
         "vs_normal": "vs normal",
         "menu": "Menu",
         "skip": "Skip to content",
-        "preview": "Preview of the site in progress · launch 17 December 2026 · figures are real, pages are being built one by one.",
         "foot_sources": "Sources",
         "foot_sources_txt": "IMF PortWatch · Drewry World Container Index · INE Shanghai via Sina · Yahoo Finance · Kalshi · Polymarket",
         "foot_all_sources": "All sources and their terms",
@@ -70,7 +69,6 @@ T = {
         "vs_normal": "vs normale",
         "menu": "Menu",
         "skip": "Aller au contenu",
-        "preview": "Aperçu du site en construction · lancement le 17 décembre 2026 · les chiffres sont réels, les pages se construisent une par une.",
         "foot_sources": "Sources",
         "foot_sources_txt": "IMF PortWatch · Drewry World Container Index · INE Shanghai via Sina · Yahoo Finance · Kalshi · Polymarket",
         "foot_all_sources": "Toutes les sources et leurs conditions",
@@ -587,6 +585,44 @@ def line_chart(rows: list[dict], key: str, lang: str, n: int = 26, unit: str = "
     return "".join(g)
 
 
+# Drewry WCI is licensed: the public page shows the history as an index (2019 average = 100, rounded to
+# whole points) and real prices only for the last RECENT_WEEKS weeks, so the raw series is never published.
+DREWRY_KEYS = ["rotterdam", "genoa", "los_angeles", "shanghai_new_york", "composite", "rotterdam_shanghai",
+               "los_angeles_shanghai", "new_york_rotterdam", "rotterdam_new_york", "rotterdam_eur", "genoa_eur"]
+RECENT_WEEKS = 12
+
+
+def protect_drewry(dpd: dict) -> dict:
+    out = dict(dpd)
+    wide = dpd.get("weekly_wide", [])
+    base = {}
+    for k in DREWRY_KEYS:
+        vals = [r[k] for r in wide if r.get(k) is not None]
+        y19 = [r[k] for r in wide if r.get(k) is not None and str(r["week"]).startswith("2019")]
+        ref = y19 if len(y19) >= 10 else vals[:52]
+        if ref:
+            base[k] = sum(ref) / len(ref)
+    idx = lambda k, v: None if v is None or k not in base else round(100 * v / base[k])
+    weeks = sorted({r["week"] for r in wide})
+    recent = set(weeks[-RECENT_WEEKS:])
+    out["weekly_wide"] = [{k: (idx(k, v) if k in DREWRY_KEYS else v) for k, v in r.items()} for r in wide]
+    pct = {f"{k}_{s}" for k in DREWRY_KEYS for s in ("wow", "4w", "13w")}
+
+    def cell(k, v, rec):
+        if rec or v is None:
+            return v
+        if k in DREWRY_KEYS:
+            return None
+        return round(v) if k in pct else v           # older weekly changes to the nearest whole %
+    out["weekly_table"] = [{k: cell(k, v, r["week"] in recent) for k, v in r.items()} for r in dpd.get("weekly_table", [])]
+    out["drewry_recent"] = [{k: r.get(k) for k in ["week"] + DREWRY_KEYS} for r in wide if r["week"] in recent]
+    out["event_moves"] = [dict(r, base=idx(r["index"], r.get("base")) if r.get("index") in DREWRY_KEYS else r.get("base"))
+                          for r in dpd.get("event_moves", [])]
+    out["drewry_index_base"] = {k: (2019 if any(str(r["week"]).startswith("2019") and r.get(k) is not None for r in wide) else
+                                    int(str(next(r["week"] for r in wide if r.get(k) is not None))[:4])) for k in base}
+    return out
+
+
 def _money(x: float, lang: str, dec: int = 0) -> str:
     return (fmt_num(x, lang, dec) + "\u00a0$") if lang == "fr" else ("$" + fmt_num(x, lang, dec))
 
@@ -658,7 +694,10 @@ def next_forecast(today: dt.date) -> dt.date:
 
 
 # ---------------------------------------------------------------- build
-def build(data_dir: Path, out: Path, today: dt.date | None = None, private: Path | None = None) -> None:
+SITE_URL = "https://readingthenarrows.github.io"
+
+
+def build(data_dir: Path, out: Path, today: dt.date | None = None, private: Path | None = None, public: bool = False) -> None:
     global DATA_DIR
     DATA_DIR = data_dir
     today = today or dt.date.today()
@@ -668,7 +707,7 @@ def build(data_dir: Path, out: Path, today: dt.date | None = None, private: Path
     _sys.path.insert(0, str(ROOT / "scripts"))
     from datapage import build_data
     dpd = build_data(data_dir, private)
-    data_json = json.dumps(dpd, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    data_json = json.dumps(protect_drewry(dpd), ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     data_body = (ROOT / "templates" / "_data_body.html").read_text(encoding="utf-8")
     alert_rows = read_csv(data_dir / "data" / "clean" / "alerts.csv")
     env = Environment(loader=FileSystemLoader(ROOT / "templates"), autoescape=select_autoescape(["html"]),
@@ -712,6 +751,7 @@ def build(data_dir: Path, out: Path, today: dt.date | None = None, private: Path
             "pages": PAGES,
             "files": {k: f for k, f, _ in PAGES},
             "other_prefix": "fr/" if lang == "en" else "../",
+            "public": public, "site_url": SITE_URL, "lang_path": "fr/" if lang == "fr" else "",
             "corridors": corridor_view(d, lang),
             "week_label": week_label(week_end, int(any_strait["iso_week"]), lang),
             "map_title": map_title(d, lang),
@@ -771,7 +811,29 @@ def build(data_dir: Path, out: Path, today: dt.date | None = None, private: Path
             gctx = dict(ctx, file=f"glossary/{g['id']}.html", other_prefix=("../fr/" if lang == "en" else "../../"), up="../")
             html = env.get_template("glossary_entry.html").render(page="glossary", g=g, gnames=gnames, **gctx)
             (base / "glossary" / f"{g['id']}.html").write_text(html, encoding="utf-8")
-    print(f"built {len(PAGES)} pages x 2 languages into {out}")
+    if public:
+        write_launch_files(out)
+    print(f"built {len(PAGES)} pages x 2 languages into {out}" + (" (public)" if public else ""))
+
+
+def write_launch_files(out: Path) -> None:
+    """Launch only: robots.txt, sitemap.xml, and redirects from the old /preview/ addresses."""
+    pages = sorted(p.relative_to(out).as_posix() for p in out.rglob("*.html")
+                   if not p.relative_to(out).as_posix().startswith(("preview/", "templates/", "assets/")))
+    today = dt.date.today().isoformat()
+    urls = "".join(f"  <url><loc>{SITE_URL}/{'' if p == 'index.html' else p}</loc><lastmod>{today}</lastmod></url>\n" for p in pages)
+    (out / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n'
+                                     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + "</urlset>\n", encoding="utf-8")
+    (out / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n", encoding="utf-8")
+    old = ROOT / "preview"
+    if out.resolve() == ROOT.resolve():          # launched site at the root: old /preview/ addresses redirect
+        for p in pages:
+            f = old / p
+            f.parent.mkdir(parents=True, exist_ok=True)
+            target = f"{SITE_URL}/{'' if p == 'index.html' else p}"
+            f.write_text(f'<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex">'
+                         f'<link rel="canonical" href="{target}"><meta http-equiv="refresh" content="0; url={target}">'
+                         f'<a href="{target}">{target}</a>', encoding="utf-8")
 
 
 if __name__ == "__main__":
@@ -779,6 +841,7 @@ if __name__ == "__main__":
     ap.add_argument("--data", type=Path, required=True, help="path to a checkout of readingthenarrows/Narrows")
     ap.add_argument("--out", type=Path, default=ROOT / "preview")
     ap.add_argument("--private", type=Path, default=None, help="optional checkout of readingthenarrows/narrows-data (Drewry)")
+    ap.add_argument("--public", action="store_true", help="launch build: indexable pages, robots.txt, sitemap.xml, /preview/ redirects")
     a = ap.parse_args()
     priv = a.private.resolve() if a.private and (a.private / "data").exists() else None
-    build(a.data.resolve(), a.out.resolve(), private=priv)
+    build(a.data.resolve(), a.out.resolve(), private=priv, public=a.public)

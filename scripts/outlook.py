@@ -77,7 +77,9 @@ def _median_from_ladder(pts: list[tuple[float, float]]) -> tuple[float, float, f
 
 
 def current_bets(lang: str, data_dir: Path, straits: dict) -> dict:
-    rows = _csv(data_dir / "data" / "clean" / "prediction_markets.csv")
+    clean = data_dir / "data" / "clean"
+    latest = clean / "prediction_markets_latest.csv"
+    rows = _csv(latest if latest.exists() else clean / "prediction_markets.csv")
     if not rows:
         return {"cards": []}
     last = max(r["taken_at"] for r in rows)
