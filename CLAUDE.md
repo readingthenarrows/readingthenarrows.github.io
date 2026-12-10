@@ -11,8 +11,9 @@ Static site for Narrows: ship traffic through six maritime chokepoints, and week
 ## Build and check
 
 ```
-python3 scripts/build.py --data ../narrows --private ../narrows-data --out preview
-python3 -m http.server 8765    # then open http://localhost:8765/preview/fr/
+python3 scripts/build.py --data ../narrows --private ../narrows-data --out . --public
+python3 -m http.server 8765    # then open http://localhost:8765/fr/
+# a test build elsewhere: --out /tmp/site (never a folder holding a git repo)
 ```
 
 - Pages: `templates/*.html` (Jinja2). `L(en, fr)` switches language. Jinja inside an `L()` string is NOT evaluated: concatenate outside `L()`.
@@ -23,9 +24,9 @@ python3 -m http.server 8765    # then open http://localhost:8765/preview/fr/
 
 ## Deploy
 
-- `.github/workflows/build.yml` rebuilds the site every hour and on Thursdays at 17:15 UTC, and commits `preview/` when it changes. Pull before pushing: `git fetch` then rebase; on a `preview/` conflict take theirs, rebuild, commit "Rebuild preview".
+- `.github/workflows/build.yml` rebuilds the site every hour and on Thursdays at 17:15 UTC, and commits the built pages when they change. Pull before pushing: `git fetch` then rebase; on a conflict in built pages take theirs, rebuild, commit "Rebuild pages".
 - `main` is what visitors see. Work on bigger changes (V2) in a branch and merge when Ethan approves.
-- The site stays `noindex` until launch on Tuesday 15 December 2026 (`--public` turns it off: see Launch day).
+- Launched on 15 December 2026: pages at the root, indexable. `preview/` only holds redirects to the old addresses.
 - `_config.yml` keeps working files (this file, templates, scripts, data) off the published site.
 
 ## Rules from Ethan
@@ -45,9 +46,8 @@ python3 -m http.server 8765    # then open http://localhost:8765/preview/fr/
 - Cite IMF PortWatch once in the footer, few mentions elsewhere. Never invent a source.
 - Prediction-market odds are shown for information only, with no links to betting platforms.
 
-## Launch day (15 December 2026)
+## Launch (done 15 December 2026)
 
-1. `git rm -r -q preview` then `python3 scripts/build.py --data ../narrows --private ../narrows-data --out . --public`: pages at the root without noindex, robots.txt, sitemap.xml, and redirect stubs in `preview/` for the old addresses (this replaces the holding page `index.html`).
-2. In `.github/workflows/build.yml`: build with `--out . --public` and commit with `git add -A -- . ':!_narrows' ':!_private'`.
-3. Remove the noindex line from this file, check the live site (desktop, phone, FR/EN), then submit the sitemap in Google Search Console.
-4. Update the autocheck (the site is no longer a holding page) and the READMEs.
+- Pages are built at the root with `--public`: no noindex, robots.txt, sitemap.xml, redirect stubs in `preview/`.
+- A build into the repo root only replaces what it writes (root pages, `fr/`, `notes/`, `glossary/`, `downloads/`, sitemap, robots); any other output folder is wiped first, so never point `--out` at a folder holding a git repo.
+- Sitemap submitted in Google Search Console.

@@ -721,7 +721,16 @@ def build(data_dir: Path, out: Path, today: dt.date | None = None, private: Path
         lr = None
     import hashlib
     ver = hashlib.sha1(b"".join(f.read_bytes() for f in sorted((ROOT / "assets").rglob("*")) if f.is_file())).hexdigest()[:8]
-    if out.exists():
+    if out.resolve() == ROOT.resolve():   # launch build at the site root: remove only what the build writes
+        for sub in ("fr", "notes", "glossary", "downloads"):
+            if (out / sub).exists():
+                shutil.rmtree(out / sub)
+        for f in [*out.glob("*.html"), out / "sitemap.xml", out / "robots.txt"]:
+            if f.exists():
+                f.unlink()
+    elif out.exists():
+        if (out / ".git").exists() or ROOT.resolve().is_relative_to(out.resolve()):
+            raise SystemExit(f"Refusing to wipe {out}: it holds a git repo or this site")
         shutil.rmtree(out)
     for lang in ("en", "fr"):
         t = T[lang]
@@ -821,7 +830,8 @@ def write_launch_files(out: Path) -> None:
     pages = sorted(p.relative_to(out).as_posix() for p in out.rglob("*.html")
                    if not p.relative_to(out).as_posix().startswith(("preview/", "templates/", "assets/")))
     today = dt.date.today().isoformat()
-    urls = "".join(f"  <url><loc>{SITE_URL}/{'' if p == 'index.html' else p}</loc><lastmod>{today}</lastmod></url>\n" for p in pages)
+    clean = lambda p: p[:-len("index.html")] if p.endswith("index.html") else p
+    urls = "".join(f"  <url><loc>{SITE_URL}/{clean(p)}</loc><lastmod>{today}</lastmod></url>\n" for p in pages)
     (out / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n'
                                      '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + "</urlset>\n", encoding="utf-8")
     (out / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n", encoding="utf-8")
@@ -830,7 +840,7 @@ def write_launch_files(out: Path) -> None:
         for p in pages:
             f = old / p
             f.parent.mkdir(parents=True, exist_ok=True)
-            target = f"{SITE_URL}/{'' if p == 'index.html' else p}"
+            target = f"{SITE_URL}/{clean(p)}"
             f.write_text(f'<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex">'
                          f'<link rel="canonical" href="{target}"><meta http-equiv="refresh" content="0; url={target}">'
                          f'<a href="{target}">{target}</a>', encoding="utf-8")
