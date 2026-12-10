@@ -36,7 +36,7 @@ MONTHS_FR = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août",
 
 
 def _d(lang: str, d: dt.date) -> str:
-    return f"{d.day} {MONTHS_FR[d.month - 1]}" if lang == "fr" else d.strftime("%-d %b")
+    return f"{'1er' if d.day == 1 else d.day} {MONTHS_FR[d.month - 1]}" if lang == "fr" else d.strftime("%-d %b")
 
 
 VARS = [  # key, en, fr, kind

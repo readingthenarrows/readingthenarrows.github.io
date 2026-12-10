@@ -153,7 +153,7 @@ def fmt_pct(x: float, lang: str, dec: int = 1) -> str:
 def fmt_date(d: dt.date, lang: str, with_dow: bool = True) -> str:
     t = T[lang]
     if lang == "fr":
-        core = f"{d.day} {t['months'][d.month - 1]}"
+        core = f"{'1er' if d.day == 1 else d.day} {t['months'][d.month - 1]}"
         return f"{t['dow'][d.weekday()]} {core}" if with_dow else core
     core = f"{d.day} {t['months'][d.month - 1]}"
     return f"{t['dow'][d.weekday()]} {core}" if with_dow else core
@@ -474,7 +474,7 @@ def note_view(n: dict, lang: str, rows: list[dict]) -> dict:
     icon, fx = FX[n["freight_fx"]["dir"]]
     series = n["chart"].get("series")
     chart_lbl = (L_(lang, "Container ships per day · ", "Porte-conteneurs par jour · ") if series == "container" else L_(lang, "Ships per day · ", "Navires par jour · ")) + t["straits"][n["chart"]["key"]]
-    return {"id": n["id"], "url": f"notes/{n['id']}.html", "date": n["date"], "date_txt": f"{d.day} {t['months'][d.month - 1]} {d.year}",
+    return {"id": n["id"], "url": f"notes/{n['id']}.html", "date": n["date"], "date_txt": f"{'1er' if d.day == 1 and lang == 'fr' else d.day} {t['months'][d.month - 1]} {d.year}",
             "strait": n["strait"], "corridor": t["corridors"][n["corridor"]], "corridor_key": n["corridor"], "lon": n["lon"], "lat": n["lat"],
             "type": n["type"][lang], "title": n["title"][lang], "summary": n["summary"][lang], "happened": n["happened"][lang],
             "traffic_fx": n["traffic_fx"][lang], "fx_dir": n["freight_fx"]["dir"], "fx_txt": f"{icon} {fx[lang]}",
@@ -503,7 +503,7 @@ def L_(lang: str, en: str, fr: str) -> str:
 def week_label(week_end: dt.date, iso_week: int, lang: str) -> str:
     t, a = T[lang], week_end - dt.timedelta(days=6)
     if lang == "fr":
-        span = f"du {a.day} {t['months'][a.month - 1]} au {week_end.day} {t['months'][week_end.month - 1]} {week_end.year}" if a.month != week_end.month else f"du {a.day} au {week_end.day} {t['months'][week_end.month - 1]} {week_end.year}"
+        span = f"du {'1er' if a.day == 1 else a.day} {t['months'][a.month - 1]} au {'1er' if week_end.day == 1 else week_end.day} {t['months'][week_end.month - 1]} {week_end.year}" if a.month != week_end.month else f"du {'1er' if a.day == 1 else a.day} au {week_end.day} {t['months'][week_end.month - 1]} {week_end.year}"
         return f"Semaine {iso_week} \u00b7 {span}"
     span = f"{a.day} {t['months'][a.month - 1]} \u2013 {week_end.day} {t['months'][week_end.month - 1]} {week_end.year}" if a.month != week_end.month else f"{a.day}\u2013{week_end.day} {t['months'][week_end.month - 1]} {week_end.year}"
     return f"Week {iso_week} \u00b7 {span}"
