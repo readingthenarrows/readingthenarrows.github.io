@@ -721,7 +721,16 @@ def build(data_dir: Path, out: Path, today: dt.date | None = None, private: Path
         lr = None
     import hashlib
     ver = hashlib.sha1(b"".join(f.read_bytes() for f in sorted((ROOT / "assets").rglob("*")) if f.is_file())).hexdigest()[:8]
-    if out.exists():
+    if out.resolve() == ROOT.resolve():   # launch build at the site root: remove only what the build writes
+        for sub in ("fr", "notes", "glossary", "downloads"):
+            if (out / sub).exists():
+                shutil.rmtree(out / sub)
+        for f in [*out.glob("*.html"), out / "sitemap.xml", out / "robots.txt"]:
+            if f.exists():
+                f.unlink()
+    elif out.exists():
+        if (out / ".git").exists() or ROOT.resolve().is_relative_to(out.resolve()):
+            raise SystemExit(f"Refusing to wipe {out}: it holds a git repo or this site")
         shutil.rmtree(out)
     for lang in ("en", "fr"):
         t = T[lang]
