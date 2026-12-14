@@ -120,13 +120,14 @@
 <li><b class="num">Malacca</b><span>the entry common to all three</span></li>
 <li><b class="num">1 driver</b><span>each route shows its chokepoint furthest from normal</span></li>
 </ol></div><footer class="sl-src label">Source: Narrows</footer></section>
-<section class="slide" id="model"><h2 class="sl-title"><span class="sl-n">04</span> Three simple models, averaged, give a direction and its probability</h2><div class="sl-body"><div class="sl-fig"><figure class="mfig"><div class="flow">
+<section class="slide" id="model"><h2 class="sl-title"><span class="sl-n">04</span> Freight: three simple models, averaged, give a direction and its probability</h2><div class="sl-body"><div class="sl-fig"><figure class="mfig"><div class="flow">
     <span>Data known on Thursday</span><i>→</i><span>3 methods, averaged</span><i>→</i><span class="pr"><b class="up">▲ 62 %</b><b>= 25 %</b><b class="dn">▼ 13 %</b></span><i>→</i><span>Locked Thu 18:00 UTC, published Friday</span>
   </div><figcaption class="label">Example of output, not a forecast</figcaption></figure></div><ol class="sl-pts">
-<li><b class="num">6 inputs</b><span>EC futures vs Drewry, EC 4-week change, 1- and 4-week trend, Cape traffic, Brent</span></li>
-<li><b class="num">3 models</b><span>logistic regression, gradient boosting, random forest, averaged</span></li>
+<li><b class="num">6 inputs</b><span>for freight: EC futures vs Drewry, EC 4-week change, 1- and 4-week trend, Cape traffic, Brent</span></li>
+<li><b class="num">3 models</b><span>for freight: logistic regression, gradient boosting, random forest, averaged</span></li>
+<li><b class="num">1 model</b><span>for traffic (Suez, Bab el-Mandeb, Hormuz, Cape share): a single logistic regression, fed with recent changes, the gap from normal and moves at the other straits.</span></li>
 <li><b class="num">▲ = ▼</b><span>“stable” = a move inside a band fixed in advance per series</span></li>
-</ol></div><footer class="sl-src label">Source: Narrows model v0.1, settings fixed on 10 Nov 2026</footer></section>
+</ol></div><footer class="sl-src label">Source: Narrows model v0.1, freight settings fixed on 10 Nov 2026</footer></section>
 <section class="slide" id="scores"><h2 class="sl-title"><span class="sl-n">05</span> Narrows is scored in public against “nothing changes”</h2><div class="sl-body"><div class="sl-fig"><figure class="mfig"><div class="scorebars">
     <div><span class="label">Narrows</span><i style="width:58.449999999999996%"></i><b>0.167</b></div>
     <div><span class="label">Nothing changes</span><i class="ref" style="width:84.0%"></i><b>0.240</b></div>
@@ -169,7 +170,7 @@
     </div>
     <div>
       <h3>Updated</h3>
-      <p class="fupd">Sun 13 Dec</p>
+      <p class="fupd">Mon 14 Dec</p>
       <p>Traffic data: week 49 (6 Dec). PortWatch publishes a few days late, so nothing here is real time.</p>
     </div>
   </div>

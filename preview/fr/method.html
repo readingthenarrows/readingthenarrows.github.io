@@ -120,13 +120,14 @@
 <li><b class="num">Malacca</b><span>l’entrée commune aux trois</span></li>
 <li><b class="num">1 détroit</b><span>chaque route affiche son détroit le plus éloigné de la normale</span></li>
 </ol></div><footer class="sl-src label">Source : Narrows</footer></section>
-<section class="slide" id="model"><h2 class="sl-title"><span class="sl-n">04</span> Trois modèles simples, moyennés, donnent une direction et sa probabilité</h2><div class="sl-body"><div class="sl-fig"><figure class="mfig"><div class="flow">
+<section class="slide" id="model"><h2 class="sl-title"><span class="sl-n">04</span> Fret : trois modèles simples, moyennés, donnent une direction et sa probabilité</h2><div class="sl-body"><div class="sl-fig"><figure class="mfig"><div class="flow">
     <span>Données connues le jeudi</span><i>→</i><span>3 méthodes, moyennées</span><i>→</i><span class="pr"><b class="up">▲ 62 %</b><b>= 25 %</b><b class="dn">▼ 13 %</b></span><i>→</i><span>Verrouillé jeu. 18 h UTC, publié vendredi</span>
   </div><figcaption class="label">Exemple de sortie, pas une prévision</figcaption></figure></div><ol class="sl-pts">
-<li><b class="num">6 entrées</b><span>contrat EC vs Drewry, EC sur 4 sem., tendance 1 et 4 sem., trafic du Cap, Brent</span></li>
-<li><b class="num">3 modèles</b><span>régression logistique, boosting, forêt aléatoire, moyennés</span></li>
+<li><b class="num">6 entrées</b><span>pour le fret : contrat EC vs Drewry, EC sur 4 sem., tendance 1 et 4 sem., trafic du Cap, Brent</span></li>
+<li><b class="num">3 modèles</b><span>pour le fret : régression logistique, boosting, forêt aléatoire, moyennés</span></li>
+<li><b class="num">1 modèle</b><span>pour le trafic (Suez, Bab el-Mandeb, Ormuz, part du Cap) : une seule régression logistique, nourrie des variations récentes, de l’écart à la normale et de l’évolution des autres détroits.</span></li>
 <li><b class="num">▲ = ▼</b><span>« stable » = un mouvement dans une bande fixée à l’avance par série</span></li>
-</ol></div><footer class="sl-src label">Source : Modèle Narrows v0.1, réglages fixés le 10 nov. 2026</footer></section>
+</ol></div><footer class="sl-src label">Source : Modèle Narrows v0.1, réglages du fret fixés le 10 nov. 2026</footer></section>
 <section class="slide" id="scores"><h2 class="sl-title"><span class="sl-n">05</span> Narrows se note en public face à « rien ne change »</h2><div class="sl-body"><div class="sl-fig"><figure class="mfig"><div class="scorebars">
     <div><span class="label">Narrows</span><i style="width:58.449999999999996%"></i><b>0,167</b></div>
     <div><span class="label">Rien ne change</span><i class="ref" style="width:84.0%"></i><b>0,240</b></div>
@@ -169,7 +170,7 @@
     </div>
     <div>
       <h3>Mis à jour</h3>
-      <p class="fupd">dim. 13 déc.</p>
+      <p class="fupd">lun. 14 déc.</p>
       <p>Trafic : données de la semaine 49 (6 déc.). PortWatch publie avec quelques jours de retard : rien ici n’est en temps réel.</p>
     </div>
   </div>
