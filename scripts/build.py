@@ -23,7 +23,7 @@ from xlsx_export import export as xlsx_export  # noqa: E402
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 ROOT = Path(__file__).resolve().parents[1]
-LAUNCH_FIRST_FORECAST = dt.date(2027, 1, 1)  # first official Friday forecast
+LAUNCH_FIRST_FORECAST = dt.date(2026, 12, 18)  # first official forecast (model v0.2), locked Thu 17 Dec, published Fri 18 Dec
 
 # ---------------------------------------------------------------- texts
 T = {

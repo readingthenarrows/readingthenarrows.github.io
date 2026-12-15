@@ -43,6 +43,7 @@
     </div>
     {% endfor %}
   </div>
+  {% if ol.live %}<p class="p2x fnote">{% if ol.live[0].trial %}{{ L('Warm-up forecasts, not scored. The first official forecasts are locked on Thursday 17 December 2026.', 'Prévisions de rodage, non notées. Les premières prévisions officielles sont verrouillées le jeudi 17 décembre 2026.') }}{% else %}{{ L('Locked on Thursday and never changed, then scored in public once the result is known.', 'Verrouillées le jeudi et jamais modifiées, puis notées en public dès que le résultat est connu.') }}{% endif %}</p>{% endif %}
 </section>
 
 {% if ol.traffic %}
@@ -60,17 +61,18 @@
     </div>
     {% endfor %}
   </div>
+  {% if ol.traffic %}<p class="p2x fnote">{% if ol.traffic[0].trial %}{{ L('Warm-up forecasts, not scored. The first official forecasts are locked on Thursday 17 December 2026.', 'Prévisions de rodage, non notées. Les premières prévisions officielles sont verrouillées le jeudi 17 décembre 2026.') }}{% else %}{{ L('Locked on Thursday and never changed, then scored in public once the result is known.', 'Verrouillées le jeudi et jamais modifiées, puis notées en public dès que le résultat est connu.') }}{% endif %}</p>{% endif %}
 </section>
 {% endif %}
 
 <section class="sec" id="bets">
   <div class="sec-h"><h2>{{ L('The market’s bets', 'Les paris du moment') }}</h2>{% if ol.bets.taken %}<span class="label">{{ ol.bets.taken }}</span>{% endif %}</div>
-  <p class="p2x bx">{{ L('On betting sites, people bet money on how many ships will pass a chokepoint in a given week. The middle of their bets shows what they expect. From 1 January, Narrows will publish its own figure next to theirs, and we will see who gets closer.', 'Sur des sites de paris, des gens misent de l’argent sur le nombre de navires qui passeront un détroit une semaine donnée. Le milieu de leurs paris montre ce qu’ils attendent. À partir du 1er janvier, Narrows publiera son propre chiffre à côté, et on verra qui tombe le plus juste.') }}</p>
+  <p class="p2x bx">{{ L('On betting sites, people bet money on how many ships will pass a chokepoint in a given week. The middle of their bets shows what they expect. From January, Narrows will publish its own figure next to theirs, and we will see who gets closer.', 'Sur des sites de paris, des gens misent de l’argent sur le nombre de navires qui passeront un détroit une semaine donnée. Le milieu de leurs paris montre ce qu’ils attendent. À partir de janvier, Narrows publiera son propre chiffre à côté, et on verra qui tombe le plus juste.') }}</p>
   {% set b0 = ol.bets.cards[0] if ol.bets.cards else None %}
   {% if b0 %}
   <div class="bet1 card">
-    <div class="b1q"><b>{{ L('How many ships will pass', 'Combien de navires passeront') }} {{ b0.name }} {{ L('from', 'du') }} {{ b0.period }} ?</b><span>{{ L('Narrows enters the game on 1 January: we will publish who was right.', 'Narrows entre dans le jeu le 1er janvier : on publiera qui avait raison.') }}</span></div>
-    <div class="b1n"><div><span>{{ L('The bettors', 'Les parieurs') }}</span><b>{{ b0.mid }}</b></div><div class="nw"><span>Narrows</span><b class="soon">{{ L('from 1 Jan', 'dès le 1er janv.') }}</b></div><div><span>{{ L('Usually', 'D’habitude') }}</span><b>{{ b0.normal }}</b></div></div>
+    <div class="b1q"><b>{{ L('How many ships will pass', 'Combien de navires passeront') }} {{ b0.name }} {{ L('from', 'du') }} {{ b0.period }} ?</b><span>{{ L('Narrows enters the game in January: we will publish who was right.', 'Narrows entre dans le jeu en janvier : on publiera qui avait raison.') }}</span></div>
+    <div class="b1n"><div><span>{{ L('The bettors', 'Les parieurs') }}</span><b>{{ b0.mid }}</b></div><div class="nw"><span>Narrows</span><b class="soon">{{ L('in January', 'en janvier') }}</b></div><div><span>{{ L('Usually', 'D’habitude') }}</span><b>{{ b0.normal }}</b></div></div>
   </div>
   {% if ol.bets.cards|length > 1 %}
   <div class="bet2 card">
