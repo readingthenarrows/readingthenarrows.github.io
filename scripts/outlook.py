@@ -188,7 +188,8 @@ def score_history(lang: str, data_dir: Path) -> dict:
         rps = sum(float(r["rps"]) for r in wci) / n
         ref = sum(float(r["rps_no_change"]) for r in wci) / n
         hit = sum(int(r["hit"]) for r in wci) / n
-        k = {"rps": _n(lang, rps, 3), "ref": _n(lang, ref, 3), "gain": _pct(lang, 100 * (1 - rps / ref), 0, True),
+        k = {"rps_w": round(rps * 350, 1), "ref_w": round(ref * 350, 1), "years": f"{wci[0]['week'][:4]}–{max(r['week'] for r in wci)[:4]}",
+             "rps": _n(lang, rps, 3), "ref": _n(lang, ref, 3), "gain": _pct(lang, 100 * (1 - rps / ref), 0, True),
              "hit": _pct(lang, 100 * hit, 0), "n": n, "from": wci[0]["week"][:4], "to": max(r["week"] for r in wci)}
     # chart: 13-week rolling mean of RPS, WCI routes 1 week ahead
     by = {}
@@ -325,7 +326,7 @@ def traffic_live(lang: str, data_dir: Path) -> list[dict]:
         k = max(p, key=p.get)
         share = r["unit"] == "pt"
         lvl = float(r["level"])
-        out.append({"name": names.get(r["target"], r["target"]), "h": int(r["h"]), "dir": k,
+        out.append({"name": names.get(r["target"], r["target"]), "h": int(r["h"]), "dir": k, "trial": r.get("status") == "trial",
                     "icon": {"up": "▲", "down": "▼", "stable": "="}[k],
                     "lab": {"up": _L(lang, "More ships", "Plus de navires"), "down": _L(lang, "Fewer ships", "Moins de navires"), "stable": _L(lang, "Steady", "Stable")}[k]
                     if not share else {"up": _L(lang, "More via the Cape", "Plus par le Cap"), "down": _L(lang, "Less via the Cape", "Moins par le Cap"), "stable": _L(lang, "Steady", "Stable")}[k],

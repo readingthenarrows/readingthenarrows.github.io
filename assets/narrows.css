@@ -701,3 +701,4 @@ a.gcard:hover{border-color:var(--ink)}a.gcard:hover b{text-decoration:underline}
   .toc.mtoc a:last-child:nth-child(odd){grid-column:1/-1}
   .scard .sh{flex-wrap:wrap}.scard .sh span{text-align:left}
 }
+.p2x.fnote{border:0;padding:10px 0 0;font-size:13px;color:var(--muted)}
