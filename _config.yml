@@ -6,7 +6,7 @@ exclude:
   - LICENSE-TEXT.md
   - templates
   - scripts
-  - data
+  - data/
   - .github
   - .gitignore
   - tests
