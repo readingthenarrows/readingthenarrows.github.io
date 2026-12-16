@@ -49,7 +49,7 @@ jobs:
         run: |
           git config user.name "narrows-bot"
           git config user.email "narrows-bot@users.noreply.github.com"
-          git add -A -- . ':!_narrows' ':!_private'
+          git add -A   # _narrows and _private are in .gitignore
           if git diff --cached --quiet; then echo "No change"; exit 0; fi
           git commit -m "Rebuild pages from latest data"
           git pull --rebase -X theirs   # a commit pushed during the build: keep it, with the pages just built
