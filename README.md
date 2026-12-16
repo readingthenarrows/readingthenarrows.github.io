@@ -10,7 +10,7 @@ Address: **https://readingthenarrows.github.io**. English at the root, French un
 | --- | --- |
 | Map | The six chokepoints this week against a normal week, routes, news cards |
 | Data | Freight indices, futures and chokepoint traffic since 2019, with downloads |
-| Outlook | This week's forecasts and their status, the official record of locked forecasts, the tests on past data |
+| Outlook | This week's forecasts and their status, the tests on past data |
 | Glossary | Freight and traffic terms, each with its live value |
 | Method | The seven steps behind the forecasts, and their limits |
 | About · Sources | The project, and where every figure comes from |
@@ -27,7 +27,7 @@ Build locally:
 python scripts/build.py --data ../Narrows --private ../narrows-data --out . --public
 ```
 
-The official record on the Outlook page comes only from `forecast_log.csv`, `forecast_skipped.csv` and `forecast_scores.csv` in the Narrows repository (`scripts/official.py`). With an empty log the page shows zero scored forecasts; tests on past data never enter it. Tests: `python -m pytest -q tests`.
+The status of each forecast comes only from the log files in the Narrows repository (`scripts/official.py`), where locked forecasts and their scores are published. Tests on past data never enter that log. Tests: `python -m pytest -q tests`.
 
 ## Data
 
