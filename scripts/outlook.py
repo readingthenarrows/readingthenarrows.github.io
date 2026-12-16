@@ -7,6 +7,8 @@ import json
 import re
 from pathlib import Path
 
+from official import status
+
 
 def _csv(p: Path) -> list[dict]:
     if not p.exists():
@@ -40,8 +42,8 @@ def _d(lang: str, d: dt.date) -> str:
 
 
 VARS = [  # key, en, fr, kind
-    ("shanghai_rotterdam", "WCI Shanghai → Rotterdam", "WCI Shanghai → Rotterdam", "freight"),
-    ("shanghai_genoa", "WCI Shanghai → Genoa", "WCI Shanghai → Gênes", "freight"),
+    ("shanghai_rotterdam", "WCI Shanghai–Rotterdam", "WCI Shanghai–Rotterdam", "freight"),
+    ("shanghai_genoa", "WCI Shanghai–Genoa", "WCI Shanghai–Gênes", "freight"),
     ("suez", "Suez transits", "Passages à Suez", "traffic"),
     ("bab", "Bab el-Mandeb transits", "Passages à Bab el-Mandeb", "traffic"),
     ("hormuz", "Hormuz transits", "Passages à Ormuz", "traffic"),
@@ -111,6 +113,8 @@ def current_bets(lang: str, data_dir: Path, straits: dict) -> dict:
         items.append({
             "name": name.split("|")[-1] if lang == "fr" else name.split("|")[0],
             "period": f"{_d(lang, a)} – {_d(lang, b)}",
+            "span": (f"du {a.day} au {_d(lang, b)}" if a.month == b.month else f"du {_d(lang, a)} au {_d(lang, b)}") if lang == "fr"
+                    else f"from {_d(lang, a)} to {_d(lang, b)}",
             "mid": _n(lang, mid), "lo": _n(lang, lo) if lo else "", "hi": _n(lang, hi) if hi else "",
             "last": _n(lang, last_week) if last_week is not None else "–",
             "normal": _n(lang, normal_week) if normal_week is not None else "–",
@@ -162,23 +166,27 @@ def score_history(lang: str, data_dir: Path) -> dict:
     rec = [r for r in _csv(model / "champion_record.csv") if r["version"] == "with EC"]
     tb = _csv(model / "traffic_backtest_summary.csv")
     names = {k: _L(lang, en, fr) for k, en, fr, _ in VARS}
-    names["shanghai_los_angeles"] = _L(lang, "WCI Shanghai → Los Angeles (control)", "WCI Shanghai → Los Angeles (témoin)")
+    names["shanghai_los_angeles"] = _L(lang, "WCI Shanghai–Los Angeles (control)", "WCI Shanghai–Los Angeles (témoin)")
     rows = []
     for r in summ:
         if r["version"] != "with EC" or r["target"] == "ec_front":
             continue
-        rows.append({"name": names[r["target"]], "h": int(r["h"]), "n": int(r["weeks"]),
+        rows.append({"key": r["target"], "name": names[r["target"]], "h": int(r["h"]), "n": int(r["weeks"]),
                      "rps": float(r["rps"]), "ref": float(r["rps_no_change"]), "hit": float(r["hit"]),
+                     "cov": float(r["coverage80"]), "start": r["start"], "end": r["end"],
                      "ctrl": r["target"] == "shanghai_los_angeles", "kind": "freight"})
     for r in tb:
-        rows.append({"name": names[r["target"]], "h": int(r["h"]), "n": int(r["n"]), "rps": float(r["rps"]),
-                     "ref": float(r["rps_no_change"]), "hit": float(r["hit"]), "ctrl": False, "kind": "traffic"})
+        rows.append({"key": r["target"], "name": names[r["target"]], "h": int(r["h"]), "n": int(r["n"]), "rps": float(r["rps"]),
+                     "ref": float(r["rps_no_change"]), "hit": float(r["hit"]), "cov": None, "start": "", "end": "", "ctrl": False, "kind": "traffic"})
     order = {k: i for i, (k, *_r) in enumerate(VARS)}
     for r in rows:
         r["gain"] = 100 * (1 - r["rps"] / r["ref"])
         r["gain_txt"] = _pct(lang, r["gain"], 0, True)
+        r["gain_abs"] = _pct(lang, abs(r["gain"]), 0)
         r["cls"] = "good" if r["gain"] > 0 else "bad"
         r["rps_txt"], r["ref_txt"], r["hit_txt"] = _n(lang, r["rps"], 3), _n(lang, r["ref"], 3), _pct(lang, 100 * r["hit"], 0)
+        r["hits"] = round(r["hit"] * r["n"])
+        r["cov_txt"] = _pct(lang, 100 * r["cov"], 0) if r["cov"] is not None else ""
     rows.sort(key=lambda r: (r["ctrl"], r["kind"] != "freight", r["name"], r["h"]))
     # headline: WCI Rotterdam + Genoa, both horizons, pooled week by week
     wci = [r for r in rec if r["target"] in ("shanghai_rotterdam", "shanghai_genoa")]
@@ -187,9 +195,10 @@ def score_history(lang: str, data_dir: Path) -> dict:
         n = len(wci)
         rps = sum(float(r["rps"]) for r in wci) / n
         ref = sum(float(r["rps_no_change"]) for r in wci) / n
-        hit = sum(int(r["hit"]) for r in wci) / n
+        hits = sum(int(r["hit"]) for r in wci)
+        hit = hits / n
         k = {"rps": _n(lang, rps, 3), "ref": _n(lang, ref, 3), "gain": _pct(lang, 100 * (1 - rps / ref), 0, True),
-             "hit": _pct(lang, 100 * hit, 0), "n": n, "from": wci[0]["week"][:4], "to": max(r["week"] for r in wci)}
+             "hit": _pct(lang, 100 * hit, 0), "hits": hits, "n": n, "from": wci[0]["week"][:4], "to": max(r["week"] for r in wci)}
     # chart: 13-week rolling mean of RPS, WCI routes 1 week ahead
     by = {}
     for r in wci:
@@ -252,12 +261,45 @@ def perf_periods(lang: str, data_dir: Path) -> dict:
         hit = sum(int(r["hit"]) for r in x) / len(x)
         g = 100 * (1 - rps / ref)
         out.append({"lab": lab, "gain": _pct(lang, g, 0, True), "cls": "good" if g > 0 else "bad", "rps": _n(lang, rps, 3),
-                    "ref": _n(lang, ref, 3), "hit": _pct(lang, 100 * hit, 0), "n": len(x)})
+                    "ref": _n(lang, ref, 3), "hit": _pct(lang, 100 * hit, 0), "hits": sum(int(r["hit"]) for r in x), "n": len(x)})
     first = min(r["week"][:10] for r in rec)
     return {"rows": out, "last": _d(lang, last) + " " + str(last.year), "first": first[:7]}
 
 
+def _month_note(lang: str, m: str, x: list[dict], prev: list[dict] | None) -> tuple[str, list[str]]:
+    """Plain facts for one month: what prices did, what the model announced, how often it was right."""
+    import datetime as _dt
+    words = [_L(lang, "down", "en baisse"), _L(lang, "stable", "stable"), _L(lang, "up", "en hausse")]
+    real = [sum(1 for r in x if int(r["class"]) == i) for i in range(3)]
+    said = [0, 0, 0]
+    for r in x:
+        p = [float(r["p_down"]), float(r["p_stable"]), float(r["p_up"])]
+        said[p.index(max(p))] += 1
+    n, hit = len(x), sum(int(r["hit"]) for r in x)
+    top_r, top_s = real.index(max(real)), said.index(max(said))
+    title = _dt.date.fromisoformat(m + "-01")
+    months = {"en": "January February March April May June July August September October November December".split(),
+              "fr": "Janvier Février Mars Avril Mai Juin Juillet Août Septembre Octobre Novembre Décembre".split()}[lang]
+    lines = [_L(lang, f"Prices: {words[top_r]} in {real[top_r]} cases out of {n}.", f"Prix : {words[top_r]} {real[top_r]} fois sur {n}."),
+             _L(lang, f"Model: mostly announced {words[top_s]} ({said[top_s]} out of {n}).", f"Modèle : surtout annoncé {words[top_s]} ({said[top_s]} fois sur {n})."),
+             _L(lang, f"Right direction: {hit} out of {n}.", f"Bonne direction : {hit} fois sur {n}.")]
+    prev_top = None
+    if prev:
+        c = [sum(1 for r in prev if int(r["class"]) == i) for i in range(3)]
+        prev_top = c.index(max(c))
+    if top_s != top_r and prev_top == top_s:
+        lines.append(_L(lang, "Prices turned; the model carried on last month’s move.", "Le prix a changé de sens : le modèle a prolongé le mouvement du mois d’avant."))
+    elif top_s != top_r:
+        lines.append(_L(lang, "The model expected another move than the one that happened.", "Le modèle attendait un autre mouvement que celui qui a eu lieu."))
+    elif hit * 3 >= n * 2:
+        lines.append(_L(lang, "A clear move, and the model called it.", "Un mouvement net, que le modèle avait annoncé."))
+    else:
+        lines.append(_L(lang, "Right overall direction, but prices moved unevenly from week to week.", "Bon sens d’ensemble, mais des semaines irrégulières."))
+    return f"{months[title.month - 1]} {title.year}", lines
+
+
 def monthly_bars(lang: str, data_dir: Path) -> str:
+    import html
     rec = [r for r in _csv(data_dir / "data" / "model" / "champion_record.csv")
            if r["version"] == "with EC" and r["target"] in ("shanghai_rotterdam", "shanghai_genoa")]
     by = {}
@@ -272,51 +314,93 @@ def monthly_bars(lang: str, data_dir: Path) -> str:
         vals.append((m, 100 * (1 - rps / ref)))
     if not vals:
         return ""
-    W, H, l, r_, t, b = 760, 230, 40, 8, 14, 30
-    hi = max(100, max(v for _, v in vals)); lo = min(-50, min(v for _, v in vals))
+    W, H, l, r_, t, b = 760, 280, 44, 6, 14, 30
+    good = sum(1 for _, v in vals if v > 0)
+    hi, lo = 100, min(-50, 50 * (min(v for _, v in vals) // 50))
     Y = lambda v: t + (H - t - b) * (hi - v) / (hi - lo)
     bw = (W - l - r_) / len(vals)
-    g = [f'<svg viewBox="0 0 {W} {H}" class="lchart bars" role="img" aria-label="{_L(lang, "Monthly gain of Narrows over nothing changes", "Gain mensuel de Narrows face à « rien ne change »")}">']
-    for v in (lo, 0, 50, hi):
-        if lo <= v <= hi:
-            g.append(f'<line x1="{l}" x2="{W - r_}" y1="{Y(v):.1f}" y2="{Y(v):.1f}" stroke="{"#16233A" if v == 0 else "#DCD5C8"}"/>'
-                     f'<text x="{l - 6}" y="{Y(v) + 3:.1f}" text-anchor="end" font-size="10.5" font-family="Geist Mono, monospace" fill="#5B6474">{_pct(lang, v, 0, True)}</text>')
+    g = [f'<svg viewBox="0 0 {W} {H}" class="lchart bars" role="group" aria-label="{_L(lang, "Monthly gain of Narrows over the baseline", "Gain mensuel de Narrows face à la prévision de base")}">']
+    v = lo
+    while v <= hi:
+        g.append(f'<line class="{"b0" if v == 0 else "bg"}" x1="{l}" x2="{W - r_}" y1="{Y(v):.1f}" y2="{Y(v):.1f}"/>'
+                 f'<text x="{l - 8}" y="{Y(v) + 4:.1f}" text-anchor="end">{_pct(lang, v, 0, True)}</text>')
+        v += 50
+    short = {"en": "Jan Apr Jul Oct".split(), "fr": "janv. avr. juil. oct.".split()}[lang]
+    w = bw * 0.68
     for i, (m, v) in enumerate(vals):
-        x = l + i * bw + bw * 0.18
-        y0, y1 = sorted((Y(0), Y(v)))
-        col = "#00796B" if v > 0 else "#C62828"
-        g.append(f'<rect x="{x:.1f}" y="{y0:.1f}" width="{bw * 0.64:.1f}" height="{max(1, y1 - y0):.1f}" fill="{col}"><title>{m} : {_pct(lang, v, 0, True)}</title></rect>')
-        if m.endswith("-01") or i == 0:
-            g.append(f'<text x="{x:.1f}" y="{H - 10}" font-size="10.5" font-family="Geist Mono, monospace" fill="#5B6474">{m[:4]}</text>')
+        x = l + i * bw + (bw - w) / 2
+        y0, y1, rad = Y(0), Y(v), min(3, w / 2, abs(Y(v) - Y(0)))
+        k = -1 if v > 0 else 1
+        d = (f"M{x:.1f},{y0:.1f}V{y1 - k * rad:.1f}Q{x:.1f},{y1:.1f} {x + rad:.1f},{y1:.1f}H{x + w - rad:.1f}"
+             f"Q{x + w:.1f},{y1:.1f} {x + w:.1f},{y1 - k * rad:.1f}V{y0:.1f}Z")
+        title, lines = _month_note(lang, m, by[m], by[months[i - 1]] if i else None)
+        gain = _pct(lang, v, 0, True)
+        g.append(f'<g class="mb {"good" if v > 0 else "bad"}" tabindex="0" data-t="{title}" data-g="{gain}" data-n="{html.escape("|".join(lines))}">'
+                 f'<rect class="hit" x="{l + i * bw:.1f}" y="{t}" width="{bw:.1f}" height="{H - t - b}"/><path d="{d}"/>'
+                 f'<title>{title} : {gain}. {" ".join(lines)}</title></g>')
+        mm = int(m[5:])
+        if mm in (1, 4, 7, 10):
+            g.append(f'<text x="{x + w / 2:.1f}" y="{H - 12}" text-anchor="middle">{short[(mm - 1) // 3]}{" " + m[2:4] if mm == 1 else ""}</text>')
     g.append("</svg>")
-    return "".join(g)
+    head = _L(lang, f"Narrows did better than the baseline in {good} months out of {len(vals)}",
+              f"Narrows a fait mieux que la prévision de base {good} mois sur {len(vals)}")
+    hint = _L(lang, "Point at a month to see why.", "Passez sur un mois pour voir pourquoi.")
+    return f'<p class="bsum">{head}</p><p class="bhint">{hint}</p><div class="bwrap">' + "".join(g) + '<div class="btip" hidden></div></div>'
 
 
-def live_forecasts(lang: str, data_dir: Path, drewry: dict) -> list[dict]:
-    rows = _csv(data_dir / "data" / "model" / "forecasts_week.csv")
-    names = {"shanghai_rotterdam": "Shanghai → Rotterdam", "shanghai_genoa": _L(lang, "Shanghai → Genoa", "Shanghai → Gênes")}
+def _whole(ps: list[float]) -> list[int]:
+    return [round(100 * v) for v in ps]
+
+
+def _pn(lang: str, x: float) -> str:
+    """Threshold without a useless decimal: 2 %, 1,5 %."""
+    return _n(lang, x, 0 if float(x).is_integer() else 1)
+
+
+def _event(lang: str, k: str, p: float, band: str) -> str:
+    """The forecast event in words, with its own threshold: no 'very likely' without a published calibration."""
+    pct = _pct(lang, 100 * p, 0)
+    txt = {"up": _L(lang, f"Rise of more than {band}: {pct}", f"Hausse de plus de {band} : {pct}"),
+           "down": _L(lang, f"Fall of more than {band}: {pct}", f"Baisse de plus de {band} : {pct}"),
+           "stable": _L(lang, f"Move within ±{band}: {pct}", f"Variation comprise entre −{band} et +{band} : {pct}")}[k]
+    return txt + ("" if p >= .5 else _L(lang, ", the most likely of the three but no majority", ", la plus probable des trois mais sans majorité"))
+
+
+def live_forecasts(lang: str, rows: list[dict], prices: dict, today: dt.date) -> list[dict]:
+    """Freight cards. `rows` come from official.current_rows: logged values when the forecast is locked.
+    `prices`: {route: {date: dollars}}; the range in dollars starts from the price the forecast started from."""
+    names = {"shanghai_rotterdam": "Shanghai–Rotterdam", "shanghai_genoa": _L(lang, "Shanghai–Genoa", "Shanghai–Gênes")}
     out = []
     for r in rows:
         p = {"down": float(r["p_down"]), "stable": float(r["p_stable"]), "up": float(r["p_up"])}
         k = max(p, key=p.get)
-        word = (_L(lang, "very likely", "très probable") if p[k] >= .7 else _L(lang, "likely", "probable") if p[k] >= .5 else _L(lang, "uncertain", "incertain"))
+        band = _pn(lang, float(r["band_pct"])) + (" %" if lang == "fr" else "%")
         icon = {"up": "▲", "down": "▼", "stable": "="}[k]
         lab = {"up": _L(lang, "Up", "Hausse"), "down": _L(lang, "Down", "Baisse"), "stable": _L(lang, "Stable", "Stable")}[k]
-        cur = drewry.get(r["target"])
+        seen = {d: v for d, v in prices.get(r["target"], {}).items() if d <= (dt.date.fromisoformat(r["week"]) + dt.timedelta(days=1)).isoformat()}
+        cur = (seen[max(seen)], None, max(seen)) if seen else None
         tw = dt.date.fromisoformat(r["target_week"]); wk = dt.date.fromisoformat(r["week"]); mk = dt.date.fromisoformat(r["made"])
-        out.append({"name": names.get(r["target"], r["target"]), "h": int(r["h"]), "dir": k, "icon": icon, "lab": lab, "word": word,
-                    "p": _pct(lang, 100 * p[k], 0), "pd": round(100 * p["down"]), "ps": round(100 * p["stable"]), "pu": round(100 * p["up"]),
+        whole = _whole([p["down"], p["stable"], p["up"]])
+        q10, q90 = float(r["q10"]), float(r["q90"])
+        price = ""
+        if cur:
+            lo_p, hi_p = round(cur[0] * (1 + q10 / 100)), round(cur[0] * (1 + q90 / 100))
+            price = (f"{_n(lang, lo_p)} à {_n(lang, hi_p)} $" if lang == "fr" else f"${_n(lang, lo_p)} to ${_n(lang, hi_p)}")
+        cd = dt.date.fromisoformat(str(cur[2])[:10]) if cur else None
+        out.append({"key": r["target"], "name": names.get(r["target"], r["target"]), "h": int(r["h"]), "dir": k, "icon": icon, "lab": lab, "event": _event(lang, k, p[k], band), "st": status(lang, r), "expired": tw < today,
+                    "p": _pct(lang, 100 * p[k], 0), "pd": whole[0], "ps": whole[1], "pu": whole[2],
+                    "p_sum": sum(whole), "p_dec": " · ".join(_pct(lang, 100 * p[c], 1) for c in ("down", "stable", "up")),
                     "pd_t": _pct(lang, 100 * p["down"], 0), "ps_t": _pct(lang, 100 * p["stable"], 0), "pu_t": _pct(lang, 100 * p["up"], 0),
-                    "lo": _pct(lang, float(r["q10"]), 1, True), "hi": _pct(lang, float(r["q90"]), 1, True),
-                    "band": _pct(lang, float(r["band_pct"]), 1), "target_week": f"{_d(lang, tw)} {tw.year}",
-                    "data_week": _d(lang, wk), "made": _d(lang, mk), "trial": r["status"] == "trial",
-                    "now": (((_n(lang, cur[0]) + " $") if lang == "fr" else "$" + _n(lang, cur[0])) if cur else "")})
+                    "lo": _pct(lang, q10, 1, True), "hi": _pct(lang, q90, 1, True), "price_range": price,
+                    "band": band, "target_week": f"{_d(lang, tw)} {tw.year}", "target_short": _d(lang, tw),
+                    "data_week": _d(lang, wk), "made": _d(lang, mk),
+                    "now": (((_n(lang, cur[0]) + " $") if lang == "fr" else "$" + _n(lang, cur[0])) if cur else ""),
+                    "now_date": _d(lang, cd) if cd else ""})
     return out
 
 
-def traffic_live(lang: str, data_dir: Path) -> list[dict]:
-    """This week's traffic forecasts (trial), from data/model/traffic_week.csv in the Narrows repo."""
-    rows = _csv(data_dir / "data" / "model" / "traffic_week.csv")
+def traffic_live(lang: str, rows: list[dict]) -> list[dict]:
+    """Traffic cards, from official.current_rows (logged values when the forecast is locked)."""
     names = {"suez": "Suez", "bab": "Bab el-Mandeb", "hormuz": _L(lang, "Hormuz", "Ormuz"), "cape_share": _L(lang, "Share via the Cape", "Part du Cap")}
     order = ["suez", "bab", "cape_share", "hormuz"]
     out = []
@@ -327,9 +411,10 @@ def traffic_live(lang: str, data_dir: Path) -> list[dict]:
         lvl = float(r["level"])
         out.append({"name": names.get(r["target"], r["target"]), "h": int(r["h"]), "dir": k,
                     "icon": {"up": "▲", "down": "▼", "stable": "="}[k],
-                    "lab": {"up": _L(lang, "More ships", "Plus de navires"), "down": _L(lang, "Fewer ships", "Moins de navires"), "stable": _L(lang, "Steady", "Stable")}[k]
-                    if not share else {"up": _L(lang, "More via the Cape", "Plus par le Cap"), "down": _L(lang, "Less via the Cape", "Moins par le Cap"), "stable": _L(lang, "Steady", "Stable")}[k],
+                    "lab": {"up": _L(lang, "More ships", "Plus de navires"), "down": _L(lang, "Fewer ships", "Moins de navires"), "stable": _L(lang, "Stable", "Stable")}[k]
+                    if not share else {"up": _L(lang, "More via the Cape", "Plus par le Cap"), "down": _L(lang, "Less via the Cape", "Moins par le Cap"), "stable": _L(lang, "Stable", "Stable")}[k],
                     "p": _pct(lang, 100 * p[k], 0), "pd": round(100 * p["down"]), "ps": round(100 * p["stable"]), "pu": round(100 * p["up"]),
-                    "now": (_n(lang, lvl, 0) + " %") if share else (_n(lang, lvl, 1) + _L(lang, " ships/d", " nav./j")),
-                    "weak": float(r["skill_pct"]) < 5, "hz": r["target"] == "hormuz", "lvl": _n(lang, lvl, 0 if lvl >= 10 else 1), "few": lvl < 2, "norm": _n(lang, float(r["normal"]), 0), "target_week": _d(lang, dt.date.fromisoformat(r["target_week"]))})
+                    "p_sum": round(100 * p["down"]) + round(100 * p["stable"]) + round(100 * p["up"]), "obs_end": _d(lang, dt.date.fromisoformat(r["week"])),
+                    "now": _pct(lang, lvl, 0) if share else (_n(lang, lvl, 1) + _L(lang, " ships/d", " navires/j")),
+                    "st": status(lang, r), "event": _event(lang, k, p[k], _pn(lang, float(r["band"])) + (" point" + ("s" if float(r["band"]) > (1 if lang == "en" else 1.99) else "") if share else _L(lang, "%", " %"))), "weak": float(r["skill_pct"]) < 5, "hz": r["target"] == "hormuz", "lvl": _n(lang, lvl, 0 if lvl >= 10 else 1), "few": lvl < 2, "norm": _n(lang, float(r["normal"]), 0), "target_week": f"{_d(lang, dt.date.fromisoformat(r['target_week']))} {r['target_week'][:4]}"})
     return out

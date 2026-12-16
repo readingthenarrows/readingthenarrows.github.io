@@ -15,16 +15,16 @@
    "fr": "Ormuz : les pétroliers visés, le trafic au plus bas"
   },
   "summary": {
-   "en": "Attacks on merchant ships in the Strait of Hormuz became almost daily this autumn. The maritime security centre JMIC counted 17 tankers hit between 1 and 26 November, with more than 200 ships waiting east of the strait.",
-   "fr": "Les attaques contre les navires marchands à Ormuz sont devenues presque quotidiennes cet automne. Le centre de sécurité maritime JMIC compte 17 pétroliers touchés entre le 1er et le 26 novembre, et plus de 200 navires en attente à l’est du détroit."
+   "en": "Attacks on merchant ships in the Strait of Hormuz became almost daily this autumn. The maritime security centre JMIC counted 17 tankers hit between 1 and 26 November, with more than 200 ships waiting east of the strait. The strikes went on in early December: the Qatari LNG carrier Umm Slal was hit and set on fire on 7 December.",
+   "fr": "Les attaques contre les navires marchands à Ormuz sont devenues presque quotidiennes cet automne. Le centre de sécurité maritime JMIC compte 17 pétroliers touchés entre le 1er et le 26 novembre, et plus de 200 navires en attente à l’est du détroit. Les frappes ont continué début décembre : le méthanier qatari Umm Slal a été touché et a pris feu le 7 décembre."
   },
   "happened": {
-   "en": "Since the war began at the end of February, Iran has kept up a campaign against shipping in the strait while the United States enforces a naval blockade of Iranian ports. October set a record, with at least 34 commercial vessels attacked in Hormuz and the Gulf. In November the strikes turned to tankers: 17 were hit by 26 November, according to the Joint Maritime Information Center, which also warned of attempts to lay mines near the shipping lanes. Traffic has not stopped: US-assisted crossings go on, about 32 a day from 22 to 25 November.",
-   "fr": "Depuis le début de la guerre fin février, l’Iran mène une campagne contre la navigation dans le détroit, pendant que les États-Unis imposent un blocus naval des ports iraniens. Octobre a marqué un record, avec au moins 34 navires de commerce attaqués à Ormuz et dans le Golfe. En novembre, les frappes ont visé les pétroliers : 17 touchés au 26 novembre selon le Joint Maritime Information Center, qui signale aussi des tentatives de pose de mines près des voies de navigation. Le trafic ne s’est pas arrêté : les passages assistés par les États-Unis continuent, environ 32 par jour du 22 au 25 novembre."
+   "en": "Since the war began at the end of February, Iran has kept up a campaign against shipping in the strait while the United States enforces a naval blockade of Iranian ports. October set a record, with at least 34 commercial vessels attacked in Hormuz and the Gulf. In November the strikes turned to tankers: 17 were hit by 26 November, according to the Joint Maritime Information Center, which also warned of attempts to lay mines near the shipping lanes. Traffic has not stopped: US-assisted crossings go on, about 32 a day from 22 to 25 November. Update, 9 December: the attacks did not stop. UKMTO issued three warnings on 30 November, for three tankers and a tug. On 1 December Donald Trump said Washington was no longer seeking an agreement with Iran. On 2 December the LNG carrier Glasgow was hit as she left the strait. On 7 December the Qatari Q-Max LNG carrier Umm Slal was struck by a projectile about 9 nautical miles from Khasab, on her way out, and caught fire; the crew are safe and Qatar blamed Iran. The same morning a VLCC was attacked, identified by Vanguard Tech as the Tonga Prosperity.",
+   "fr": "Depuis le début de la guerre fin février, l’Iran mène une campagne contre la navigation dans le détroit, pendant que les États-Unis imposent un blocus naval des ports iraniens. Octobre a marqué un record, avec au moins 34 navires de commerce attaqués à Ormuz et dans le Golfe. En novembre, les frappes ont visé les pétroliers : 17 touchés au 26 novembre selon le Joint Maritime Information Center, qui signale aussi des tentatives de pose de mines près des voies de navigation. Le trafic ne s’est pas arrêté : les passages assistés par les États-Unis continuent, environ 32 par jour du 22 au 25 novembre. Mise à jour du 9 décembre : les attaques n’ont pas cessé. L’UKMTO a émis trois alertes le 30 novembre, pour trois pétroliers et un remorqueur. Le 1er décembre, Donald Trump a déclaré que Washington ne cherchait plus d’accord avec l’Iran. Le 2 décembre, le méthanier Glasgow a été touché en sortant du détroit. Le 7 décembre, le méthanier qatari Umm Slal, un Q-Max, a été frappé par un projectile à environ 9 milles nautiques de Khasab, en sortie du détroit, et a pris feu ; l’équipage est sain et sauf et le Qatar accuse l’Iran. Le même matin, un VLCC a été attaqué, identifié par Vanguard Tech comme le Tonga Prosperity."
   },
   "traffic_fx": {
-   "en": "Ships visible on AIS fell from 4.4 a day in the week to 1 November to 1.7 in the week to 29 November, 97 % below a normal week. This is a floor: ships crossing with transponders off are not counted.",
-   "fr": "Les navires visibles par AIS passent de 4,4 par jour (semaine au 1er novembre) à 1,7 (semaine au 29 novembre), 97 % sous une semaine normale. C’est un plancher : les navires qui passent transpondeur éteint ne sont pas comptés."
+   "en": "Ships visible on AIS fell from 4.4 a day in the week to 1 November to 1.7 in the week to 29 November, then 2.7 in the week to 6 December, 95 % below a normal week. This is a floor: ships crossing with transponders off are not counted.",
+   "fr": "Les navires visibles par AIS passent de 4,4 par jour (semaine au 1er novembre) à 1,7 (semaine au 29 novembre), puis 2,7 (semaine au 6 décembre), 95 % sous une semaine normale. C’est un plancher : les navires dont le transpondeur est éteint ne sont pas comptés."
   },
   "freight_fx": {
    "dir": "up",
@@ -37,7 +37,7 @@
     "fr": "1 à 4 semaines"
    },
    "en": "Little direct effect on Asia–Europe container rates: the main container lane does not enter the Gulf. The pressure comes through fuel and war-risk insurance, and through the Gulf ports that feed Asia–Europe services.",
-   "fr": "Peu d’effet direct sur les taux conteneurs Asie–Europe : la grande route conteneurs n’entre pas dans le Golfe. La pression passe par le carburant, l’assurance risque de guerre et les ports du Golfe reliés aux services Asie–Europe."
+   "fr": "Peu d’effet direct sur les taux conteneurs Asie–Europe : la principale route de transport conteneurisé n’entre pas dans le Golfe. La pression passe par le carburant, l’assurance contre les risques de guerre et les ports du Golfe reliés aux services Asie–Europe."
   },
   "goods": {
    "en": [
@@ -75,23 +75,47 @@
     "url": "https://gulfnews.com/world/mena/hormuz-shipping-below-normal-but-not-stalled-ukmto-1.500741839"
    },
    {
+    "name": "Seatrade Maritime News (UKMTO)",
+    "date": "2026-11-30",
+    "url": "https://www.seatrade-maritime.com/security/four-vessels-hit-in-hormuz-as-houthis-threaten-saudi-ports"
+   },
+   {
+    "name": "Ahram Online",
+    "date": "2026-12-02",
+    "url": "https://english.ahram.org.eg/News/584963.aspx"
+   },
+   {
+    "name": "The Maritime Executive",
+    "date": "2026-12-07",
+    "url": "https://maritime-executive.com/article/lng-carrier-burns-in-strait-of-hormuz"
+   },
+   {
+    "name": "Marine Insight",
+    "date": "2026-12-08",
+    "url": "https://www.marineinsight.com/umm-slal-lng-carrier-hormuz-attack/"
+   },
+   {
     "name": "IMF PortWatch",
-    "date": "2026-11-29",
+    "date": "2026-12-06",
     "url": "https://portwatch.imf.org"
    }
   ],
   "brief": [
    {
-    "en": "17 tankers struck in the strait between 1 and 26 November (JMIC).",
-    "fr": "17 pétroliers touchés dans le détroit entre le 1er et le 26 novembre (JMIC)."
+    "en": "1–26 Nov.: 17 tankers struck in the strait (JMIC).",
+    "fr": "1–26 nov. : 17 pétroliers touchés dans le détroit (JMIC)."
    },
    {
-    "en": "About 218 merchant ships at anchor east of the strait; JMIC warns of attempts to lay mines.",
-    "fr": "Environ 218 navires de commerce à l’ancre à l’est du détroit ; le JMIC signale des tentatives de pose de mines."
+    "en": "26 Nov.: about 218 merchant ships at anchor east of the strait; JMIC warns of attempts to lay mines.",
+    "fr": "26 nov. : environ 218 navires de commerce à l’ancre à l’est du détroit ; le JMIC signale des tentatives de pose de mines."
    },
    {
-    "en": "US-assisted crossings go on, about 32 a day from 22 to 25 November.",
-    "fr": "Les passages assistés par les États-Unis continuent, environ 32 par jour du 22 au 25 novembre."
+    "en": "22–25 Nov.: US-assisted crossings go on, about 32 a day.",
+    "fr": "22–25 nov. : les passages assistés par les États-Unis continuent, environ 32 par jour."
+   },
+   {
+    "en": "Update, 9 Dec.: strikes go on; the Qatari LNG carrier Umm Slal is hit and catches fire off Khasab on 7 December.",
+    "fr": "Mise à jour du 9 déc. : les frappes continuent ; le méthanier qatari Umm Slal est touché et prend feu au large de Khasab le 7 décembre."
    }
   ],
   "impacts": [
@@ -99,8 +123,8 @@
     "area": "traffic",
     "dir": "down",
     "text": {
-     "en": "1.7 ships/day visible, −97 % vs normal (4.4 in early November). A floor: dark ships are not counted.",
-     "fr": "1,7 navire/j visible, −97 % vs normale (4,4 début novembre). Un plancher : les navires « éteints » ne sont pas comptés."
+     "en": "2.7 ships/day visible in the week to 6 December, −95 % vs normal (4.4 in early November, 1.7 at the low). A floor: dark ships are not counted.",
+     "fr": "2,7 navires/j visibles (semaine au 6 décembre), −95 % par rapport à la normale (4,4 début novembre, 1,7 au plus bas). Un plancher : les navires « éteints » ne sont pas comptés."
     }
    },
    {
@@ -108,7 +132,7 @@
     "dir": "flat",
     "text": {
      "en": "Little direct effect on Asia–Europe container rates: the main container lane does not enter the Gulf.",
-     "fr": "Peu d’effet direct sur les taux conteneurs Asie–Europe : la grande route conteneurs n’entre pas dans le Golfe."
+     "fr": "Peu d’effet direct sur les taux conteneurs Asie–Europe : la principale route de transport conteneurisé n’entre pas dans le Golfe."
     }
    },
    {
@@ -116,7 +140,7 @@
     "dir": "up",
     "text": {
      "en": "Pressure comes through fuel, war-risk insurance and Gulf ports linked to Asia–Europe services.",
-     "fr": "La pression passe par le carburant, l’assurance risque de guerre et les ports du Golfe reliés aux services Asie–Europe."
+     "fr": "La pression passe par le carburant, l’assurance contre les risques de guerre et les ports du Golfe reliés aux services Asie–Europe."
     }
    },
    {
@@ -124,7 +148,7 @@
     "dir": "watch",
     "text": {
      "en": "Watch fuel and war-risk surcharges on services calling in the Gulf.",
-     "fr": "À surveiller : surcharges carburant et risque de guerre sur les services qui touchent le Golfe."
+     "fr": "À surveiller : surcharges liées au carburant et au risque de guerre sur les services qui touchent le Golfe."
     }
    }
   ]
@@ -146,7 +170,7 @@
   },
   "summary": {
    "en": "Maersk and Hapag-Lloyd moved four more Asia–Europe services from the Cape of Good Hope back to the Red Sea and Suez. Two months later, fewer container ships round the Cape and more cross Suez.",
-   "fr": "Maersk et Hapag-Lloyd ont fait revenir quatre services Asie–Europe de plus du Cap de Bonne-Espérance vers la mer Rouge et Suez. Deux mois plus tard, moins de porte-conteneurs contournent le Cap et plus passent par Suez."
+   "fr": "Maersk et Hapag-Lloyd ont fait revenir quatre services Asie–Europe de plus du cap de Bonne-Espérance vers la mer Rouge et Suez. Deux mois plus tard, moins de porte-conteneurs contournent le Cap et plus passent par Suez."
   },
   "happened": {
    "en": "On 14 September the two Gemini partners announced that the AE5, AE11, AE12 and ME2 services, to North Europe and the Mediterranean, would sail again through Bab el-Mandeb and the Suez Canal, joining the AE15 and AE19 already on that route. The carriers pointed to congestion in Asian and European ports. Other lines followed: by mid-October, container ship transits through the Red Sea had passed half of their pre-war level, according to Bimco.",
@@ -207,16 +231,16 @@
   ],
   "brief": [
    {
-    "en": "On 14 Sept., Maersk and Hapag-Lloyd (Gemini) move 4 more Asia–Europe services back to Suez: AE5, AE11, AE12, ME2.",
-    "fr": "Le 14 sept., Maersk et Hapag-Lloyd (Gemini) font repasser 4 services Asie–Europe par Suez : AE5, AE11, AE12, ME2."
+    "en": "14 Sept.: Maersk and Hapag-Lloyd (Gemini) move 4 more Asia–Europe services back to Suez: AE5, AE11, AE12, ME2.",
+    "fr": "14 sept. : Maersk et Hapag-Lloyd (Gemini) font repasser 4 services Asie–Europe par Suez : AE5, AE11, AE12, ME2."
    },
    {
-    "en": "They join AE15 and AE19, already on that route.",
-    "fr": "Ils rejoignent l’AE15 et l’AE19, déjà sur cette route."
+    "en": "14 Sept.: they join AE15 and AE19, already on that route.",
+    "fr": "14 sept. : ces services rejoignent l’AE15 et l’AE19, déjà sur cette route."
    },
    {
-    "en": "By mid-October, container transits in the Red Sea pass half their pre-war level (Bimco).",
-    "fr": "Mi-octobre, les passages de porte-conteneurs en mer Rouge dépassent la moitié de leur niveau d’avant-guerre (Bimco)."
+    "en": "Mid-Oct.: container transits in the Red Sea pass half their pre-war level (Bimco).",
+    "fr": "Mi-oct. : les passages de porte-conteneurs en mer Rouge dépassent la moitié de leur niveau d’avant-guerre (Bimco)."
    }
   ],
   "impacts": [
@@ -259,8 +283,8 @@
   "date": "2026-09-11",
   "strait": "bab_el_mandeb",
   "corridor": "red_sea_suez",
-  "lon": 46.4,
-  "lat": 12.0,
+  "lon": 43.42,
+  "lat": 12.65,
   "type": {
    "en": "Threat to a chokepoint",
    "fr": "Menace sur un détroit"
@@ -292,7 +316,7 @@
     "fr": "2 à 4 semaines"
    },
    "en": "A higher risk premium and a possible pause in the return to Suez push Asia–Europe rates up. The effect stays weak while container ships keep crossing.",
-   "fr": "Une prime de risque plus élevée et une pause possible du retour vers Suez poussent les taux Asie–Europe à la hausse. L’effet reste faible tant que les porte-conteneurs continuent de passer."
+   "fr": "Une prime de risque plus élevée et un possible ralentissement du retour vers Suez poussent les taux Asie–Europe à la hausse. L’effet reste faible tant que les porte-conteneurs continuent de passer."
   },
   "goods": {
    "en": [
@@ -337,16 +361,16 @@
   ],
   "brief": [
    {
-    "en": "On 10–11 Sept., the Houthis take the port of Mokha and Perim island, in the middle of the strait.",
-    "fr": "Les 10 et 11 sept., les Houthis prennent le port de Mokha et l’île de Perim, au milieu du détroit."
+    "en": "10–11 Sept.: the Houthis take the port of Mokha and Perim island, in the middle of the strait.",
+    "fr": "10–11 sept. : les Houthis prennent le port de Mokha et l’île de Perim, au milieu du détroit."
    },
    {
-    "en": "Their forces now stand at the entrance of the strait.",
-    "fr": "Leurs forces se tiennent désormais à l’entrée du détroit."
+    "en": "Since 11 Sept.: their forces stand at the entrance of the strait.",
+    "fr": "Depuis le 11 sept. : leurs forces se tiennent à l’entrée du détroit."
    },
    {
-    "en": "They say they only target ships linked to Saudi Arabia.",
-    "fr": "Ils disent ne viser que les navires liés à l’Arabie saoudite."
+    "en": "Since July: they say they only target ships linked to Saudi Arabia.",
+    "fr": "Depuis juillet : ils disent ne viser que les navires liés à l’Arabie saoudite."
    }
   ],
   "impacts": [
@@ -380,141 +404,6 @@
     "text": {
      "en": "Watch for new detours if attacks extend to other ships.",
      "fr": "À surveiller : de nouveaux détours si les attaques visent d’autres navires."
-    }
-   }
-  ]
- },
- {
-  "id": "2026-10-asia-port-congestion",
-  "date": "2026-10-01",
-  "strait": "malacca",
-  "corridor": "asia",
-  "lon": 103.8,
-  "lat": 1.3,
-  "type": {
-   "en": "Port congestion",
-   "fr": "Congestion portuaire"
-  },
-  "title": {
-   "en": "Asian ports jammed: only one ship in three on time",
-   "fr": "Ports d’Asie saturés : un navire sur trois à l’heure"
-  },
-  "summary": {
-   "en": "Typhoons and knock-on delays have clogged Asia’s big container ports since the summer. In August only 32 % of container ships arrived on time, and late ships were more than a week behind schedule.",
-   "fr": "Typhons et retards en cascade engorgent les grands ports à conteneurs d’Asie depuis l’été. En août, seuls 32 % des porte-conteneurs sont arrivés à l’heure, et les navires en retard l’étaient de plus d’une semaine."
-  },
-  "happened": {
-   "en": "Sea-Intelligence reports that all 14 of Asia’s busiest container ports lost schedule reliability this summer, after typhoons and wider supply chain disruption. In August, 32.2 % of ships arrived on time at Asian ports and late ships averaged 7.28 days of delay; at Shanghai only 12 % berthed on time. Analysts expect the congestion to last into 2027, and Drewry’s intra-Asia index has reached record levels. The jam also pushes carriers back to the shorter Suez route to free up ships. Late October brought the first signs of easing after the restocking rush.",
-   "fr": "Selon Sea-Intelligence, les 14 plus grands ports à conteneurs d’Asie ont tous perdu en ponctualité cet été, après des typhons et des perturbations en chaîne. En août, 32,2 % des navires sont arrivés à l’heure dans les ports d’Asie, et les navires en retard avaient 7,28 jours de retard en moyenne ; à Shanghai, seuls 12 % ont accosté à l’heure. Des analystes voient la congestion durer jusqu’en 2027, et l’indice intra-Asie de Drewry atteint des records. L’engorgement pousse aussi les armateurs à revenir par Suez, plus court, pour libérer des navires. Fin octobre, la congestion montre ses premiers signes de détente après la vague de réassort."
-  },
-  "traffic_fx": {
-   "en": "The strait itself is not blocked: about 60 container ships a day cross Malacca, as in August. The queue is at the ports.",
-   "fr": "Le détroit lui-même n’est pas bloqué : environ 60 porte-conteneurs par jour passent Malacca, comme en août. La file d’attente est dans les ports."
-  },
-  "freight_fx": {
-   "dir": "up",
-   "strength": {
-    "en": "Moderate",
-    "fr": "Modérée"
-   },
-   "delay": {
-    "en": "1 to 4 weeks",
-    "fr": "1 à 4 semaines"
-   },
-   "en": "Ships waiting at anchor are ships not carrying cargo: congestion absorbs capacity and supports Asia–Europe rates.",
-   "fr": "Un navire à l’ancre ne transporte rien : la congestion absorbe de la capacité et soutient les taux Asie–Europe."
-  },
-  "goods": {
-   "en": [
-    "Consumer goods",
-    "Electronics",
-    "Components",
-    "Holiday stock"
-   ],
-   "fr": [
-    "Biens de consommation",
-    "Électronique",
-    "Composants",
-    "Stocks de fin d’année"
-   ]
-  },
-  "chart": {
-   "key": "malacca",
-   "series": "container",
-   "from": "2026-08-02"
-  },
-  "sources": [
-   {
-    "name": "Seatrade Maritime News (Sea-Intelligence)",
-    "date": "2026-10-01",
-    "url": "https://seatrade-maritime.com/ports-logistics/only-12-of-container-ships-berthed-on-time-at-shanghai-in-august"
-   },
-   {
-    "name": "Seatrade Maritime News",
-    "date": "2026-09-03",
-    "url": "https://seatrade-maritime.com/ports-logistics/over-50-of-vessels-delayed-at-asia-s-busiest-container-ports"
-   },
-   {
-    "name": "The Philippine Star",
-    "date": "2026-10-13",
-    "url": "https://philstar.com/business/2026-10-13/2562720/asian-port-congestion-seen-lasting-until-2027/amp"
-   },
-   {
-    "name": "Bloomberg",
-    "date": "2026-10-28",
-    "url": "https://news.bgov.com/international-trade/port-congestion-in-asia-shows-signs-of-easing-supply-lines"
-   },
-   {
-    "name": "IMF PortWatch",
-    "date": "2026-11-29",
-    "url": "https://portwatch.imf.org"
-   }
-  ],
-  "brief": [
-   {
-    "en": "Only 32 % of container ships arrived on time at Asian ports in August, 12 % at Shanghai (Sea-Intelligence).",
-    "fr": "Seuls 32 % des porte-conteneurs sont arrivés à l’heure dans les ports d’Asie en août, 12 % à Shanghai (Sea-Intelligence)."
-   },
-   {
-    "en": "Late ships averaged 7.3 days behind schedule, after typhoons and knock-on disruption.",
-    "fr": "Les navires en retard l’étaient de 7,3 jours en moyenne, après des typhons et des retards en cascade."
-   },
-   {
-    "en": "The jam pushes carriers back to Suez; first signs of easing at the end of October.",
-    "fr": "L’engorgement pousse les armateurs à revenir par Suez ; premiers signes de détente fin octobre."
-   }
-  ],
-  "impacts": [
-   {
-    "area": "traffic",
-    "dir": "flat",
-    "text": {
-     "en": "About 60 container ships/day through Malacca, as in August: the queue is in the ports, not the strait.",
-     "fr": "Environ 60 porte-conteneurs/j à Malacca, comme en août : la file est dans les ports, pas dans le détroit."
-    }
-   },
-   {
-    "area": "leadtime",
-    "dir": "up",
-    "text": {
-     "en": "Late ships 7.3 days behind on average in August.",
-     "fr": "Retard moyen des navires en retard : 7,3 jours en août."
-    }
-   },
-   {
-    "area": "freight",
-    "dir": "up",
-    "text": {
-     "en": "Ships at anchor carry nothing: congestion absorbs capacity and supports rates.",
-     "fr": "Un navire à l’ancre ne transporte rien : la congestion absorbe de la capacité et soutient les taux."
-    }
-   },
-   {
-    "area": "buyer",
-    "dir": "watch",
-    "text": {
-     "en": "Add a buffer to Asian departure dates and compare carriers’ schedule reliability.",
-     "fr": "Prévoir une marge sur les dates de départ d’Asie et comparer la ponctualité des armateurs."
     }
    }
   ]
@@ -556,8 +445,8 @@
     "en": "2 to 6 weeks if attacks resume",
     "fr": "2 à 6 semaines si les attaques reprennent"
    },
-   "en": "Today a risk, not a shock. If attacks on ships resumed, carriers could send Asia–Europe services back around the Cape, which would push rates up.",
-   "fr": "Aujourd’hui un risque, pas un choc. Si les attaques contre les navires reprenaient, les armateurs pourraient renvoyer leurs services Asie–Europe par le Cap, ce qui ferait monter les taux."
+   "en": "At the time of writing, a risk rather than a shock. If attacks on ships resumed, carriers could send Asia–Europe services back around the Cape, which would push rates up.",
+   "fr": "À la date de la fiche, un risque plus qu’un choc. Si les attaques contre les navires reprenaient, les armateurs pourraient renvoyer leurs services Asie–Europe par le Cap, ce qui ferait monter les taux."
   },
   "goods": {
    "en": [
@@ -611,12 +500,12 @@
     "fr": "15 nov. : les forces pro-gouvernementales quittent Dhubab et la zone de Bab el-Mandeb ; les Houthis tiennent la rive."
    },
    {
-    "en": "It ends a month-long government offensive to retake the coast lost in September.",
-    "fr": "Fin d’un mois d’offensive gouvernementale pour reprendre la côte perdue en septembre."
+    "en": "Oct.–Nov.: end of a month-long government offensive to retake the coast lost in September.",
+    "fr": "Oct.–nov. : fin d’un mois d’offensive gouvernementale pour reprendre la côte perdue en septembre."
    },
    {
-    "en": "No recent attack on ships in mid-November, but the Houthis threaten Saudi Red Sea ports.",
-    "fr": "Pas d’attaque récente contre des navires mi-novembre, mais les Houthis menacent les ports saoudiens de la mer Rouge."
+    "en": "Mid-Nov.: no recent attack on ships, but the Houthis threaten Saudi Red Sea ports (25 Nov.).",
+    "fr": "Mi-nov. : pas d’attaque récente contre des navires, mais les Houthis menacent les ports saoudiens de la mer Rouge (25 nov.)."
    }
   ],
   "impacts": [
@@ -625,7 +514,7 @@
     "dir": "flat",
     "text": {
      "en": "About 25 ships/day, half of normal, stable since September: no drop yet.",
-     "fr": "Environ 25 navires/j, moitié de la normale, stable depuis septembre : pas de baisse à ce stade."
+     "fr": "Environ 25 navires/j, soit la moitié de la normale, stable depuis septembre : pas de baisse à ce stade."
     }
    },
    {
@@ -650,6 +539,475 @@
     "text": {
      "en": "Keep a Cape option and rerouting clauses in 2027 contracts.",
      "fr": "Garder une option Cap et des clauses de déroutement dans les contrats 2027."
+    }
+   }
+  ]
+ },
+ {
+  "id": "2026-11-gemini-all-suez",
+  "date": "2026-11-16",
+  "strait": "suez",
+  "corridor": "red_sea_suez",
+  "lon": 32.35,
+  "lat": 30.6,
+  "type": {
+   "en": "Carrier decision",
+   "fr": "Décision d’un armateur"
+  },
+  "title": {
+   "en": "Back to Suez: the big carriers return to the canal",
+   "fr": "Retour à Suez : les grands armateurs reviennent par le canal"
+  },
+  "summary": {
+   "en": "Carriers had already moved 63 % of Far East–Europe capacity back to Suez between 15 September and 15 October (Alphaliner). On 16 November Maersk and Hapag-Lloyd switched their last three services, and on 8 December ONE agreed a phased return with the Suez Canal Authority.",
+   "fr": "Entre le 15 septembre et le 15 octobre, les armateurs avaient déjà ramené 63 % de la capacité Extrême-Orient–Europe par Suez (Alphaliner). Le 16 novembre, Maersk et Hapag-Lloyd ont fait basculer leurs trois derniers services, et le 8 décembre ONE a convenu d’un retour par étapes avec l’Autorité du canal."
+  },
+  "happened": {
+   "en": "The switch is phased: the AE2 starts with the Mary Maersk from Ningbo on 4 December, the AE3 with the Alette Maersk from Shanghai on 20 December, and the AE1 with the Damietta Express from Shanghai on 14 January 2027. These are departures from the first Asian port, not canal transits. It completes the return begun in September with the AE5, AE11, AE12 and ME2. The carriers say any further change depends on continued stability in the Red Sea. DHL Global Forwarding notes that more than 10 % of the world container fleet is still tied up in port congestion, and that the network may take six to twelve months to settle. ONE, whose ONE Continuity already crossed on 15 November, has no date yet for restoring all its services.",
+   "fr": "La bascule se fait par étapes : l’AE2 commence avec le Mary Maersk au départ de Ningbo le 4 décembre, l’AE3 avec l’Alette Maersk au départ de Shanghai le 20 décembre, et l’AE1 avec le Damietta Express au départ de Shanghai le 14 janvier 2027. Ce sont des départs du premier port d’Asie, pas des passages du canal. Elle complète le retour commencé en septembre avec l’AE5, l’AE11, l’AE12 et le ME2. Les armateurs disent que la suite dépend de la stabilité en mer Rouge. DHL Global Forwarding rappelle que plus de 10 % de la flotte mondiale de porte-conteneurs reste bloquée par la congestion des ports, et que le réseau pourrait mettre six à douze mois à se stabiliser. ONE, dont le ONE Continuity a déjà traversé le 15 novembre, n’a pas encore de date pour le retour de tous ses services."
+  },
+  "traffic_fx": {
+   "en": "Too early to see these three services in the counts. Container ships crossing Suez already reached 16.6 a day in the week to 6 December, against about 13 a day in October.",
+   "fr": "Trop tôt pour voir ces trois services dans les comptages. Les porte-conteneurs qui traversent Suez atteignaient déjà 16,6 par jour dans la semaine au 6 décembre, contre environ 13 en octobre."
+  },
+  "freight_fx": {
+   "dir": "down",
+   "strength": {
+    "en": "Strong",
+    "fr": "Forte"
+   },
+   "delay": {
+    "en": "6 to 12 weeks",
+    "fr": "6 à 12 semaines"
+   },
+   "en": "Once the three loops run on the shorter route, from January to February, they need fewer ships for the same weekly service: more capacity, downward pressure on rates. DHL warns that congestion may keep supply chains under pressure into 2027.",
+   "fr": "Une fois les trois boucles passées sur la route courte, entre janvier et février, il faut moins de navires pour le même service hebdomadaire : plus de capacité, pression à la baisse sur les taux. DHL prévient que la congestion pourrait maintenir les chaînes logistiques sous tension jusqu’en 2027."
+  },
+  "goods": {
+   "en": [
+    "Electronics",
+    "Furniture",
+    "Textiles",
+    "Car parts"
+   ],
+   "fr": [
+    "Électronique",
+    "Meubles",
+    "Textile",
+    "Pièces automobiles"
+   ]
+  },
+  "chart": {
+   "key": "suez",
+   "series": "container",
+   "from": "2026-09-06"
+  },
+  "sources": [
+   {
+    "name": "Ship & Bunker (Alphaliner)",
+    "date": "2026-10-21",
+    "url": "https://shipandbunker.com/news/emea/932812-container-lines-shift-63-of-far-east-europe-capacity-back-to-suez-canal-alphaliner"
+   },
+   {
+    "name": "Seatrade Maritime News (Bimco, Linerlytica)",
+    "date": "2026-10-14",
+    "url": "https://www.seatrade-maritime.com/containers/full-suez-return-for-container-carriers-expected-by-q1-2027"
+   },
+   {
+    "name": "gCaptain",
+    "date": "2026-11-16",
+    "url": "https://gcaptain.com/maersk-hapag-lloyd-expand-suez-canal-return-with-three-more-gemini-services/"
+   },
+   {
+    "name": "FreightWaves (Linerlytica, DHL)",
+    "date": "2026-11-17",
+    "url": "https://www.freightwaves.com/?p=586379"
+   },
+   {
+    "name": "Maritime Gateway",
+    "date": "2026-12-14",
+    "url": "https://maritimegateway.com/one-agrees-phased-suez-canal-return-as-more-premier-alliance-services-prepare-to-switch-routes"
+   },
+   {
+    "name": "IMF PortWatch",
+    "date": "2026-12-06",
+    "url": "https://portwatch.imf.org"
+   }
+  ],
+  "brief": [
+   {
+    "en": "16 Nov.: Maersk and Hapag-Lloyd announce AE1, AE2 and AE3 will move from the Cape to Suez.",
+    "fr": "16 nov. : Maersk et Hapag-Lloyd annoncent le passage de l’AE1, l’AE2 et l’AE3 du Cap à Suez."
+   },
+   {
+    "en": "4 Dec.: first departure (AE2, Ningbo); then AE3 on 20 Dec. and AE1 on 14 Jan. 2027 (Shanghai).",
+    "fr": "4 déc. : premier départ (AE2, Ningbo) ; puis AE3 le 20 déc. et AE1 le 14 janv. 2027 (Shanghai)."
+   },
+   {
+    "en": "17 Nov.: Gemini is the first alliance with all its Asia–Europe services via Suez (Linerlytica).",
+    "fr": "17 nov. : Gemini est la première alliance à faire passer tous ses services Asie–Europe par Suez (Linerlytica)."
+   }
+  ],
+  "impacts": [
+   {
+    "area": "traffic",
+    "dir": "up",
+    "text": {
+     "en": "More container ships at Suez from late December; the Cape loses its last Gemini Asia–Europe loops.",
+     "fr": "Plus de porte-conteneurs à Suez dès fin décembre ; le Cap perd ses dernières boucles Asie–Europe de Gemini."
+    }
+   },
+   {
+    "area": "freight",
+    "dir": "down",
+    "text": {
+     "en": "Fewer ships needed per loop: more capacity, downward pressure on Asia–Europe rates in January–February.",
+     "fr": "Moins de navires par boucle : plus de capacité, pression à la baisse sur les taux Asie–Europe en janvier-février."
+    }
+   },
+   {
+    "area": "leadtime",
+    "dir": "down",
+    "text": {
+     "en": "Shorter transits on AE1, AE2 and AE3 once each loop has switched.",
+     "fr": "Transit plus court sur l’AE1, l’AE2 et l’AE3 une fois chaque boucle basculée."
+    }
+   },
+   {
+    "area": "buyer",
+    "dir": "watch",
+    "text": {
+     "en": "For each booking, check the loop and the date of its switch: the first sailings on the new route leave from 4 December.",
+     "fr": "Pour chaque réservation, vérifier la boucle et sa date de bascule : le premier départ sur la nouvelle route a lieu le 4 décembre."
+    }
+   }
+  ]
+ },
+ {
+  "id": "2026-11-houthis-saudi-ports",
+  "date": "2026-11-25",
+  "strait": "bab_el_mandeb",
+  "corridor": "red_sea_suez",
+  "lon": 39.17,
+  "lat": 21.48,
+  "anchor": "own",
+  "type": {
+   "en": "Military escalation",
+   "fr": "Escalade militaire"
+  },
+  "title": {
+   "en": "The Houthis target Jeddah and the Saudi Red Sea ports",
+   "fr": "Les Houthis visent Jeddah et les ports saoudiens de la mer Rouge"
+  },
+  "summary": {
+   "en": "Since 25 November the Houthis have threatened the Saudi Red Sea ports. That day they struck Jazan, with minor damage according to the coalition. On 13 December they claimed to have hit Jeddah port; neither Saudi authorities nor any independent source has confirmed it.",
+   "fr": "Depuis le 25 novembre, les Houthis menacent les ports saoudiens de la mer Rouge. Ce jour-là ils ont frappé Jazan, avec des dégâts limités selon la coalition. Le 13 décembre, ils ont affirmé avoir touché le port de Jeddah ; ni les autorités saoudiennes ni une source indépendante ne l’ont confirmé."
+  },
+  "happened": {
+   "en": "After coalition airstrikes on Hodeidah on 25 November, the Houthis named Jeddah, Jazan and Yanbu as targets and told shipping companies to withdraw. The same day they struck Jazan port, and the coalition said it destroyed a drone over Jeddah port. They claimed an attack on Jeddah on 29 November, unconfirmed. On 11 December they called for the port to be evacuated, and on 13 December their military spokesman Yahya Saree said it had suffered material damage. No damage is confirmed.",
+   "fr": "Après des frappes de la coalition sur Hodeïda le 25 novembre, les Houthis ont désigné Jeddah, Jazan et Yanbu comme cibles et demandé aux armateurs de s’en retirer. Le même jour, ils ont frappé le port de Jazan, et la coalition dit avoir détruit un drone au-dessus du port de Jeddah. Le 29 novembre, ils ont revendiqué une attaque sur Jeddah, non confirmée. Le 11 décembre, ils ont appelé à évacuer le port, et le 13 leur porte-parole militaire, Yahya Saree, a affirmé qu’il avait subi des dégâts matériels. Aucun dégât n’est confirmé."
+  },
+  "traffic_fx": {
+   "en": "No pullback so far: Bab el-Mandeb saw 27.0 ships a day in the week to 22 November, 25.4 the next week and 30.0 in the week to 6 December, about half a normal week, with 5 to 7 container ships a day.",
+   "fr": "Pas de recul à ce stade : Bab el-Mandeb compte 27,0 navires par jour dans la semaine au 22 novembre, 25,4 la semaine suivante et 30,0 dans la semaine au 6 décembre, environ la moitié d’une semaine normale, dont 5 à 7 porte-conteneurs par jour."
+  },
+  "freight_fx": {
+   "dir": "up",
+   "strength": {
+    "en": "Weak",
+    "fr": "Faible"
+   },
+   "delay": {
+    "en": "1 to 4 weeks",
+    "fr": "1 à 4 semaines"
+   },
+   "en": "Claims so far, with no confirmed damage at Jeddah. Confirmed strikes on Red Sea ports or ships could slow the return to Suez, which would push Asia–Europe rates back up.",
+   "fr": "Des revendications à ce stade, sans dégât confirmé à Jeddah. Des frappes avérées sur les ports ou les navires de la mer Rouge pourraient ralentir le retour à Suez, ce qui ferait remonter les taux Asie–Europe."
+  },
+  "goods": {
+   "en": [
+    "Containers for Saudi Arabia",
+    "Fuel",
+    "Refined products"
+   ],
+   "fr": [
+    "Conteneurs pour l’Arabie saoudite",
+    "Carburant",
+    "Produits raffinés"
+   ]
+  },
+  "chart": {
+   "key": "bab_el_mandeb",
+   "series": "total",
+   "from": "2026-09-06"
+  },
+  "sources": [
+   {
+    "name": "Seatrade Maritime News",
+    "date": "2026-11-25",
+    "url": "https://www.seatrade-maritime.com/security/houthis-threaten-saudi-ports-as-four-ships-attacked-near-hormuz"
+   },
+   {
+    "name": "Al Jazeera",
+    "date": "2026-11-25",
+    "url": "https://www.aljazeera.com/news/2026/11/25/houthis-target-saudi-arabias-red-sea-ports-as-strikes-escalate"
+   },
+   {
+    "name": "BusinessDay (Reuters)",
+    "date": "2026-11-29",
+    "url": "https://www.businessday.co.za/world/2026-11-29-houthis-threaten-saudi-ports-after-alleged-attack-on-yemen/"
+   },
+   {
+    "name": "Jerusalem Post (Reuters)",
+    "date": "2026-12-11",
+    "url": "https://www.jpost.com/middle-east/iran-news/article-917879"
+   },
+   {
+    "name": "The Express Tribune",
+    "date": "2026-12-13",
+    "url": "https://tribune.com.pk/story/2645332/houthis-claim-attacks-on-saudi-oil-pipeline-riyadh-financial-district-jeddah-port"
+   },
+   {
+    "name": "IMF PortWatch",
+    "date": "2026-12-06",
+    "url": "https://portwatch.imf.org"
+   }
+  ],
+  "brief": [
+   {
+    "en": "25 Nov.: the Houthis strike Jazan port and name Jeddah and Yanbu as targets.",
+    "fr": "25 nov. : les Houthis frappent le port de Jazan et désignent Jeddah et Yanbu comme cibles."
+   },
+   {
+    "en": "13 Dec.: they claim a hit on Jeddah port.",
+    "fr": "13 déc. : ils revendiquent un coup sur le port de Jeddah."
+   },
+   {
+    "en": "As of 14 Dec.: no damage at Jeddah has been confirmed.",
+    "fr": "Au 14 déc. : aucun dégât à Jeddah n’est confirmé."
+   }
+  ],
+  "impacts": [
+   {
+    "area": "traffic",
+    "dir": "flat",
+    "text": {
+     "en": "Bab el-Mandeb: 25 to 30 ships/day since mid-November, unchanged by the threat.",
+     "fr": "Bab el-Mandeb : 25 à 30 navires/j depuis la mi-novembre, inchangé par la menace."
+    }
+   },
+   {
+    "area": "freight",
+    "dir": "up",
+    "text": {
+     "en": "Upside risk: attacks could slow the return to Suez and lift Asia–Europe rates.",
+     "fr": "Risque à la hausse : des attaques pourraient ralentir le retour à Suez et faire monter les taux Asie–Europe."
+    }
+   },
+   {
+    "area": "buyer",
+    "dir": "watch",
+    "text": {
+     "en": "For cargo via Jeddah, Jazan or Yanbu, check whether your carrier changes its port rotation.",
+     "fr": "Pour une marchandise via Jeddah, Jazan ou Yanbu, vérifier si l’armateur change sa rotation de ports."
+    }
+   }
+  ]
+ },
+ {
+  "id": "2026-12-rotterdam-maasvlakte-fire",
+  "date": "2026-12-06",
+  "strait": "suez",
+  "corridor": "europe",
+  "lon": 4.03,
+  "lat": 51.95,
+  "anchor": "own",
+  "type": {
+   "en": "Port disruption",
+   "fr": "Perturbation portuaire"
+  },
+  "title": {
+   "en": "Rotterdam: a hydrogen pipeline fire stops the Maasvlakte terminals",
+   "fr": "Rotterdam : un incendie d’hydrogène arrête les terminaux de la Maasvlakte"
+  },
+  "summary": {
+   "en": "A hydrogen pipeline caught fire on the evening of 6 December. Road, rail and container terminals in the Maasvlakte area stopped for most of the next day. No injuries were reported.",
+   "fr": "Une conduite d’hydrogène a pris feu le 6 décembre au soir. Route, rail et terminaux à conteneurs de la Maasvlakte ont été arrêtés une grande partie du lendemain. Aucun blessé n’est signalé."
+  },
+  "happened": {
+   "en": "The buried line, about 32 km long, links the Maasvlakte to Shell’s Pernis refinery; its operator Gasunie suspects damage during excavation work, and the cause is under investigation. The port authority shut road, rail and terminal operations in the area, while shipping in other parts of the port continued. Terminals began restarting on the afternoon of 7 December.",
+   "fr": "La conduite enterrée, longue d’environ 32 km, relie la Maasvlakte au site Shell de Pernis ; son gestionnaire Gasunie soupçonne des dégâts lors de travaux de terrassement, et la cause reste à établir. Le port a fermé la route, le rail et les terminaux de la zone ; la navigation a continué ailleurs dans le port. Les terminaux ont commencé à redémarrer le 7 décembre après-midi."
+  },
+  "traffic_fx": {
+   "en": "A port incident: it does not change traffic through the chokepoints. The chart shows container ships at Suez, for context.",
+   "fr": "Un incident portuaire : il ne change pas le trafic des passages maritimes. Le graphique montre les porte-conteneurs à Suez, pour situer."
+  },
+  "freight_fx": {
+   "dir": "flat",
+   "strength": {
+    "en": "Weak",
+    "fr": "Faible"
+   },
+   "delay": {
+    "en": "A few days",
+    "fr": "Quelques jours"
+   },
+   "en": "A one-day stop creates a backlog, not a lasting rise in rates. The forwarder Flexport expected it to clear within two days.",
+   "fr": "Un arrêt d’une journée crée un retard à résorber, pas une hausse durable des taux. Selon le transitaire Flexport, ce retard devait être résorbé en deux jours."
+  },
+  "goods": {
+   "en": [
+    "Electronics",
+    "Furniture",
+    "Textiles",
+    "Car parts"
+   ],
+   "fr": [
+    "Électronique",
+    "Meubles",
+    "Textile",
+    "Pièces automobiles"
+   ]
+  },
+  "chart": {
+   "key": "suez",
+   "series": "container",
+   "from": "2026-09-06"
+  },
+  "sources": [
+   {
+    "name": "The Maritime Executive",
+    "date": "2026-12-08",
+    "url": "https://maritime-executive.com/article/hydrogen-pipeline-fire-shuts-down-maasvlakte-container-terminals"
+   },
+   {
+    "name": "Marine Insight",
+    "date": "2026-12-08",
+    "url": "https://www.marineinsight.com/hydrogen-pipeline-fire-port-of-rotterdam-maasvlakte/"
+   }
+  ],
+  "brief": [
+   {
+    "en": "6 Dec.: a hydrogen pipeline catches fire on the Maasvlakte.",
+    "fr": "6 déc. : une conduite d’hydrogène prend feu sur la Maasvlakte."
+   },
+   {
+    "en": "7 Dec.: terminals restart in stages in the afternoon.",
+    "fr": "7 déc. : les terminaux redémarrent par étapes l’après-midi."
+   }
+  ],
+  "impacts": [
+   {
+    "area": "freight",
+    "dir": "flat",
+    "text": {
+     "en": "A one-day stop creates a backlog, not a lasting rise in rates.",
+     "fr": "Un arrêt d’une journée crée un retard à résorber, pas une hausse durable des taux."
+    }
+   },
+   {
+    "area": "buyer",
+    "dir": "watch",
+    "text": {
+     "en": "For cargo through Rotterdam, check for containers delayed around 7 December.",
+     "fr": "Pour une marchandise passant par Rotterdam, vérifier les conteneurs retardés autour du 7 décembre."
+    }
+   }
+  ]
+ },
+ {
+  "id": "2026-12-durban-cyberattack",
+  "date": "2026-12-04",
+  "strait": "cape",
+  "corridor": "cape",
+  "lon": 31.02,
+  "lat": -29.88,
+  "anchor": "own",
+  "type": {
+   "en": "Cyberattack",
+   "fr": "Cyberattaque"
+  },
+  "title": {
+   "en": "Durban: a cyberattack halts the container terminals",
+   "fr": "Durban : une cyberattaque bloque les terminaux à conteneurs"
+  },
+  "summary": {
+   "en": "South Africa’s port operator Transnet found malicious software on 4 December, cut off its terminal system and declared force majeure. It said all container terminals had fully resumed on 8 December.",
+   "fr": "L’opérateur portuaire sud-africain Transnet a détecté un logiciel malveillant le 4 décembre, isolé son système de gestion des terminaux et déclaré la force majeure. Selon lui, tous les terminaux à conteneurs ont pleinement repris le 8 décembre."
+  },
+  "happened": {
+   "en": "The attack hit Navis, the system that runs terminal operations. Durban was the focus, and refrigerated containers were handled first. Transnet says no data was compromised; how the software got in is not yet established. As of 10 December, force majeure was still to be lifted once customer links were back.",
+   "fr": "L’attaque a touché Navis, le système qui pilote les terminaux. Durban était le plus concerné, et les conteneurs réfrigérés ont été traités en priorité. Transnet dit qu’aucune donnée n’a été compromise ; la porte d’entrée n’est pas encore établie. Au 10 décembre, la force majeure restait à lever une fois les liaisons clients rétablies."
+  },
+  "traffic_fx": {
+   "en": "A port incident: ships rounding the Cape without calling are not affected. The chart shows container ships at the Cape, for context.",
+   "fr": "Un incident portuaire : les navires qui doublent le Cap sans escale ne sont pas concernés. Le graphique montre les porte-conteneurs au Cap, pour situer."
+  },
+  "freight_fx": {
+   "dir": "flat",
+   "strength": {
+    "en": "Weak",
+    "fr": "Faible"
+   },
+   "delay": {
+    "en": "A few days",
+    "fr": "Quelques jours"
+   },
+   "en": "Little effect expected on Asia–Europe rates. The disruption concerns cargo to and from South Africa.",
+   "fr": "Peu d’effet attendu sur les taux Asie–Europe. La perturbation concerne les marchandises vers et depuis l’Afrique du Sud."
+  },
+  "goods": {
+   "en": [
+    "Refrigerated goods",
+    "South African imports and exports"
+   ],
+   "fr": [
+    "Produits réfrigérés",
+    "Importations et exportations sud-africaines"
+   ]
+  },
+  "chart": {
+   "key": "cape",
+   "series": "container",
+   "from": "2026-09-06"
+  },
+  "sources": [
+   {
+    "name": "Insurance Journal (Bloomberg)",
+    "date": "2026-12-07",
+    "url": "https://www.insurancejournal.com/news/international/2026/12/07/894749.htm"
+   },
+   {
+    "name": "SAnews",
+    "date": "2026-12-10",
+    "url": "https://www.sanews.gov.za/node/86262"
+   }
+  ],
+  "brief": [
+   {
+    "en": "4 Dec.: malicious software found; the terminal system is isolated.",
+    "fr": "4 déc. : logiciel malveillant détecté ; le système des terminaux est isolé."
+   },
+   {
+    "en": "8 Dec.: container terminals fully resume, according to Transnet.",
+    "fr": "8 déc. : reprise complète des terminaux à conteneurs, selon Transnet."
+   }
+  ],
+  "impacts": [
+   {
+    "area": "freight",
+    "dir": "flat",
+    "text": {
+     "en": "Little effect expected on Asia–Europe rates.",
+     "fr": "Peu d’effet attendu sur les taux Asie–Europe."
+    }
+   },
+   {
+    "area": "buyer",
+    "dir": "watch",
+    "text": {
+     "en": "For cargo via South Africa, ask your forwarder about containers held since 4 December.",
+     "fr": "Pour une marchandise via l’Afrique du Sud, demander au transitaire si des conteneurs sont retenus depuis le 4 décembre."
     }
    }
   ]

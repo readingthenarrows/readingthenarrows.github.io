@@ -1,62 +1,83 @@
 {% extends "base.html" %}{% import "_macros.html" as m with context %}
-{% block title %}{{ L('This week', 'Cette semaine') }}{% endblock %}
+{% block title %}{{ t.nav.map }}{% endblock %}
 {% set icon = {'below': '▼', 'normal': '●', 'above': '▲'} %}
 {% block body %}
 <div class="hero">
-  <h1>{{ L('See the cost of freight coming, a week ahead', 'Voir venir le coût du fret, une semaine à l’avance') }}</h1>
-  <p class="lede">{{ L('When a chokepoint closes, ships take detours and shipping costs more a few weeks later. Narrows counts ships through six chokepoints every day to see it coming.', 'Quand un détroit se bloque, les navires font des détours et le transport coûte plus cher quelques semaines plus tard. Narrows compte chaque jour les navires de six détroits pour le voir venir.') }}</p>
-  <ol class="steps">
-    <li><span class="si"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5z" fill="currentColor"/></svg></span><span><b>{{ L('We count the ships', 'On compte les navires') }}</b><span>{{ L('In six chokepoints, every day, against a normal week.', 'Dans six détroits, chaque jour, face à une semaine normale.') }}</span></span></li>
-    <li><span class="si"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z M3 7.5 12 12l9-4.5 M12 12v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><span><b>{{ L('We forecast freight', 'On prévoit le fret') }}</b><span>{{ L('Up, steady or down for a container, 1 and 4 weeks ahead.', 'Hausse, stable ou baisse du conteneur, à 1 et 4 semaines.') }}</span></span></li>
-    <li><span class="si g"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 14 10 22 12 14 14 12 22 10 14 2 12 10 10z" fill="currentColor"/></svg></span><span><b>{{ L('We score ourselves in public', 'On se note en public') }}</b><span>{{ L('Locked on Thursday, scored later. Nothing is deleted.', 'Verrouillée le jeudi, notée ensuite. Rien n’est effacé.') }}</span></span></li>
-  </ol>
+  <h1>{{ L('Narrows counts ships to forecast Asia–Europe shipping costs', 'Narrows compte les navires pour prévoir le coût du transport maritime Asie–Europe') }}</h1>
+  <p class="lede">{{ L('It watches six sea passages, such as Suez and Hormuz. A disruption can lengthen some voyages and weigh on freight rates. Narrows combines traffic at the Cape with market data to estimate the direction of freight: every week, the chances that it goes up, stays stable or goes down.', 'Il surveille six passages maritimes, dont Suez et Ormuz. Une perturbation peut allonger certains trajets et peser sur les prix du fret. Narrows combine le trafic au Cap et des données de marché pour estimer la direction du fret : chaque semaine, les probabilités de hausse, de stabilité ou de baisse.') }}</p>
+  <p class="hgo"><a href="outlook.html#week">{{ L('See the forecast', 'Voir la prévision') }} →</a><a href="#carte">{{ L('See the map', 'Voir la carte') }} ↓</a></p>
+  <section class="narrows-intro" aria-label="{{ L('Narrows at a glance', 'Narrows en bref') }}">
+    <div class="narrows-intro__item">
+      <div class="narrows-intro__icon" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M6 22 L20 16 L34 22 L29 31"/><path d="M6 22 L11 31"/><path d="M20 16 V31"/><path d="M11 20 V10 H29 V20"/><path d="M16 10 V5 H24 V10"/><path d="M4 33 Q8 36 12 33 Q16 36 20 33 Q24 36 28 33 Q32 36 36 33"/></svg></div>
+      <div>
+        <h2 class="narrows-intro__title">{{ L('We count the ships', 'On compte les navires') }}</h2>
+        <p class="narrows-intro__description">{{ L('Every week, we compare traffic at six key sea passages with a normal week.', 'Chaque semaine, on compare le trafic de six passages clés à une semaine normale.') }}</p>
+      </div>
+    </div>
+    <div class="narrows-intro__item">
+      <div class="narrows-intro__icon" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 29 L14 18 L21 23 L35 8"/><path d="M24 8 H35 V19"/><path d="M4 35 H36" stroke-width="1.3" stroke-opacity=".55"/></svg></div>
+      <div>
+        <h2 class="narrows-intro__title">{{ L('We anticipate freight', 'On prévoit l’évolution du fret') }}</h2>
+        <p class="narrows-intro__description">{{ L('We estimate the odds of a rise, stability or a fall, 1 and 4 weeks ahead.', 'Probabilités de hausse, de stabilité ou de baisse, à 1 et 4 semaines.') }}</p>
+      </div>
+    </div>
+    <div class="narrows-intro__item">
+      <div class="narrows-intro__icon" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none"><path d="M0 50 L41 41 L50 0 L59 41 L100 50 L59 59 L50 100 L41 59 Z" fill="currentColor"/><path d="M41 41 L50 0 L59 41 L50 50 Z" fill="#C42828"/></svg></div>
+      <div>
+        <h2 class="narrows-intro__title">{{ L('We test on the past', 'On teste sur l’historique') }}</h2>
+        <p class="narrows-intro__description">{{ L('The model is replayed on past weeks, and its errors are published.', 'Le modèle est testé sur des données historiques, et ses erreurs sont publiées.') }}</p>
+      </div>
+    </div>
+  </section>
 </div>
 <div class="split mapsplit">
   <div class="main">
-    <div class="mapcard">
+    <div class="mapcard" id="carte">
       <div class="maptools">
-        <div class="mt"><h2>{{ map_title }}</h2><span class="label">{{ L('Ships per day through each chokepoint, against a normal week', 'Navires par jour dans chaque détroit, face à une semaine normale') }} · {{ week_label }}</span></div>
-        <div class="zoom">
-          <button type="button" data-map-zoom="in" aria-label="{{ L('Zoom in', 'Zoomer') }}">+</button>
-          <button type="button" data-map-zoom="out" aria-label="{{ L('Zoom out', 'Dézoomer') }}">−</button>
-          <button type="button" data-map-zoom="reset" aria-label="{{ L('Whole map', 'Carte entière') }}" title="{{ L('Whole map', 'Carte entière') }}">⤢</button>
-        </div>
+        <div class="mt"><h2>{{ map_title }}</h2><span class="label">{{ L('Ships per day through each chokepoint, against a normal week', 'Navires par jour à chaque passage, face à une semaine normale') }} · {{ L('latest week observed:', 'dernière semaine observée :') }} {{ week_label }} · {{ L('PortWatch updates its data on Tuesdays', 'PortWatch met ses données à jour le mardi') }}</span></div>
       </div>
       <div class="mapwrap">
         <div id="map" class="mapbox"></div>
         <canvas id="map-ships" class="mapships" aria-hidden="true"></canvas>
         <div id="map-top" class="maptop"></div>
         <div id="map-tip" class="maptip" hidden></div>
+        <div class="zoom zoom--float">
+          <button type="button" data-map-zoom="in" aria-label="{{ L('Zoom in', 'Zoomer') }}">+</button>
+          <button type="button" data-map-zoom="out" aria-label="{{ L('Zoom out', 'Dézoomer') }}">−</button>
+          <button type="button" data-map-zoom="reset" aria-label="{{ L('Whole map', 'Carte entière') }}" title="{{ L('Whole map', 'Carte entière') }}">⤢</button>
+        </div>
       </div>
       <script type="application/json" id="map-data">{{ map_json | safe }}</script>
       <div class="legend">
-        <div class="lg"><span class="lgt">{{ L('Chokepoints', 'Détroits') }}</span>
-          <span><i class="dia below"></i>{{ L('below normal', 'sous la normale') }}</span><span><i class="dia normal"></i>{{ L('normal', 'normal') }}</span><span><i class="dia above"></i>{{ L('above normal', 'au-dessus') }}</span></div>
+        <div class="lg"><span class="lgt">{{ L('Chokepoints', 'Passages') }}</span>
+          <span><i class="dia below"></i>{{ L('below normal', 'sous la normale') }}</span><span><i class="dia normal"></i>{{ L('normal', 'normal') }}</span><span><i class="dia above"></i>{{ L('above normal', 'au-dessus de la normale') }}</span></div>
         <div class="lg"><span class="lgt">{{ L('Routes', 'Routes') }}</span>
           <span><i class="rl below"></i>{{ L('fewer ships', 'moins de navires') }}</span><span><i class="rl above"></i>{{ L('more ships', 'plus de navires') }}</span></div>
         <div class="lg"><span class="lgt">{{ L('Ships', 'Navires') }}</span>
-          <span><svg width="16" height="8" viewBox="0 0 16 8" aria-hidden="true"><path d="M15 4 L11 1 L1 1 L1 7 L11 7 Z" fill="#16233A"/><path d="M15 4 L11 1 L11 7 Z" fill="#C62828"/></svg>{{ L('1 symbol ≈ 25 ships to Europe', '1 symbole ≈ 25 navires vers l’Europe') }}</span></div>
+          <span><svg width="16" height="8" viewBox="0 0 16 8" aria-hidden="true"><path d="M15 4 L11 1 L1 1 L1 7 L11 7 Z" fill="#16233A"/><path d="M15 4 L11 1 L11 7 Z" fill="#C62828"/></svg>{{ L('Indicative flow animation · 1 symbol ≈ 25 ships', 'Animation indicative des flux · 1 symbole ≈ 25 navires') }}</span></div>
         <div class="lg"><span class="lgt">{{ L('News', 'Actualité') }}</span>
-          <span><svg width="14" height="14" viewBox="14 14 172 172" aria-hidden="true"><path d="M182 100 L115 115 L100 100 L115 85 Z M100 182 L85 115 L100 100 L115 115 Z M18 100 L85 85 L100 100 L85 115 Z" fill="#16233A"/><path d="M100 18 L115 85 L100 100 L85 85 Z" fill="#C62828"/></svg>{{ L('news note, click to open', 'fiche news, cliquer pour ouvrir') }}</span></div>
+          <span><svg width="14" height="14" viewBox="14 14 172 172" aria-hidden="true"><path d="M182 100 L115 115 L100 100 L115 85 Z M100 182 L85 115 L100 100 L115 115 Z M18 100 L85 85 L100 100 L85 115 Z" fill="#16233A"/><path d="M100 18 L115 85 L100 100 L85 85 Z" fill="#C62828"/></svg>{{ L('event: select it to read the analysis', 'événement : sélectionnez-le pour lire l’analyse') }}</span></div>
       </div>
+      <details class="shipnote"><summary>{{ L('What do the moving ships show?', 'Que montrent les navires animés ?') }}</summary>
+        <p>{{ L('They are not real ships and do not follow any vessel. Their number on each lane is an estimate: ships per day counted at the passage (all ship types), halved to keep one direction, multiplied by the voyage time at 16 knots, then divided by 25. The Genoa branch is set at 30% of the Suez flow, and the thin dotted lanes carry one decorative symbol each.', 'Ce ne sont pas de vrais navires et ils ne suivent aucun bâtiment. Leur nombre sur chaque voie est une estimation : navires par jour comptés au passage (tous types de navires), divisés par deux pour ne garder qu’un sens, multipliés par la durée du trajet à 16 nœuds, puis divisés par 25. La branche de Gênes est fixée à 30 % du flux de Suez, et chaque voie fine en pointillé porte un symbole décoratif.') }}</p></details>
       <div id="map-detail" class="mapdetail" aria-live="polite" hidden></div>
     </div>
 
     <section class="sec">
-      <div class="sec-h"><h2>{{ compare_title }}</h2><span class="label">{{ L('Ships per day this week, against a usual week', 'Navires par jour cette semaine, face à une semaine habituelle') }}</span></div>
+      <div class="sec-h"><h2>{{ compare_title }}</h2><span class="label">{{ L('Ships per day, week', 'Navires par jour, semaine') }} {{ obs_span }}{{ L(', against a normal week', ', face à une semaine normale') }}</span></div>
       <div class="minis">
         {% for a in alerts %}
         <a class="scard" href="#map" data-select="{{ a.key }}">
-          <span class="sg {{ a.state }}"><b>{{ a.gap_txt }}</b><span>{{ L('vs usual', 'vs d’habitude') }}</span></span>
+          <span class="sg {{ a.state }}"><b>{{ a.gap_txt }}</b><span>{{ L('vs normal', 'par rapport à la normale') }}</span></span>
           <span class="sb">
             <span class="sh"><b>{{ a.name }}</b><span>{{ a.corridor }}</span></span>
-            <span class="sl"><span class="slh"><span>{{ L('This week', 'Cette semaine') }}</span><b>{{ a.n_txt }} {{ L('ships/d', 'nav./j') }}</b></span><span class="sbar"><i class="{{ a.state }}" style="width:{{ a.w_now }}%"></i></span></span>
-            <span class="sl u"><span class="slh"><span>{{ L('Usually', 'D’habitude') }}</span><b>{{ a.normal_txt }} {{ L('ships/d', 'nav./j') }}</b></span><span class="sbar"><i style="width:{{ a.w_norm }}%"></i></span></span>
+            <span class="sl"><span class="slh"><span>{{ L('Observed', 'Observé') }}</span><b>{{ a.n_txt }} {{ L('ships/d', 'navires/j') }}</b></span><span class="sbar"><i class="{{ a.state }}" style="width:{{ a.w_now }}%"></i></span></span>
+            <span class="sl u"><span class="slh"><span>{{ L('Normal week', 'Semaine normale') }}</span><b>{{ a.normal_txt }} {{ L('ships/d', 'navires/j') }}</b></span><span class="sbar"><i style="width:{{ a.w_norm }}%"></i></span></span>
           </span>
         </a>
         {% endfor %}
       </div>
-      <p class="def">{{ L('A normal week is the average of the same week in 2019 and 2023, two years without a crisis; in November and December it rests on 2019 alone. A strong gap is beyond 3 times the usual week-to-week variation, a marked gap beyond 2 times.', 'Une semaine normale, c’est la moyenne de la même semaine en 2019 et en 2023, deux années sans crise ; en novembre et décembre, elle repose sur 2019 seule. Un écart fort dépasse 3 fois la variation habituelle d’une semaine à l’autre, un écart marqué 2 fois.') }}</p>
+      <p class="def">{{ L('A normal week is the average of the same week in 2019 and 2023, two years without a crisis; in November and December it rests on 2019 alone. A gap is marked beyond 2 times the passage’s usual variation and strong beyond 3 times. That usual variation is estimated from the gaps to a local nine-week average.', 'Une semaine normale, c’est la moyenne de la même semaine en 2019 et en 2023, deux années sans crise ; en novembre et décembre, elle repose uniquement sur les données de 2019. Un écart est marqué au-delà de 2 fois la variation habituelle du passage, et fort au-delà de 3 fois. Cette variation habituelle est estimée à partir des écarts à une moyenne locale de neuf semaines.') }}</p>
     </section>
 
     <section class="delay">
@@ -72,23 +93,35 @@
         <span class="dplus">+{{ r.cape - r.suez }} {{ L('days', 'jours') }}</span>
       </div>
       {% endfor %}
-      <span class="dsrc">{{ L('Sailing time at 16 knots, no port calls. Rotterdam: Port Economics, Management and Policy. Genoa: Narrows estimate on the same basis. Carrier schedules, with calls, are longer.', 'Temps de mer à 16 nœuds, sans escale. Rotterdam : Port Economics, Management and Policy. Gênes : estimation Narrows sur la même base. Les horaires des armateurs, avec escales, sont plus longs.') }}</span>
+      <span class="dsrc">{{ L('Sailing time without port calls. Genoa is a Narrows estimate.', 'Temps de mer sans escale. Gênes : estimation Narrows.') }}</span>
     </section>
 
-    <a class="cta71" href="outlook.html"><b>{{ L('Will freight to Rotterdam rise next week?', 'Le fret vers Rotterdam va-t-il monter la semaine prochaine ?') }}</b><span class="go">{{ L('See the model’s answer', 'Voir la réponse du modèle') }} →</span></a>
+    {% set F = foc.f %}{% set R = foc.r %}
+    {% if F and R %}
+    <section class="cta71 cta71--score" aria-labelledby="cta-h">
+      <h2 id="cta-h">{% if F.expired %}{{ L('Latest forecast, target date ' ~ F.target_short ~ ' (passed)', 'Dernière prévision, échéance du ' ~ F.target_short ~ ' (passée)') }}{% else %}{{ L('Will Shanghai–Rotterdam freight rise by ' ~ F.target_short ~ '?', 'Le fret Shanghai–Rotterdam va-t-il monter d’ici le ' ~ F.target_short ~ ' ?') }}{% endif %}</h2>
+      <div class="proof">
+        <div><p class="t-stat" data-roll>{{ F.pu_t }}</p><p>{{ L('chance of a rise of more than ' ~ F.band ~ ' by ' ~ F.target_short ~ ', according to the model. ' ~ F.st.label ~ '.', 'de probabilité d’une hausse supérieure à ' ~ F.band ~ ' d’ici le ' ~ F.target_short ~ ', selon le modèle. ' ~ F.st.label ~ '.') }}</p></div>
+        <div><p class="t-stat" data-roll>{{ R.hit_txt }}</p><p>{{ L('correct direction in ' ~ R.hits ~ ' of ' ~ R.n ~ ' past forecasts for this route at one week. Tested on past data.', 'de directions correctes sur ' ~ R.n ~ ' prévisions historiques de cette route à une semaine (' ~ R.hits ~ ' cas). Testé sur l’historique.') }}</p></div>
+        <div><p class="t-stat" data-roll>{{ R.gain_txt }}</p><p>{{ L('RPS gain over the baseline on those same ' ~ R.n ~ ' forecasts: a probability error score lower by that share.', 'de gain de RPS sur ces mêmes ' ~ R.n ~ ' prévisions : un score d’erreur sur les probabilités inférieur d’autant à celui de la base.') }}</p></div>
+      </div>
+      <p class="cta-foot">{{ L('All freight together (Rotterdam and Genoa, 1 and 4 weeks): correct direction in ' ~ score.hits ~ ' of ' ~ score.n ~ ' cases (' ~ score.hit ~ '), RPS gain ' ~ score.gain ~ '. Tested on past data, model ' ~ rec.version ~ ', last week tested ' ~ meth.spans[1].to ~ '.', 'Tout le fret réuni (Rotterdam et Gênes, 1 et 4 semaines) : direction correcte dans ' ~ score.hits ~ ' cas sur ' ~ score.n ~ ' (' ~ score.hit ~ '), gain de RPS ' ~ score.gain ~ '. Testé sur l’historique, modèle ' ~ rec.version ~ ', dernière semaine testée le ' ~ meth.spans[1].to ~ '.') }}</p>
+      <a class="go" href="outlook.html">{{ L('See the model’s answer', 'Voir la réponse du modèle') }} →</a>
+    </section>
+    {% endif %}
   </div>
 
   <aside>
     {% include "_buyer.html" %}
     <div class="card">
-      <div class="sec-h"><h2>{{ L('News notes', 'Fiches news') }}</h2><a class="label" href="notes.html">{{ L('All notes', 'Toutes les fiches') }} →</a></div>
+      <div class="sec-h"><h2>{{ L('Events', 'Événements') }}</h2><a class="label" href="notes.html">{{ L('All events', 'Tous les événements') }} →</a></div>
       {% for n in notes[:5] %}
       {% if n.rose %}<a class="nrow" href="#map" data-select="n{{ loop.index0 }}" data-hover="n{{ loop.index0 }}">{% else %}<a class="nrow" href="{{ n.url }}">{% endif %}
         <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="#fff" stroke="#16233A"/><g transform="translate(13 13) scale(.105) translate(-100 -100)"><path d="M182 100 L115 115 L100 100 L115 85 Z M100 182 L85 115 L100 100 L115 115 Z M18 100 L85 85 L100 100 L85 115 Z" fill="#16233A"/><path d="M100 18 L115 85 L100 100 L85 85 Z" fill="#C62828"/></g></svg>
         <span class="nb"><span class="label">{{ n.date_txt }} · {{ n.corridor }}</span><b>{{ n.title }}</b><span class="fx {{ n.fx_dir }}">{{ n.fx_txt }}</span></span>
       </a>
       {% else %}
-      <p style="margin:0;color:var(--sea-text);font-size:14px">{{ L('No note yet.', 'Pas encore de fiche.') }}</p>
+      <p style="margin:0;color:var(--sea-text);font-size:14px">{{ L('No event yet.', 'Pas encore d’événement.') }}</p>
       {% endfor %}
     </div>
   </aside>

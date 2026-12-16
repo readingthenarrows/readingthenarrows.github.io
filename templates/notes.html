@@ -1,16 +1,15 @@
 {% extends "base.html" %}{% import "_macros.html" as m with context %}
-{% block title %}{{ L('News notes', 'Fiches news') }}{% endblock %}
+{% block title %}{{ L('Events', 'Événements') }}{% endblock %}
 {% block body %}
-{{ m.head(L('News notes', 'Fiches news'), L('One note per alert and for each major event: what happened, what it did to traffic, what to expect for freight.', 'Une fiche par alerte et par événement majeur : ce qui s’est passé, l’effet sur le trafic, l’effet attendu sur le fret.'), '<span class="tag">' ~ notes|length ~ ' ' ~ L('notes', 'fiches') ~ '</span>') }}
-<div class="nfil" role="group" aria-label="{{ L('Filter by chokepoint', 'Filtrer par détroit') }}"><button type="button" class="on" data-f="">{{ L('All', 'Toutes') }}</button>{% for k in notes|map(attribute='strait')|unique %}<button type="button" data-f="{{ k }}">{{ t.straits[k] }}</button>{% endfor %}</div>
-<div class="tbox"><table class="stack">
-  <thead><tr><th>{{ L('Date', 'Date') }}</th><th>{{ L('Note', 'Fiche') }}</th><th>{{ L('Corridor', 'Corridor') }}</th><th>{{ L('Type', 'Type') }}</th><th>{{ L('Freight', 'Fret') }}</th></tr></thead>
-  <tbody>
+{{ m.head(L('Event analyses', 'Analyses d’événements'), L('One analysis per alert and for each major event: what happened, what it did to traffic, what to expect for freight.', 'Une analyse par alerte et par événement majeur : ce qui s’est passé, l’effet sur le trafic, l’effet attendu sur le fret.'), '<span class="tag">' ~ notes|length ~ ' ' ~ L('events', 'événements') ~ '</span>') }}
+<div class="nfil" role="group" aria-label="{{ L('Filter by place', 'Filtrer par lieu') }}"><button type="button" class="on" data-f="">{{ L('All', 'Toutes') }}</button>{% for k in notes|map(attribute='strait')|unique %}{% set own = notes|selectattr('strait','equalto',k)|rejectattr('own')|list %}{% if own %}<button type="button" data-f="{{ k }}">{{ t.straits[k] }}</button>{% endif %}{% endfor %}<button type="button" data-f="ports">{{ L('Ports', 'Ports') }}</button><span class="ncount" aria-live="polite">{{ notes|length }} / {{ notes|length }}</span></div>
+<ul class="nlist">
   {% for n in notes %}
-  <tr data-s="{{ n.strait }}"><td class="num" style="white-space:nowrap">{{ n.date_txt }}</td>
-      <td><a href="{{ n.url }}"><b>{{ n.title }}</b></a><div style="color:var(--sea-text);font-size:14px">{{ n.summary }}</div></td>
-      <td>{{ n.corridor }}</td><td>{{ n.type }}</td><td><span class="fx {{ n.fx_dir }}">{{ n.fx_txt }}</span></td></tr>
+  <li data-s="{{ 'ports' if n.own else n.strait }}"><a href="{{ n.url }}">
+    <span class="nd">{{ n.date_txt }}<small>{{ n.corridor }}</small></span>
+    <span class="nt"><b>{{ n.title }}</b><span>{{ n.summary }}</span><small>{{ n.type }}</small></span>
+    <span class="ne {{ n.fx_dir }}"><i>{{ n.fx_txt.split(' ')[0] }}</i>{{ n.fx_txt.split(' ', 1)[1] }}</span></a></li>
   {% endfor %}
-  </tbody></table></div>
+</ul>
 {% endblock %}
-{% block scripts %}<script>document.querySelectorAll('.nfil button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.nfil button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('tr[data-s]').forEach(r=>{r.hidden=!!b.dataset.f&&r.dataset.s!==b.dataset.f;});}));</script>{% endblock %}
+{% block scripts %}<script>document.querySelectorAll('.nfil button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.nfil button').forEach(x=>x.classList.toggle('on',x===b));const li=[...document.querySelectorAll('li[data-s]')];li.forEach(r=>{r.hidden=!!b.dataset.f&&r.dataset.s!==b.dataset.f;});document.querySelector('.ncount').textContent=li.filter(r=>!r.hidden).length+' / '+li.length;}));</script>{% endblock %}

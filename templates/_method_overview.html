@@ -1,0 +1,66 @@
+{# The three-column overview of the V8 mock-up, same geometry (380 x 444), filled with this week's data. #}
+{% set w = meth.week %}{% set R = meth.routes %}{% set T = meth.total %}{% set r1 = meth.horizons[0].rows[0] %}
+{% macro tx(x, y, txt, cls, anchor='start') %}<text x="{{ x }}" y="{{ y }}" text-anchor="{{ anchor }}" class="{{ cls }}">{{ txt }}</text>{% endmacro %}
+{% macro col(title, icon) %}<svg viewBox="0 0 380 444" role="group" aria-label="{{ title }}"><rect width="380" height="444" class="card"/><rect width="380" height="48" class="head"/>{{ tx(20, 31, title, 'ht') }}<path transform="translate(340 15)" d="{{ icon }}" class="hi"/>{{ caller() }}</svg>{% endmacro %}
+{% macro box(anchor, n, y, h, title) %}<a href="#{{ anchor }}" aria-label="{{ n }} {{ title }}"><rect y="{{ y }}" width="380" height="{{ h }}" class="hit"/><rect x="20" y="{{ y + 16 }}" width="33" height="27" class="badge"/>{{ tx(36.5, y + 35, n, 'bn', 'middle') }}{{ tx(65, y + 36, title, 'ti') }}<path d="M346 {{ y + 35 }}l10 -10m-9 0h9v9" class="go"/>{{ caller() }}</a>{% endmacro %}
+{% macro row(y, label, width, value, cls='') %}{{ tx(20, y + 10, label, 'lb') }}<rect x="96" y="{{ y }}" width="162" height="10" class="track"/><rect x="96" y="{{ y }}" width="{{ (162 * width)|round(1) }}" height="10" class="ink"/>{{ tx(358, y + 10, value, 'pv ' ~ cls, 'end') }}{% endmacro %}
+
+<div class="overview nogl" id="overview">
+{% call col(L('Observe', 'Observer'), 'M0 16V9M6 16V3M12 16V7M18 16V0') %}
+  {% call box('normal', '01', 48, 132, L('Count the transits', 'Compter les passages')) %}
+    {{ tx(20, 112, 'Suez, ' ~ w.span, 'sub') }}
+    {% for v in w.bars %}<rect x="{{ 21 + loop.index0 * 26 }}" y="{{ (158 - 34 * v / 100)|round(1) }}" width="17" height="{{ (34 * v / 100)|round(1) }}" class="ink"/>{{ tx(29 + loop.index0 * 26, 172, L('MTWTFSS', 'LMMJVSD')[loop.index0], 'dl', 'middle') }}{% endfor %}
+    {{ tx(358, 149, w.per_day, 'big', 'end') }}{{ tx(358, 169, L('SHIPS / DAY', 'NAVIRES / JOUR'), 'cap', 'end') }}
+  {% endcall %}
+  <rect x="20" y="180" width="340" height="1" class="sep"/>
+  {% call box('alerts', '02', 181, 131, L('Spot the gaps', 'Repérer les écarts')) %}
+    {{ tx(20, 245, L('At Suez, traffic is below normal.', 'À Suez, le trafic reste sous la normale.') if w.state == 'below' else (L('At Suez, traffic is above normal.', 'À Suez, le trafic dépasse la normale.') if w.state == 'above' else L('At Suez, traffic is close to normal.', 'À Suez, le trafic est proche de la normale.')), 'sub') }}
+    {{ tx(20, 272, L('Seen', 'Observé'), 'lb') }}{{ tx(20, 295, L('Normal', 'Normale'), 'lb') }}
+    <rect x="87" y="263" width="{{ (121 * w.obs_w)|round(1) }}" height="10" class="ink"/><rect x="87" y="286" width="{{ (121 * w.norm_w)|round(1) }}" height="10" class="water"/>
+    {{ tx(358, 283, w.icon ~ ' ' ~ w.gap, 'big ' ~ w.state, 'end') }}{{ tx(358, 302, L('GAP TO NORMAL', 'ÉCART À LA NORMALE'), 'cap', 'end') }}
+  {% endcall %}
+  <rect x="20" y="312" width="340" height="1" class="sep"/>
+  {% call box('routes', '03', 313, 131, L('Compare Cape and Suez', 'Comparer le Cap et Suez')) %}
+    {{ tx(20, 377, L('Most transits go round the Cape.', 'Le Cap concentre la majorité des passages.') if R.share_w > 50 else L('Most transits go through Suez.', 'Suez concentre la majorité des passages.'), 'sub') }}
+    {% set cw = (186 * R.share_w / 100)|round(1) %}<rect x="20" y="398" width="{{ cw }}" height="14" class="ink"/><rect x="{{ 23 + cw }}" y="398" width="{{ (186 - cw)|round(1) }}" height="14" class="water"/>
+    {{ tx(20, 429, L('Cape', 'Cap'), 'sm') }}{{ tx(209, 429, 'Suez', 'sm', 'end') }}{{ tx(358, 414, R.share, 'big', 'end') }}{{ tx(358, 432, L('VIA THE CAPE', 'PART DU CAP'), 'cap', 'end') }}
+  {% endcall %}
+{% endcall %}
+
+{% call col(L('Forecast', 'Prévoir'), 'M0 16L7 9L12 12L19 2M12 2H19V9') %}
+  {% call box('model', '04', 48, 197, L('Combine the models', 'Combiner les modèles')) %}
+    {{ tx(20, 112, L('Three models read the same data.', 'Trois modèles analysent les mêmes données.'), 'sub') }}{{ tx(20, 133, L('Each is worth a third of the result.', 'Chacun compte pour un tiers du résultat.'), 'sub') }}
+    {% for x, v, l in [(64, '6', L('INPUTS', 'INDICATEURS')), (190, '3', L('MODELS', 'MODÈLES')), (316, '1', L('AVERAGE', 'MOYENNE'))] %}{{ tx(x, 188, v, 'num', 'middle') }}{{ tx(x, 214, l, 'cap', 'middle') }}{% endfor %}
+    <path d="M111 180h32m-6 -6l6 6 -6 6M237 180h32m-6 -6l6 6 -6 6" class="arr"/>
+  {% endcall %}
+  <rect x="20" y="245" width="340" height="1" class="sep"/>
+  {% call box('versions', '05', 246, 198, L('Forecast 1 and 4 weeks ahead', 'Prévoir à 1 et 4 semaines')) %}
+    {{ tx(20, 310, r1.name ~ L(', one week ahead.', ', à une semaine.'), 'sub') }}
+    {{ row(332, L('Down', 'Baisse'), r1.w[0] / 100, '▼ ' ~ r1.p[0], 'cheap') }}{{ row(359, 'Stable', r1.w[1] / 100, '— ' ~ r1.p[1], 'mut') }}{{ row(386, L('Up', 'Hausse'), r1.w[2] / 100, '▲ ' ~ r1.p[2], 'below') }}
+    {{ tx(20, 428, (L('FORECAST OF ', 'PRÉVISION DU ') ~ meth.made ~ ' · ' ~ (L('LOCKED', 'ENREGISTRÉE') if meth.st.locked else L('NOT SCORED', 'NON NOTÉE')))|upper, 'cap') }}
+  {% endcall %}
+{% endcall %}
+
+{% call col(L('Check', 'Vérifier'), 'M0 8L6 14L18 2') %}
+  {% call box('scores', '06', 48, 197, L('Measure the error', 'Mesurer l’erreur')) %}
+    {{ tx(20, 112, L('On ' ~ T.n ~ ' tested freight cases,', 'Sur les ' ~ T.n ~ ' cas de fret testés,'), 'sub') }}{{ tx(20, 133, L('Narrows has the lower error score.', 'Narrows obtient un score plus faible.'), 'sub') }}
+    {{ tx(20, 164, 'Narrows', 'lb') }}{{ tx(20, 208, L('Baseline', 'Référence'), 'lb') }}
+    <rect x="20" y="171" width="{{ (181 * T.bar / 100)|round(1) }}" height="10" class="ink"/><rect x="20" y="215" width="181" height="10" class="water"/>
+    {{ tx(358, 188, T.gain, 'big', 'end') }}{{ tx(358, 211, L('RPS GAIN', 'GAIN SUR LE RPS'), 'cap', 'end') }}
+  {% endcall %}
+  <rect x="20" y="245" width="340" height="1" class="sep"/>
+  {% call box('limits', '07', 246, 198, L('Read the limits', 'Lire les limites')) %}
+    {{ tx(20, 310, L('The gain shrinks as the horizon grows.', 'Le gain diminue quand l’horizon s’allonge.') if T.fade else L('The gain depends on the horizon.', 'Le gain dépend de l’horizon.'), 'sub') }}
+    {{ row(332, L('1 wk', '1 sem.'), [T.g1v / 40, 1]|min, T.g1) }}{{ row(359, L('4 wk', '4 sem.'), [T.g4v / 40, 1]|min, T.g4) }}
+    {{ tx(20, 428, (L('FREIGHT · ', 'FRET · ') ~ T.from ~ ' – ' ~ T.to)|upper, 'cap') }}
+  {% endcall %}
+{% endcall %}
+</div>
+
+<div class="mindex nogl">
+  {% for head, items in [
+    (L('Observe · week to ', 'Observer · semaine au ') ~ w.end_short, [('01','normal',L('Suez · ships a day','Suez · navires par jour'),w.per_day), ('02','alerts',L('Gap to normal','Écart à la normale'),w.gap), ('03','routes',L('Share via the Cape','Part du Cap'),R.share)]),
+    (L('Forecast · one week', 'Prévoir · à une semaine'), [('04','model',L('Freight','Fret'),L('3 models','3 modèles')), ('05','versions',L('Rise to Rotterdam','Hausse vers Rotterdam'),r1.p[2])]),
+    (L('Check · freight record', 'Vérifier · historique du fret'), [('06','scores',L('RPS gain','Gain sur le RPS'),T.gain), ('07','limits',L('Gain at 4 weeks','Gain à 4 semaines'),T.g4)])] %}
+  <strong>{{ head }}</strong>{% for n, a, label, val in items %}<a href="#{{ a }}"><b>{{ n }}</b><span>{{ label }}</span><output>{{ val }}</output></a>{% endfor %}{% endfor %}
+</div>

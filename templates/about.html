@@ -2,53 +2,63 @@
 {% block title %}{{ t.nav.about }}{% endblock %}
 {% set courses = [
   ('', 'Supply Chain Analytics', [
-     ('z = (x − μ) / σ', L('Standard score', 'Score z'), L('Alerts: a gap is marked beyond 2σ of the usual weekly variation, strong beyond 3σ.', 'Alertes : un écart est marqué au-delà de 2σ de la variation habituelle, fort au-delà de 3σ.'), 'method.html#alerts'),
+     ('z = (x − μ) / σ', L('Standard score', 'Score z'), L('Alerts: a gap is marked beyond 2σ of the usual variation, strong beyond 3σ.', 'Alertes : un écart est marqué au-delà de 2 σ de la variation habituelle, fort au-delà de 3 σ.'), 'method.html#alerts'),
      ('P(y ≤ k) = 1 / (1 + e^−(θₖ − βx))', L('Ordinal logistic regression', 'Régression logistique ordinale'), L('One of the three models: probability of down, stable or up.', 'Un des trois modèles : probabilité de baisse, stabilité ou hausse.'), 'method.html#model'),
-     ('ρ(x, y) ≠ causality', L('Correlation vs causation', 'Corrélation et causalité'), L('Narrows measures a lead of traffic over prices, not a cause.', 'Narrows mesure une avance du trafic sur les prix, pas une cause.'), 'data.html'),
-     (L('train ≤ t, test > t', 'apprentissage ≤ t, test > t'), L('Out-of-sample test', 'Test hors échantillon'), L('2024–2026 replayed week by week with only the data known that Thursday.', '2024–2026 rejoué semaine par semaine avec les seules données connues ce jeudi-là.'), 'outlook.html#scores')]),
+     (L('ρ(x, y) ≠ causality', 'ρ(x, y) ≠ causalité'), L('Correlation vs causation', 'Corrélation et causalité'), L('Narrows looks for a signal that traffic may come before prices, without claiming a cause.', 'Narrows cherche un signal du trafic qui pourrait précéder les prix, sans affirmer de cause.'), 'data.html'),
+     (L('train ≤ t, test > t', 'apprentissage ≤ t, test > t'), L('Out-of-sample test', 'Test hors échantillon'), L('2024–2026 replayed week by week; models learn only from outcomes already known. Thresholds were set partly on that period.', '2024–2026 rejoué semaine par semaine ; les modèles n’apprennent que des résultats déjà connus. Les seuils ont été fixés en partie sur cette période.'), 'outlook.html#scores')]),
   ('', 'Supply Chain Fundamentals', [
-     ('Fₜ₊₁ = Aₜ', L('Naive forecast', 'Prévision naïve'), L('The “nothing changes” reference that Narrows has to beat.', 'La référence « rien ne change » que Narrows doit battre.'), 'outlook.html'),
+     (L('P(k) = weeks in class k / weeks', 'P(k) = semaines en k / semaines'), L('Baseline forecast', 'Prévision de base'), L('The reference that Narrows has to beat: how often freight rose, stayed stable or fell.', 'La référence que Narrows doit battre : la fréquence historique des hausses, des périodes de stabilité et des baisses.'), 'method.html#scores'),
      ('MA₇ = (Aₜ + … + Aₜ₋₆) / 7', L('Moving average', 'Moyenne mobile'), L('Transits shown as a 7-day average, like the prediction markets.', 'Transits affichés en moyenne sur 7 jours, comme les marchés de prédiction.'), 'index.html'),
      (L('Seasonal index = week / year average', 'Indice saisonnier = semaine / moyenne annuelle'), L('Seasonality', 'Saisonnalité'), L('The normal week: the same week of 2019 and 2023.', 'La semaine normale : la même semaine en 2019 et 2023.'), 'method.html#normal'),
      (L('Pipeline stock = D × L', 'Stock en transit = D × L'), L('Pipeline inventory', 'Stock en transit'), L('The Cape detour adds about 8 days at sea: more stock in transit for the buyer.', 'Le détour par le Cap ajoute environ 8 jours de mer : plus de stock en transit pour l’acheteur.'), 'glossary/cape-share.html')]),
   ('', 'Supply Chain Dynamics', [
-     ('L = λ × W', L('Little’s law', 'Loi de Little'), L('Longer voyages tie up more ships at sea for the same flow: less capacity, dearer freight.', 'Des trajets plus longs immobilisent plus de navires pour le même flux : moins de capacité, fret plus cher.'), 'glossary/cape-share.html'),
-     (L('delay τ in a feedback loop', 'délai τ dans une boucle'), L('Delays and feedback', 'Délais et rétroaction'), L('Traffic moves first, prices follow: Narrows measures that delay.', 'Le trafic bouge d’abord, les prix suivent : Narrows mesure ce délai.'), 'data.html')]),
+     ('L = λ × W', L('Little’s law', 'Loi de Little'), L('Longer voyages tie up more ships at sea for the same flow: less capacity, and freight that can get dearer.', 'Des trajets plus longs immobilisent plus de navires pour le même flux : moins de capacité, et un fret qui peut renchérir.'), 'glossary/cape-share.html'),
+     (L('delay τ in a feedback loop', 'délai τ dans une boucle'), L('Delays and feedback', 'Délais et rétroaction'), L('Does traffic move before prices? Narrows tests it; the effect of traffic alone is not yet measured.', 'Le trafic évolue-t-il avant les prix ? Narrows le teste ; l’apport du trafic seul n’est pas encore mesuré.'), 'data.html')]),
   ('', 'Advanced Supply Chain Risk Management', [
-     (L('GSCPI = Baltic Dry + Harpex + air freight + PMI', 'GSCPI = Baltic Dry + Harpex + fret aérien + PMI'), L('Reading the real economy', 'Lire l’économie réelle'), L('The New York Fed reads supply-chain pressure from freight indices and surveys; Narrows reads it from the chokepoints.', 'La Fed de New York lit la pression sur les chaînes d’approvisionnement dans les indices de fret et les enquêtes ; Narrows la lit dans les détroits.'), 'data.html'),
+     (L('GSCPI = Baltic Dry + Harpex + air freight + PMI', 'GSCPI = Baltic Dry + Harpex + fret aérien + PMI'), L('Reading the real economy', 'Lire l’économie réelle'), L('The New York Fed reads supply-chain pressure from freight indices and surveys; Narrows reads it from the chokepoints.', 'La Fed de New York lit la pression sur les chaînes d’approvisionnement dans les indices de fret et les enquêtes ; Narrows la lit dans les passages maritimes.'), 'data.html'),
      (L('prepare → respond → recover', 'se préparer → réagir → se rétablir'), L('Supply-chain resilience', 'Résilience de la chaîne'), L('Narrows works on the first step: seeing the disruption coming.', 'Narrows travaille la première étape : voir venir la rupture.'), 'index.html'),
-     (L('risk triggers (premortem)', 'déclencheurs de risque (pré-mortem)'), L('Early warning', 'Alerte précoce'), L('The six chokepoints and their alert levels are the triggers a buyer watches.', 'Les six détroits et leurs niveaux d’alerte sont les déclencheurs qu’un acheteur surveille.'), 'method.html#alerts'),
-     (L('lean vs resilient', 'lean ou résilient'), L('How much resilience to buy', 'Combien de résilience acheter'), L('The buyer box: book early, keep a Cape option, add margin, only when the data says so.', 'L’encadré acheteur : réserver tôt, garder une option Cap, ajouter de la marge, seulement quand les données le disent.'), 'index.html')]),
-  ('', 'Leadership, Resilience and Supply Chain Disruptions', [
-     (L('signal → decision → action', 'signal → décision → action'), L('Leading through a crisis', 'Piloter une crise'), L('A procurement director’s account of the chip shortage: the earlier the signal, the more options remain.', 'Le récit d’un directeur achats pendant la crise des semi-conducteurs : plus le signal arrive tôt, plus il reste d’options.'), 'notes.html')]),
+     (L('risk triggers (premortem)', 'déclencheurs de risque (pré-mortem)'), L('Early warning', 'Alerte précoce'), L('The six chokepoints and their alert levels are the triggers a buyer watches.', 'Les six passages maritimes et leurs niveaux d’alerte sont les déclencheurs qu’un acheteur surveille.'), 'method.html#alerts'),
+     (L('lean vs resilient', 'lean ou résilient'), L('How much resilience to buy', 'Combien de résilience acheter'), L('The buyer box: firm option, Cape route, extra margin, only when the data points that way.', 'L’encadré acheteur : option ferme, route par le Cap, marge en plus, seulement quand les données y invitent.'), 'index.html')]),
   ('', 'Strategic Procurement', [
-     (L('internal + market assessment → strategy → bid → contract', 'diagnostic interne + marché → stratégie → appel d’offres → contrat'), L('Sourcing process', 'Processus de sourcing'), L('Narrows feeds the market-assessment step for freight.', 'Narrows nourrit l’étape « diagnostic du marché » pour le fret.'), 'outlook.html'),
+     (L('internal + market assessment → strategy → bid → contract', 'diagnostic interne + marché → stratégie → appel d’offres → contrat'), L('Sourcing process', 'Processus de sélection des fournisseurs'), L('Narrows feeds the market-assessment step for freight.', 'Narrows nourrit l’étape « diagnostic du marché » pour le fret.'), 'outlook.html'),
      (L('spot vs contract', 'spot ou contrat'), L('Buying strategy', 'Stratégie d’achat'), L('Why a buyer follows the WCI spot rate and the EC futures.', 'Pourquoi un acheteur suit le taux spot WCI et le contrat EC.'), 'glossary/spot-rate.html'),
-     (L('cost per item = freight / items per box', 'coût/article = fret / articles par conteneur'), L('Landed cost', 'Coût rendu'), L('The worked example on every freight entry of the glossary.', 'L’exemple chiffré de chaque fiche fret du lexique.'), 'glossary/wci.html')])] %}
+     (L('freight per item = freight / items per box', 'fret par article = fret / articles par conteneur'), L('Freight share of landed cost', 'Part du fret dans le coût rendu'), L('Only freight is spread over the items; duties, insurance and handling also enter a landed cost. Worked example in the WCI entry.', 'Seul le fret est réparti sur les articles ; droits, assurance et manutention entrent aussi dans un coût rendu. Exemple chiffré dans la fiche WCI.'), 'glossary/wci.html')])] %}
+{% macro mail() %}<button type="button" class="btn mailshow" aria-expanded="false">{{ L('Send an email', 'Envoyer un e-mail') }}</button><span class="mailbox" hidden><a href="mailto:{{ site.email }}">{{ site.email }}</a><button type="button" class="btn copymail" data-mail="{{ site.email }}" data-done="{{ L('Copied', 'Copié') }}">{{ L('Copy', 'Copier') }}</button></span>{% endmacro %}
 {% block body %}
 <div class="about">
   <div class="ab-main">
     <h1>{{ L('About', 'À propos') }}</h1>
     <p class="lede">{{ L('MSc Global Supply Chain Management & Procurement, SKEMA Business School · MITx MicroMasters in Supply Chain Management, in progress', 'MSc Global Supply Chain Management & Procurement, SKEMA Business School · MicroMasters MITx en Supply Chain Management, en cours') }}</p>
-    <div class="ab-cta"><b>{{ L('Looking for a strategic role in procurement or supply chain from May 2027, in Europe.', 'En recherche d’un poste stratégique en achats ou supply chain à partir de mai 2027, en Europe.') }}</b>
-      <span class="ab-btns"><a class="btn dlbtn" href="{{ site.linkedin }}" rel="noopener">LinkedIn →</a>{% if site.email %}<a class="btn" href="mailto:{{ site.email }}">{{ L('Email', 'E-mail') }}</a>{% endif %}</span></div>
+    <div class="ab-cta"><b>{{ L('Available from May 2027, in Europe, for an internship or a job in strategic procurement or supply chain analysis.', 'Disponible dès mai 2027, en Europe, pour un stage ou un poste en achats stratégiques ou en analyse supply chain.') }}</b>
+      <span class="ab-btns"><a class="btn dlbtn" href="{{ site.linkedin }}" rel="noopener">LinkedIn →</a>{% if site.email %}{{ mail() }}{% endif %}</span></div>
+    {% set F = foc.f %}
     <section class="built" aria-labelledby="built-h"><h2 id="built-h">{{ L('Narrows in a few figures', 'Narrows en quelques chiffres') }}</h2>
-      <div class="bg">
-        <div><b>≈ 8 800</b><span>{{ L('lines of code (Python, JavaScript, HTML, CSS)', 'lignes de code (Python, JavaScript, HTML, CSS)') }}</span></div>
-        <div><b>8</b><span>{{ L('automatic data jobs on GitHub', 'collectes et calculs automatiques sur GitHub') }}</span></div>
-        <div><b>6</b><span>{{ L('data sources connected', 'sources de données branchées') }}</span></div>
-        <div><b>{{ L('2019', '2019') }}</b><span>{{ L('daily traffic history since, 6 chokepoints', 'historique de trafic quotidien depuis, 6 détroits') }}</span></div>
-        <div><b>452</b><span>{{ L('forecasts tested on past data', 'prévisions testées sur l’historique') }}</span></div>
-      </div></section>
+      <ol class="term figs">
+        <li><span class="tv" data-roll>{{ vol.passages }}</span><span class="tn">{{ L("ship passages analysed since 2019", "de passages de navires analysés depuis 2019") }}</span></li>
+        <li><span class="tv" data-roll>{{ L(hist_years ~ " years", hist_years ~ " ans") }}</span><span class="tn">{{ L("of history followed, 2019 to " ~ obs_year, "d’historique suivi, de 2019 à " ~ obs_year) }}</span></li>
+        <li><span class="tv" data-roll>{{ vol.days }}</span><span class="tn">{{ L("daily passage readings", "relevés quotidiens aux passages maritimes") }}</span></li>
+        <li><span class="tv" data-roll>{{ score.n }}</span><span class="tn">{{ L("cases replayed on past data", "cas rejoués sur l’historique") }}</span></li>
+        <li><span class="tv" data-roll>12</span><span class="tn">{{ L("forecasts every week", "prévisions chaque semaine") }}</span></li>
+        <li><span class="tv" data-roll>{{ score.gain }}</span><span class="tn">{{ L("RPS gain over the baseline, on past data", "de gain de RPS face à la prévision de base, sur l’historique") }}</span></li>
+        <li><span class="tv" data-roll>≈ {{ vol.loc }}</span><span class="tn">{{ L("lines of code", "lignes de code") }}</span></li>
+        <li><span class="tv" data-roll>{{ vol.points }}</span><span class="tn">{{ L("data points in the database", "données dans la base") }}</span></li>
+      </ol></section>
+    <section class="abcase" aria-labelledby="case-h"><h2 id="case-h">{{ L('A use case: checking a freight quote', 'Un cas d’usage : valider un devis de transport') }}</h2>
+      <ol>
+        <li><b>{{ L('The question.', 'La question.') }}</b> {{ L('A Shanghai–Rotterdam quote is about to expire. Sign now, or wait?', 'Un devis Shanghai–Rotterdam arrive à échéance. Faut-il le signer maintenant ou attendre ?') }}</li>
+        <li><b>{{ L('What Narrows reads.', 'Ce que lit Narrows.') }}</b> {% if F %}{{ L('The chance that the WCI rises by ' ~ F.target_short ~ ' (' ~ F.pu_t ~ ' in the current forecast, ' ~ F.st.label|lower ~ '), then the traffic at the Cape and Suez, which shows whether the detour is already in place.', 'La probabilité que le WCI monte d’ici le ' ~ F.target_short ~ ' (' ~ F.pu_t ~ ' dans la prévision en cours, ' ~ F.st.label|lower ~ '), puis le trafic au Cap et à Suez, qui indique si le détour est déjà en place.') }}{% endif %}</li>
+        <li><b>{{ L('What follows.', 'Ce que cela implique pour un acheteur.') }}</b> {{ L('A reading, not an order: compare the quote with a firm option, check the route the booking really uses (about 8 more days at sea to Rotterdam, 12 to Genoa if the ship goes round the Cape, never counted twice) and discuss it with the forwarder.', 'Une aide à la décision : comparer le devis à une option ferme, vérifier l’itinéraire réellement prévu (environ 8 jours de mer en plus vers Rotterdam, 12 vers Gênes si le navire contourne le Cap, sans les compter deux fois) et en discuter avec le transitaire.') }}</li>
+      </ol>
+      <p><a href="outlook.html#week">{{ L('See the forecast and the results on past data', 'Voir la prévision et les résultats historiques') }} →</a></p></section>
     <section class="sec"><h2>{{ L('Why Narrows', 'Pourquoi Narrows') }}</h2>
       <p class="prose">{{ L('A geopolitics enthusiast, I got the idea for Narrows from a documentary on the “great detour”: container ships leaving the Red Sea to sail around Africa.', 'Passionné de géopolitique, j’ai eu l’idée de Narrows après un documentaire sur le « grand détournement » : ces porte-conteneurs qui quittent la mer Rouge pour contourner l’Afrique.') }}</p>
-      <p class="prose">{{ L('Narrows reads traffic through six chokepoints every week, forecasts Asia–Europe container freight one and four weeks ahead, and scores itself in public.', 'Narrows lit chaque semaine le trafic de six détroits, prévoit le fret conteneur Asie–Europe à une et quatre semaines, et se note en public.') }}</p></section>
+      <p class="prose">{{ L('Narrows reads traffic through six chokepoints every week, forecasts Asia–Europe container freight one and four weeks ahead, and scores itself in public.', 'Narrows lit chaque semaine le trafic de six passages maritimes, prévoit le fret conteneur Asie–Europe à 1 et 4 semaines, et publie ses résultats.') }}</p></section>
     <section class="sec"><h2>{{ L('Link with my master’s dissertation', 'Lien avec mon mémoire') }}</h2>
-      <p class="prose">{{ L('Narrows feeds my master’s dissertation, “Reading the Narrows”: does chokepoint traffic improve Asia–Europe container freight rate forecasts beyond news and market signals?', 'Narrows nourrit mon mémoire de master, « Reading the Narrows » : le trafic des détroits améliore-t-il la prévision du fret conteneur Asie–Europe au-delà des news et des signaux de marché ?') }}</p></section>
+      <p class="prose">{{ L('Narrows feeds my master’s dissertation, “Reading the Narrows”: does chokepoint traffic improve Asia–Europe container freight rate forecasts beyond news and market signals?', 'Narrows nourrit mon mémoire de master, « Reading the Narrows » : le trafic des passages maritimes améliore-t-il la prévision du fret conteneur Asie–Europe au-delà de l’actualité et des signaux de marché ?') }}</p></section>
   </div>
   <aside class="ab-side">
     <div class="card"><h2>{{ L('The project', 'Le projet') }}</h2>
-      <dl class="idc"><dt>{{ L('Started', 'Début') }}</dt><dd>{{ L('October 2026', 'Octobre 2026') }}</dd><dt>{{ L('Forecasts', 'Prévisions') }}</dt><dd>{{ L('Every Friday from 1 Jan 2027', 'Chaque vendredi dès le 1er janv. 2027') }}</dd><dt>{{ L('Cost', 'Coût') }}</dt><dd>{{ L('Free data, free hosting', 'Données et hébergement gratuits') }}</dd></dl>
+      <dl class="idc"><dt>{{ L('Started', 'Début') }}</dt><dd>{{ L('October 2026', 'Octobre 2026') }}</dd><dt>{{ L('Forecasts', 'Prévisions') }}</dt><dd>{{ L('Every Friday from ' ~ rec.friday, 'Chaque vendredi à partir du ' ~ rec.friday) }}</dd><dt>{{ L('Cost', 'Coût') }}</dt><dd>{{ L('Free data, free hosting', 'Données et hébergement gratuits') }}</dd></dl>
       <p class="ablinks"><a href="https://github.com/readingthenarrows/Narrows" rel="noopener">{{ L('Code on GitHub', 'Code sur GitHub') }} →</a><br><a href="method.html">{{ t.nav.method }} →</a><br><a href="sources.html">{{ L('Sources and terms', 'Sources et conditions') }} →</a></p></div>
   </aside>
 </div>
@@ -64,4 +74,10 @@
     {% endfor %}
   </div>
 </section>
+<section class="endcta">
+  <h2>{{ L('Hiring in procurement or supply chain?', 'Vous recrutez dans les achats ou la supply chain ?') }}</h2>
+  <p>{{ L('Narrows shows how I work: real data, a forecast, and a public score. I am available in Europe from May 2027, for an internship or a job.', 'Narrows montre ma façon de travailler : des données réelles, une prévision et un score public. Je suis disponible en Europe dès mai 2027, pour un stage ou un poste.') }}</p>
+  <span><a class="btn" href="{{ site.linkedin }}" rel="noopener">LinkedIn →</a>{% if site.email %}{{ mail() }}{% endif %}</span>
+</section>
 {% endblock %}
+{% block scripts %}<script>document.querySelectorAll('.mailshow').forEach(b=>b.addEventListener('click',()=>{const x=b.nextElementSibling;x.hidden=false;b.hidden=true;x.querySelector('a').focus();}));document.querySelectorAll('.copymail').forEach(b=>b.addEventListener('click',()=>{navigator.clipboard&&navigator.clipboard.writeText(b.dataset.mail).then(()=>{const t=b.textContent;b.textContent=b.dataset.done;setTimeout(()=>b.textContent=t,1800);});}));</script>{% endblock %}

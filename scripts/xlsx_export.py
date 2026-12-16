@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import datetime as dt
+import re
+import zipfile
 from pathlib import Path
 
 from openpyxl import Workbook
@@ -30,13 +32,13 @@ def export(rows: list[dict], path: Path, lang: str) -> tuple[str, str]:
     ws.column_dimensions["B"].width = 90
     ws["A1"] = "Narrows"
     ws["A1"].font = Font(name="Calibri", bold=True, size=22, color=INK)
-    ws["A2"] = L("Ship traffic through six maritime chokepoints", "Trafic de navires dans six détroits maritimes")
+    ws["A2"] = L("Ship traffic through six maritime chokepoints", "Trafic de navires dans six passages maritimes")
     ws["A2"].font = Font(name="Calibri", size=13, color="3D5270")
     info = [
         (L("Content", "Contenu"), L("Ships per day through each chokepoint (7-day average) and gap to the same week of 2019, one row per week.",
-                                     "Navires par jour dans chaque détroit (moyenne sur 7 jours) et écart à la même semaine de 2019, une ligne par semaine.")),
+                                     "Navires par jour dans chaque passage maritime (moyenne sur 7 jours) et écart à la même semaine de 2019, une ligne par semaine.")),
         (L("Period", "Période"), f"{first} → {last} · {len(rows)} " + L("weeks", "semaines")),
-        (L("Chokepoints", "Détroits"), ", ".join(NAMES[lang][c] for c in COLS)),
+        (L("Chokepoints", "Passages maritimes"), ", ".join(NAMES[lang][c] for c in COLS)),
         (L("Week", "Semaine"), L("Each row is dated on the Thursday that ends the week.", "Chaque ligne est datée du jeudi qui termine la semaine.")),
         (L("Source", "Source"), L("IMF PortWatch, from ship AIS data. Processed by Narrows.", "IMF PortWatch, à partir des données AIS des navires. Traitement Narrows.")),
         (L("Not included", "Non inclus"), L("Freight prices: Drewry data may not be redistributed.", "Prix du fret : les données Drewry ne peuvent pas être redistribuées.")),
@@ -82,4 +84,16 @@ def export(rows: list[dict], path: Path, lang: str) -> tuple[str, str]:
     wb.active = 1
     path.parent.mkdir(parents=True, exist_ok=True)
     wb.save(path)
+    _freeze(path, last)
     return first, last
+
+
+def _freeze(path: Path, day: str) -> None:
+    """Same data, same file: without this the save time changes the bytes, and the hourly build commits a new file each time."""
+    with zipfile.ZipFile(path) as z:
+        parts = [(i.filename, z.read(i)) for i in z.infolist()]
+    with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
+        for name, data in parts:
+            if name == "docProps/core.xml":
+                data = re.sub(rb"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ", f"{day[:10]}T00:00:00Z".encode(), data)
+            z.writestr(zipfile.ZipInfo(name, (2026, 1, 1, 0, 0, 0)), data, zipfile.ZIP_DEFLATED)

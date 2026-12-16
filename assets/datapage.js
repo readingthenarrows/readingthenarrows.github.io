@@ -21,14 +21,14 @@
       scTake: (s, r, c) => (r < 0 ? `Since 2023: the fewer ships through ${s}, the dearer Asia–Europe freight (correlation ${c}).` : `Since 2023: the more ships via ${s}, the dearer Asia–Europe freight (correlation ${c}).`), contract: 'Front contract', rolled: 'roll from', wow: 'vs previous week', yoy: 'vs a year earlier', since: (d) => `Since ${d}`, sinceLow: (d) => `since ${d}`, vsStart: 'change since the start', interp: 'interpolated', na: 'n/a', during: 'During', period: 'over the period', from: 'from', to: 'to', start: 'Start of period', asof: 'Latest Drewry release', noData: 'No data for this period', ecSince: 'EC futures start in August 2023', pick: 'Select at least one series', dashed: 'dashed', twoMax: 'Two units at most in two-axis mode; hidden: ', shown: (n, t) => `Showing ${n} of ${t} weeks`, ongoing: 'ongoing',
       llAria: (t) => `Early signals for ${t}`, llVal: (c, l, n) => (n ? `${c} \u00b7 ${l} wk` : `${c} \u00b7 ${l} week${l > 1 ? 's' : ''} ahead`), llNone: 'no early signal',
       cxTake: (t, o, ro, rb, re) => `${t} moves with ${o} (${ro}) but not with Brent (${rb}); during the Red Sea detour, EC futures tracked it at ${re}.`,
-      scL: (s) => `\u25a0 ${s} traffic vs 2019 (%), left`, scR: 'Shanghai \u2192 Rotterdam (index, 2019 = 100), right \u25a0', scTip: (s) => `${s} vs 2019` },
+      scL: (s) => `\u25a0 ${s} traffic vs 2019 (%), left`, scR: 'Shanghai–Rotterdam (index, 2019 = 100), right \u25a0', scTip: (s) => `${s} vs 2019` },
     fr: { week: 'Semaine du', value: 'Valeur', corrWord: 'Corrélation', weeksN: 'Semaines utilisées',
       lagLabel: (l) => (l === 0 ? 'Même semaine' : l > 0 ? `Série en avance de ${l} sem.` : `Série en retard de ${-l} sem.`),
       llTake: (s, t, l, c, c0) => (l > 0 ? `${s} bouge en premier : son lien le plus fort avec ${t} est à ${l} semaine${l > 1 ? 's' : ''} d’avance (corrélation ${c}, contre ${c0} la même semaine).` : l === 0 ? `${s} et ${t} bougent la même semaine (corrélation ${c}) ; pas d’avance.` : `${s} suit ${t} avec ${-l} semaine${l < -1 ? 's' : ''} de retard (corrélation ${c}).`),
       scTake: (s, r, c) => (r < 0 ? `Depuis 2023 : moins il passe de navires par ${s}, plus le fret Asie–Europe est cher (corrélation ${c}).` : `Depuis 2023 : plus il passe de navires par ${s}, plus le fret Asie–Europe est cher (corrélation ${c}).`), contract: 'Contrat front', rolled: 'relais de', wow: 'vs semaine précédente', yoy: 'vs un an plus tôt', since: (d) => `Depuis le ${d}`, sinceLow: (d) => `depuis le ${d}`, vsStart: 'variation depuis le départ', interp: 'interpolée', na: 'n.d.', during: 'Pendant', period: 'sur la période', from: 'du', to: 'au', start: 'Début de période\u00a0', asof: 'Dernière publication Drewry\u00a0', noData: 'Pas de données sur cette période', ecSince: 'Le contrat EC démarre en août 2023', pick: 'Choisissez au moins une série', dashed: 'pointillés', twoMax: '2 unités maximum en mode 2 axes ; masqué : ', shown: (n, t) => `${n} semaines affichées sur ${t}`, ongoing: 'en cours',
       llAria: (t) => `Signaux avanc\u00e9s pour ${t}`, llVal: (c, l, n) => (n ? `${c} \u00b7 ${l} sem.` : `${c} \u00b7 ${l} sem. d’avance`), llNone: 'pas de signal avanc\u00e9',
       cxTake: (t, o, ro, rb, re) => `${t} bouge avec ${o} (${ro}) mais pas avec le Brent (${rb}) ; pendant le d\u00e9tour par la mer Rouge, le contrat EC le suivait \u00e0 ${re}.`,
-      scL: (s) => `\u25a0 Trafic ${s} vs 2019 (%), gauche`, scR: 'Shanghai \u2192 Rotterdam (indice, 2019 = 100), droite \u25a0', scTip: (s) => `${s} vs 2019` },
+      scL: (s) => `\u25a0 Trafic ${s} vs 2019 (%), gauche`, scR: 'Shanghai–Rotterdam (indice, 2019 = 100), droite \u25a0', scTip: (s) => `${s} vs 2019` },
   };
   const COL = {};
   const readCOL = () => {
@@ -41,19 +41,19 @@
   window.addEventListener('narrows:theme', () => { readCOL(); window.dispatchEvent(new Event('resize')); });
   const PAL = [COL.ink, '#1E4FD8', '#E08A00', '#7B1FA2', '#5C7A99', '#A1887F', '#00838F', '#C2185B', '#6D4C41', '#9E9D24', '#455A64', '#F06292', '#4DB6AC', '#8E24AA'];
   const SERIES = {
-    rotterdam: { en: 'Shanghai → Rotterdam', fr: 'Shanghai → Rotterdam', unit: '$/40ft', dec: 0 },
-    genoa: { en: 'Shanghai → Genoa', fr: 'Shanghai → Gênes', unit: '$/40ft', dec: 0 },
-    los_angeles: { en: 'Shanghai → Los Angeles', fr: 'Shanghai → Los Angeles', unit: '$/40ft', dec: 0 },
+    rotterdam: { en: 'Shanghai–Rotterdam', fr: 'Shanghai–Rotterdam', unit: '$/40ft', dec: 0 },
+    genoa: { en: 'Shanghai–Genoa', fr: 'Shanghai–Gênes', unit: '$/40ft', dec: 0 },
+    los_angeles: { en: 'Shanghai–Los Angeles', fr: 'Shanghai–Los Angeles', unit: '$/40ft', dec: 0 },
     ec_front: { en: 'EC futures', fr: 'Contrat EC', unit: 'pts', dec: 1 },
     brent: { en: 'Brent', fr: 'Brent', unit: '$/bbl', dec: 2 },
     maersk: { en: 'Maersk B', fr: 'Maersk B', unit: 'DKK', dec: 0 },
     hapag: { en: 'Hapag-Lloyd', fr: 'Hapag-Lloyd', unit: '€', dec: 2 },
-    shanghai_new_york: { en: 'Shanghai \u2192 New York', fr: 'Shanghai \u2192 New York', unit: '$/40ft', dec: 0 },
+    shanghai_new_york: { en: 'Shanghai–New York', fr: 'Shanghai–New York', unit: '$/40ft', dec: 0 },
     composite: { en: 'WCI composite (8 routes)', fr: 'WCI composite (8 routes)', unit: '$/40ft', dec: 0 },
-    rotterdam_shanghai: { en: 'Rotterdam → Shanghai', fr: 'Rotterdam → Shanghai', unit: '$/40ft', dec: 0 },
-    los_angeles_shanghai: { en: 'Los Angeles → Shanghai', fr: 'Los Angeles → Shanghai', unit: '$/40ft', dec: 0 },
-    new_york_rotterdam: { en: 'New York → Rotterdam', fr: 'New York → Rotterdam', unit: '$/40ft', dec: 0 },
-    rotterdam_new_york: { en: 'Rotterdam → New York', fr: 'Rotterdam → New York', unit: '$/40ft', dec: 0 },
+    rotterdam_shanghai: { en: 'Rotterdam–Shanghai', fr: 'Rotterdam–Shanghai', unit: '$/40ft', dec: 0 },
+    los_angeles_shanghai: { en: 'Los Angeles–Shanghai', fr: 'Los Angeles–Shanghai', unit: '$/40ft', dec: 0 },
+    new_york_rotterdam: { en: 'New York–Rotterdam', fr: 'New York–Rotterdam', unit: '$/40ft', dec: 0 },
+    rotterdam_new_york: { en: 'Rotterdam–New York', fr: 'Rotterdam–New York', unit: '$/40ft', dec: 0 },
     heating_oil: { en: 'Gasoil (ULSD futures)', fr: 'Gazole (futures ULSD)', unit: '$/gal', dec: 3 },
     eurusd: { en: 'EUR/USD', fr: 'EUR/USD', unit: '$', dec: 4 },
     rotterdam_eur: { en: 'Rotterdam in €', fr: 'Rotterdam en €', unit: '€/40ft', dec: 0 },
@@ -67,7 +67,7 @@
     bosporus: { en: 'Bosporus', fr: 'Bosphore', unit: 'ships/day', dec: 1 },
     taiwan: { en: 'Taiwan Strait', fr: 'Détroit de Taïwan', unit: 'ships/day', dec: 1 },
   };
-  const UNIT_FR = { '$/bbl': '$/baril', 'ships/day': 'nav./jour' };
+  const UNIT_FR = { '$/bbl': '$/baril', 'ships/day': 'navires/j', '$/40ft': '$/40 pieds', '€/40ft': '€/40 pieds' };
   const CMP = ['rotterdam', 'genoa', 'los_angeles', 'shanghai_new_york', 'composite', 'rotterdam_shanghai', 'los_angeles_shanghai', 'new_york_rotterdam', 'rotterdam_new_york', 'ec_front', 'brent', 'heating_oil', 'eurusd', 'maersk', 'hapag'];
   const ST = ['suez', 'bab_el_mandeb', 'cape', 'hormuz', 'malacca', 'gibraltar', 'taiwan'];
   const TCOLS = [
@@ -224,7 +224,7 @@
     }
   };
   // Events: a light band over the plot, and a labelled timeline lane just above it (two rows when names would collide).
-  const LANE = 38;
+  const LANE = 44;
   const drawBands = (svg, x, m, H, W, scopes = ['all', 'eu']) => {
     const [d0, d1] = x.domain();
     const g = svg.append('g');
@@ -242,14 +242,14 @@
       left = Math.min(Math.max(left, m.l), W - m.r - w);
       const s0 = Math.min(left, xa);
       let r = rowsEnd[0] < s0 - 12 ? 0 : W >= 480 && rowsEnd[1] < s0 - 12 ? 1 : -1;
-      if (te) g.append('rect').attr('x', xa).attr('y', m.t).attr('width', Math.max(2, xb - xa)).attr('height', H - m.b - m.t).style('fill', COL.sea).style('opacity', 0.06);
+      if (te) g.append('rect').attr('x', xa).attr('y', m.t).attr('width', Math.max(2, xb - xa)).attr('height', H - m.b - m.t).style('fill', COL.sea).style('opacity', 0.07);
       else g.append('line').attr('x1', xa).attr('x2', xa).attr('y1', m.t).attr('y2', H - m.b).style('stroke', COL.sea).style('stroke-dasharray', '2 3').style('opacity', 0.6);
-      const ly = top + 11 + Math.max(r, 0) * 17;
-      if (te) g.append('rect').attr('x', xa).attr('y', top + 15 + Math.max(r, 0) * 17).attr('width', Math.max(3, xb - xa)).attr('height', 3).attr('rx', 1.5).style('fill', COL.sea).style('opacity', 0.55);
-      else g.append('circle').attr('cx', xa).attr('cy', top + 16.5 + Math.max(r, 0) * 17).attr('r', 3).style('fill', COL.sea);
+      const ly = top + 11 + Math.max(r, 0) * 20;
+      if (te) g.append('rect').attr('x', xa).attr('y', top + 16 + Math.max(r, 0) * 20).attr('width', Math.max(3, xb - xa)).attr('height', 2).attr('rx', 1).style('fill', COL.sea).style('opacity', 0.35);
+      else g.append('circle').attr('cx', xa).attr('cy', top + 17.5 + Math.max(r, 0) * 20).attr('r', 3).style('fill', COL.sea);
       if (r < 0) continue;
       rowsEnd[r] = Math.max(left + w, xb);
-      g.append('text').attr('class', 'nr-evlab').attr('x', left).attr('y', ly).text(e.short);
+      g.append('text').attr('class', 'nr-evlab nr-evchip').attr('x', left).attr('y', ly).text(e.short);
     }
     meas.remove();
   };
@@ -520,7 +520,14 @@
       }
     }
     svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(base)).attr('y2', y(base)).style('stroke', COL.ink).style('stroke-dasharray', '4 3').style('opacity', 0.5);
-    slopeCurve(svg, pts, x, y, H - m.b, 1.8, 0.14);
+    svg.append('path').datum(pts).attr('d', d3.area().defined(def).x((p) => x(p.t)).y0(H - m.b).y1((p) => y(p.v))).style('fill', COL.ink).style('opacity', 0.07);
+    svg.append('path').datum(pts).attr('d', d3.line().defined(def).x((p) => x(p.t)).y((p) => y(p.v))).style('fill', 'none').style('stroke', COL.ink).style('stroke-width', 2).style('stroke-linejoin', 'round').style('stroke-linecap', 'round');
+    const peak = valid.reduce((a, p) => (p.v > a.v ? p : a), valid[0]);
+    if (peak !== last) {
+      const px = x(peak.t), anchor = px > W - m.r - 50 ? 'end' : px < m.l + 50 ? 'start' : 'middle';
+      svg.append('circle').attr('cx', px).attr('cy', y(peak.v)).attr('r', 3.5).style('fill', COL.ink).style('stroke', COL.card).style('stroke-width', 2);
+      svg.append('text').attr('class', 'nr-peak').attr('x', px).attr('y', y(peak.v) - 7).attr('text-anchor', anchor).text('max ' + fmtVal(k, peak.v));
+    }
     const before = valid[valid.length - 2];
     const c = last.v > before.v ? COL.up : last.v < before.v ? COL.dn : COL.muted;
     svg.append('circle').attr('cx', x(last.t)).attr('cy', y(last.v)).attr('r', 3.5).style('fill', c).style('stroke', '#fff').style('stroke-width', 1.5);
@@ -552,7 +559,7 @@
   });
 
   // ---------- multi-series charts ----------
-  const multiChart = (el, keys, colorOf, mode, field) => {
+  const multiChart = (el, keys, colorOf, mode, field, opt = {}) => {
     const d = wide();
     if (notReady(el, d)) return;
     el.replaceChildren();
@@ -574,7 +581,13 @@
         if (raw !== null && raw !== undefined) { if (mode === 'pct') { if (base === null) base = raw; v = (raw / base - 1) * 100; } else v = raw; }
         return { t: parse(r.week), v, raw, interp: !!r[k + '_interp'] };
       });
-      return { k, axis, color: colorOf(k), pts, dashed: axis === 1 };
+      // the line can show a moving average; the tooltip keeps the real weekly value
+      const line = !opt.smooth ? pts : pts.map((p, i) => {
+        if (p.v === null) return p;
+        const win = pts.slice(Math.max(0, i - opt.smooth + 1), i + 1).filter((q) => q.v !== null);
+        return { t: p.t, v: d3.mean(win, (q) => q.v) };
+      });
+      return { k, axis, color: colorOf(k), pts, line, dashed: axis === 1 };
     });
     const valsOf = (a) => series.filter((s) => s.axis === a).flatMap((s) => s.pts.map((p) => p.v)).filter((v) => v !== null);
     if (!valsOf(0).length && !valsOf(1).length) { note(svg, W, H, T().noData); return; }
@@ -589,26 +602,45 @@
     const two = mode === 'dual' && units.length > 1;
     const y1 = two ? mk(valsOf(1)) : null;
     const nT = Math.max(3, Math.round(H / 60));
-    const fmtAx = pctLike ? (v) => L().num.format('+,~f')(v) + ' %' : L().num.format(',~f');
+    const fmtAx = pctLike ? (v) => L().num.format('+,~f')(v) + (NR.lang === 'fr' ? ' %' : '%') : L().num.format(',~f');
     const t0 = y0.ticks(nT), t1 = two ? y1.ticks(nT) : [];
-    const m = { t: LANE + 8 + (mode === 'dual' ? 16 : 0), r: (two ? measure(svg, t1.map(L().num.format(',~f'))) : 0) + 14, b: 26, l: measure(svg, t0.map(fmtAx)) + 10 };
+    const direct = !two && W >= 640;
+    const endW = direct ? measure(svg, series.map((s) => label(s.k)), 'nr-end') + 14 : 0;
+    const m = { t: LANE + 30, r: two ? measure(svg, t1.map(L().num.format(',~f'))) + 14 : Math.max(14, endW), b: 26, l: measure(svg, t0.map(fmtAx)) + 10 };
     const x = d3.scaleUtc().domain(d3.extent(rows, (r) => parse(r.week))).range([m.l, W - m.r]);
     y0.range([H - m.b, m.t]);
     if (two) y1.range([H - m.b, m.t]);
     yGrid(svg, y0, t0, fmtAx, m, W, 'left');
     if (two) yGrid(svg, y1, t1, L().num.format(',~f'), m, W, 'right2');
+    const title = (xx, anchor, text) => svg.append('text').attr('class', 'nr-axt').attr('x', xx).attr('y', 12).attr('text-anchor', anchor).text(text);
+    const fr = NR.lang === 'fr';
+    const names = (a) => series.filter((s) => s.axis === a).map((s) => label(s.k)).join(', ');
     if (mode === 'dual') {
-      svg.append('text').attr('class', 'nr-tick').attr('x', 0).attr('y', m.t - 4).style('font-weight', 600).text('← ' + units[0]);
-      if (two) svg.append('text').attr('class', 'nr-tick').attr('x', W).attr('y', m.t - 4).attr('text-anchor', 'end').style('font-weight', 600).text(units[1] + ' (' + T().dashed + ') →');
+      title(0, 'start', '\u2190 ' + (W < 640 ? units[0] : names(0) + ' (' + units[0] + ')'));
+      if (two) title(W, 'end', (W < 640 ? units[1] : names(1) + ' (' + units[1] + ', ' + T().dashed + ')') + ' \u2192');
+    } else if (opt.smooth && rows.length) {
+      const lastW = (fr ? 'semaine ' : 'week ') + (document.querySelector('.ddate')?.dataset.traffic || '');
+      title(0, 'start', W < 640 ? (fr ? 'Moy. 4 sem. · ' : '4-wk avg · ') + lastW : (fr ? 'Moyenne sur 4 semaines · dernière publiée : ' : '4-week average · latest week published: ') + lastW);
+    } else if (mode === 'pct' && rows.length) {
+      title(0, 'start', (fr ? '0 % = niveau du ' : '0 % = level on ') + fmtDate(rows[0].week));
     }
     if (pctLike) svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y0(0)).attr('y2', y0(0)).style('stroke', COL.ink).style('opacity', 0.45);
     xAxis(svg, x, H, m, W);
     drawBands(svg, x, m, H, W);
     const yOf = (s) => (s.axis === 1 ? y1 : y0);
-    for (const s of series) {
+    const DASH = [null, '9 4', '2 4', '10 3 2 3', '5 2', '1 3', '14 4'];
+    for (const [si, s] of series.entries()) {
       const ys = yOf(s);
-      svg.append('path').datum(s.pts).attr('d', d3.line().defined((p) => p.v !== null).x((p) => x(p.t)).y((p) => ys(p.v)))
-        .style('fill', 'none').style('stroke', s.color).style('stroke-width', 1.9).style('stroke-linejoin', 'round').style('stroke-dasharray', s.dashed ? '5 3' : null);
+      svg.append('path').datum(s.line).attr('d', d3.line().defined((p) => p.v !== null).x((p) => x(p.t)).y((p) => ys(p.v)))
+        .style('fill', 'none').style('stroke', s.color).style('stroke-width', 2.2).style('stroke-linejoin', 'round').style('stroke-linecap', 'round').style('stroke-dasharray', mode === 'dual' ? (s.dashed ? '5 3' : null) : DASH[si % DASH.length]);
+    }
+    if (direct) {
+      const ends = series.map((s) => { const p = [...s.line].reverse().find((q) => q.v !== null); return p ? { s, x: x(p.t), y: yOf(s)(p.v) } : null; }).filter(Boolean).sort((a, b) => a.y - b.y);
+      ends.forEach((e, i) => { e.ly = i ? Math.max(e.y, ends[i - 1].ly + 14) : e.y; });
+      for (const e of ends) {
+        svg.append('circle').attr('cx', e.x).attr('cy', e.y).attr('r', 3.5).style('fill', e.s.color).style('stroke', COL.card).style('stroke-width', 2);
+        svg.append('text').attr('class', 'nr-end').attr('x', W - m.r + 9).attr('y', e.ly).attr('dy', '0.32em').style('fill', e.s.color).text(label(e.s.k));
+      }
     }
     if (hidden.length) svg.append('text').attr('class', 'nr-note').attr('x', m.l + 6).attr('y', H - m.b - 8).text(T().twoMax + hidden.map(label).join(', '));
     addHover(el, svg, {
@@ -632,7 +664,7 @@
     });
   };
   dash.draw('cmp_chart', (el) => multiChart(el, CMP.filter((k) => NR.cmp.has(k)), cmpColor, NR.cmpMode, (k) => k));
-  dash.draw('st_chart', (el) => multiChart(el, ST.filter((k) => NR.st.has(k)), stColor, NR.stMode === 'ships' ? 'value' : NR.stMode, (k) => (NR.stMode === 'ships' ? k : k + '_' + NR.stMode)));
+  dash.draw('st_chart', (el) => multiChart(el, ST.filter((k) => NR.st.has(k)), stColor, NR.stMode === 'ships' ? 'value' : NR.stMode, (k) => (NR.stMode === 'ships' ? k : k + '_' + NR.stMode), { smooth: 4 }));
 
   // ---------- weekly table ----------
   const tableRows = () => {
@@ -795,44 +827,42 @@
     el.replaceChildren();
     const k = NR.scx + '_vs19';
     const rows = d.data.filter((r) => r.week >= '2023-01-01');
-    const H = 320;
+    const H = 390;
     const { W, svg } = smallSvg(el, H, label(NR.scx) + ' vs Rotterdam');
     const tr = rows.map((r) => ({ t: parse(r.week), v: r[k] }));
     const pr = rows.map((r) => ({ t: parse(r.week), v: r.rotterdam }));
     if (tr.filter(def).length < 5) { note(svg, W, H, T().noData); return; }
-    const yT = d3.scaleLinear().domain(d3.extent([...tr.filter(def).map((p) => p.v), 0])).nice();
+    const fr = NR.lang === 'fr';
     const yP = d3.scaleLinear().domain([0, d3.max(pr.filter(def), (p) => p.v)]).nice();
-    const nT = 5;
-    const fT = (v) => L().num.format('+~f')(v) + ' %';
+    const yT = d3.scaleLinear().domain(d3.extent([...tr.filter(def).map((p) => p.v), 0])).nice();
+    const fT = (v) => L().num.format('+~f')(v) + (NR.lang === 'fr' ? ' %' : '%');
     const fP = L().num.format(',~f');
-    const tT = yT.ticks(nT), tP = yP.ticks(nT);
-    const two = W < 640;
-    const m = { t: LANE + (two ? 40 : 26), r: measure(svg, tP.map(fP)) + 12, b: 26, l: measure(svg, tT.map(fT)) + 10 };
+    const tP = yP.ticks(4), tT = yT.ticks(3);
+    const m = { t: LANE + 24, r: 14, b: 26, l: Math.max(measure(svg, tP.map(fP)), measure(svg, tT.map(fT))) + 10 };
     const x = d3.scaleUtc().domain(d3.extent(rows, (r) => parse(r.week))).range([m.l, W - m.r]);
-    yT.range([H - m.b, m.t]); yP.range([H - m.b, m.t]);
+    const split = m.t + Math.round((H - m.b - m.t) * 0.56);
+    yP.range([split - 14, m.t]); yT.range([H - m.b, split + 24]);
+    yGrid(svg, yP, tP, fP, m, W, 'left');
     yGrid(svg, yT, tT, fT, m, W, 'left');
-    yGrid(svg, yP, tP, fP, m, W, 'right2');
-    svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', yT(0)).attr('y2', yT(0)).style('stroke', COL.sea).style('opacity', 0.6).style('stroke-dasharray', '2 3');
     xAxis(svg, x, H, m, W);
     drawBands(svg, x, m, H, W, ['all', 'eu']);
-    const tc = COL.sea, pc = COL.up;
-    svg.append('path').datum(tr).attr('d', d3.area().defined(def).x((p) => x(p.t)).y0(yT(0)).y1((p) => yT(p.v))).style('fill', tc).style('opacity', 0.16);
-    svg.append('path').datum(tr).attr('d', d3.line().defined(def).x((p) => x(p.t)).y((p) => yT(p.v))).style('fill', 'none').style('stroke', tc).style('stroke-width', 1.6);
-    svg.append('path').datum(pr).attr('d', d3.line().defined(def).x((p) => x(p.t)).y((p) => yP(p.v))).style('fill', 'none').style('stroke', pc).style('stroke-width', 2.2).style('stroke-linejoin', 'round');
-    const leg = (xx, color, text, dashed, anchor, ly = 14) => {
-      const t = svg.append('text').attr('class', 'nr-tick').attr('x', xx).attr('y', ly).attr('text-anchor', anchor).style('font-weight', 600).style('fill', color).text(text);
-      return t.node().getComputedTextLength();
-    };
-    leg(0, tc, T().scL(label(NR.scx)), false, 'start');
-    if (two) leg(0, pc, T().scR, false, 'start', 30); else leg(W, pc, T().scR, false, 'end');
+    const ttl = (yy, text) => svg.append('text').attr('class', 'nr-axt').attr('x', 0).attr('y', yy).text(text);
+    ttl(12, fr ? 'Prix Shanghai–Rotterdam (indice, 2019 = 100)' : 'Shanghai–Rotterdam price (index, 2019 = 100)');
+    ttl(split + 12, fr ? 'Navires ' + label(NR.scx) + ', écart à 2019' : label(NR.scx) + ' ships, gap to 2019');
+    svg.append('path').datum(pr).attr('d', d3.area().defined(def).x((p) => x(p.t)).y0(yP(0)).y1((p) => yP(p.v))).style('fill', COL.ink).style('opacity', 0.07);
+    svg.append('path').datum(pr).attr('d', d3.line().defined(def).x((p) => x(p.t)).y((p) => yP(p.v))).style('fill', 'none').style('stroke', COL.ink).style('stroke-width', 2.2).style('stroke-linejoin', 'round');
+    for (const [sign, color] of [[1, COL.dn], [-1, COL.up]]) {
+      svg.append('path').datum(tr).attr('d', d3.area().defined(def).x((p) => x(p.t)).y0(yT(0)).y1((p) => yT(sign * Math.max(0, sign * p.v)))).style('fill', color).style('opacity', 0.55);
+    }
+    svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', yT(0)).attr('y2', yT(0)).style('stroke', COL.ink).style('opacity', 0.5);
     addHover(el, svg, {
       x, m, W, H, ts: rows.map((r) => parse(r.week)),
       onShow: (i, tip, dot) => {
         const a = tr[i], b = pr[i];
-        if (def(a)) { dot(yT(a.v), tc); tipRow(tip, tc, T().scTip(label(NR.scx)), fmtPct(a.v)); }
+        if (def(b)) { dot(yP(b.v), COL.ink); tipRow(tip, COL.ink, 'Shanghai–Rotterdam', fmtVal('rotterdam', b.v) + ' ' + unitC('rotterdam')); }
+        if (def(a)) { dot(yT(a.v), a.v < 0 ? COL.up : COL.dn); tipRow(tip, a.v < 0 ? COL.up : COL.dn, T().scTip(label(NR.scx)), fmtPct(a.v)); }
         const ships = rows[i][NR.scx];
-        if (ships !== null && ships !== undefined) tipRow(tip, tc, unit(NR.scx), fmtVal(NR.scx, ships));
-        if (def(b)) { dot(yP(b.v), pc); tipRow(tip, pc, 'Shanghai → Rotterdam', fmtVal('rotterdam', b.v) + ' ' + unitC('rotterdam')); }
+        if (ships !== null && ships !== undefined) tipRow(tip, COL.muted, unit(NR.scx), fmtVal(NR.scx, ships));
       },
       scopes: ['all', 'eu'],
     });

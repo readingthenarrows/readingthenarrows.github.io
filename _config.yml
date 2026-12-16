@@ -9,3 +9,4 @@ exclude:
   - data
   - .github
   - .gitignore
+  - tests

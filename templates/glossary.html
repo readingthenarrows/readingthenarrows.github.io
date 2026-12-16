@@ -4,9 +4,9 @@
 {% block body %}
 <div class="ghero">
   <div class="gh-l">
-    <h1>{{ L('12 words to read freight like a buyer', '12 mots pour lire le fret comme un acheteur') }}</h1>
-    <p class="lede">{{ L('Every value Narrows follows: what it is, where it comes from, and why it matters when you buy from Asia.', 'Chaque valeur suivie par Narrows : ce que c’est, d’où ça vient, et pourquoi ça compte quand on achète en Asie.') }}</p>
-    <p class="gsoon"><b>{{ L('New words every week.', 'De nouveaux mots chaque semaine.') }}</b> {{ L('Coming soon: war-risk surcharge, blank sailing, general rate increase…', 'Bientôt : surcharge risque de guerre, départ annulé, hausse générale de tarif…') }}</p></div>
+    <h1>{{ glossary|length }} {{ L('words to read freight like a buyer', 'mots pour lire le fret comme un acheteur') }}</h1>
+    <p class="lede">{{ L('Every value Narrows follows: what it is, where it comes from, and why it matters when you buy from Asia.', 'Chaque valeur suivie par Narrows : ce que c’est, d’où ça vient, et pourquoi c’est important quand on achète en Asie.') }}</p>
+    <p class="gsoon"><b>{{ L('More entries will follow.', 'D’autres entrées suivront.') }}</b> {{ L('Next candidates: war-risk surcharge, blank sailing…', 'Prochaines candidates : surcharge liée au risque de guerre, départ annulé…') }}</p></div>
 </div>
 <div class="gtools">
   <label class="gsearch"><span class="label">{{ L('Search', 'Rechercher') }}</span><input id="gq" type="search" placeholder="{{ L('e.g. WCI, transit…', 'ex. WCI, transit…') }}" autocomplete="off"></label>
@@ -15,6 +15,7 @@
     {% for k, lab in gtypes %}<button type="button" data-gt="{{ k }}" aria-pressed="false">{{ lab }}</button>{% endfor %}
   </div>
 </div>
+<p class="gcount label" aria-live="polite">{{ glossary|length }} / {{ glossary|length }}</p>
 <div class="gl2" id="gl">
   {% for g in glossary %}
   <a class="gc {{ g.type }}" href="{{ g.url }}" data-type="{{ g.type }}" data-name="{{ g.name|lower }}" data-open="{{ g.url }}">
@@ -26,7 +27,7 @@
   </a>
   {% endfor %}
 </div>
-<p class="def" id="gnone" hidden>{{ L('No entry matches.', 'Aucune fiche ne correspond.') }}</p>
+<p class="def" id="gnone" hidden>{{ L('No entry matches.', 'Aucune fiche ne correspond.') }} <button type="button" class="btn" id="greset">{{ L('Clear search and filter', 'Effacer la recherche et le filtre') }}</button></p>
 <dialog class="gdlg" id="gdlg" aria-label="{{ t.nav.glossary }}"><div class="gdlg-bar"><a class="label" id="gdlg-link" href="#">{{ L('Open as a page', 'Ouvrir en page') }} ↗</a><button type="button" class="gdlg-x" id="gdlg-x" aria-label="{{ L('Close', 'Fermer') }}">✕</button></div><div id="gdlg-body" class="gdlg-body"></div></dialog>
 {% endblock %}
 {% block scripts %}<script>
@@ -37,8 +38,10 @@
     const s = (q.value || '').trim().toLowerCase(); let n = 0;
     cards.forEach((c) => { const ok = (type === 'all' || c.dataset.type === type) && (!s || c.textContent.toLowerCase().includes(s)); c.hidden = !ok; if (ok) n++; });
     none.hidden = n > 0;
+    document.querySelector('.gcount').textContent = n + ' / ' + cards.length;
   };
   q.addEventListener('input', apply);
+  document.getElementById('greset').addEventListener('click', () => { q.value = ''; type = 'all'; document.querySelectorAll('[data-gt]').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.gt === 'all'))); apply(); q.focus(); });
   document.querySelectorAll('[data-gt]').forEach((b) => b.addEventListener('click', () => {
     type = b.dataset.gt; document.querySelectorAll('[data-gt]').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); apply();
   }));

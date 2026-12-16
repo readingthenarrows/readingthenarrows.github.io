@@ -3,25 +3,27 @@
 {% block body %}
 <link rel="stylesheet" href="/assets/datapage.css?v={{ v }}">
 <nav class="dtabs" aria-label="{{ L('On this page', 'Sur cette page') }}">
-  {% for id, en, fr in [('indices','Freight','Le fret'),('straits','Traffic','Le trafic'),('drivers','What moves freight','Les liens'),('compare','Compare','Comparer'),('history','History','Historique'),('download','Download','Télécharger')] %}<a href="#{{ id }}">{{ L(en, fr) }}</a>{% endfor %}
+  {% for id, en, fr in [('indices','Freight','Le fret'),('compare','Compare','Comparer'),('straits','Traffic','Le trafic'),('drivers','What moves freight','Les liens'),('history','History','Historique'),('download','Download','Télécharger')] %}<a href="#{{ id }}">{{ L(en, fr) }}</a>{% endfor %}
 </nav>
+<p class="ddate" data-traffic="{{ traffic_week }}">{{ L('Traffic: latest PortWatch week observed is week ' ~ traffic_week ~ '. Freight prices: see the date on each figure. Weekly points on the charts end on a Thursday, like the WCI.', 'Trafic : dernière semaine PortWatch observée, semaine ' ~ traffic_week ~ '. Prix du fret : date indiquée sur chaque chiffre. Les points hebdomadaires des graphiques se terminent un jeudi, comme le WCI.') }} <a class="ddl" href="#download">{{ L('Download the data', 'Télécharger les données') }} ↓</a></p>
 {{ data_body | safe }}
 <div class="dl" id="download"><div class="dlbox">
-  <div class="dlt"><span class="label">{{ L('Download', 'Télécharger') }}</span><b>{{ L('Chokepoint traffic, Excel file', 'Trafic des détroits, fichier Excel') }}</b>
+  <div class="dlt"><span class="label">{{ L('Download', 'Télécharger') }}</span><b>{{ L('Chokepoint traffic, Excel file', 'Trafic des passages maritimes, fichier Excel') }}</b>
     <ul class="dlmeta">
-      <li><span class="label">{{ L('Contains', 'Contient') }}</span>{{ L('6 chokepoints · ships per day and gap to 2019, every week', '6 détroits · navires par jour et écart à 2019, chaque semaine') }}</li>
-      <li><span class="label">{{ L('Period', 'Période') }}</span><span class="num">{{ xlsx.from }} → {{ xlsx.to }}</span></li>
+      <li><span class="label">{{ L('Contains', 'Contient') }}</span>{{ L('6 chokepoints · ships per day and gap to 2019, every week', '6 passages maritimes · navires par jour et écart à 2019, chaque semaine') }}</li>
+      <li><span class="label">{{ L('Period', 'Période') }}</span><span class="num">{{ xlsx.from_txt }} → {{ xlsx.to_txt }}</span></li>
       <li><span class="label">{{ L('Not included', 'Non inclus') }}</span>{{ L('Freight prices (Drewry licence)', 'Prix du fret (licence Drewry)') }}</li>
     </ul></div>
-  <a class="btn dlbtn" href="{{ '../' if lang == 'fr' else '' }}downloads/{{ xlsx.file }}" download>{{ L('Download .xlsx', 'Télécharger le .xlsx') }} ↓</a>
-</div></div>
+  <span class="dlbtns"><a class="btn dlbtn" href="{{ '../' if lang == 'fr' else '' }}downloads/{{ xlsx.file }}" download>{{ L('Download .xlsx', 'Télécharger le .xlsx') }} ↓</a>
+  <a class="btn dlbtn alt" href="{{ '../' if lang == 'fr' else '' }}downloads/{{ xlsx.map_file }}" download>{{ L('Same weeks as the map (.csv)', 'Mêmes semaines que la carte (.csv)') }} ↓</a></span>
+</div>
 <script type="application/json" id="data-json">{{ data_json | safe }}</script>
 {% endblock %}
 {% block scripts %}
 <script src="/assets/d3.v7.9.0.min.js?v={{ v }}"></script>
 <script src="/assets/datadash.js?v={{ v }}"></script>
 <script src="/assets/datapage.js?v={{ v }}"></script>
-<script>window.__narrowsStart();
+<script>window.__narrowsStart();setTimeout(()=>window.nroll&&window.nroll(document),300);
 (function(){const L=[...document.querySelectorAll('.dtabs a')],S=L.map(a=>document.getElementById(a.hash.slice(1))).filter(Boolean);
-if(!('IntersectionObserver' in window))return;const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){L.forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id));}})},{rootMargin:'-30% 0px -60% 0px'});S.forEach(s=>io.observe(s));})();</script>
+if(!('IntersectionObserver' in window))return;const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){L.forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id));const on=document.querySelector('.dtabs a.on'),nv=on&&on.parentElement;if(nv&&(on.offsetLeft<nv.scrollLeft||on.offsetLeft+on.offsetWidth>nv.scrollLeft+nv.clientWidth-40))nv.scrollTo({left:on.offsetLeft-16,behavior:'smooth'});}})},{rootMargin:'-30% 0px -60% 0px'});S.forEach(s=>io.observe(s));})();</script>
 {% endblock %}

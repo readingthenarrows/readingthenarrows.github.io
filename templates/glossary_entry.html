@@ -7,7 +7,7 @@
 <div class="split gentry">
   <div class="main" style="gap:28px">
     <section class="sec"><h2>{{ L('Definition', 'Définition') }}</h2><p class="prose">{{ g.definition }}</p></section>
-    <section class="sec"><h2>{{ L('Why it matters for a buyer', 'Pourquoi ça compte pour un acheteur') }}</h2><p class="prose">{{ g.why }}</p>
+    <section class="sec"><h2>{{ L('Why it matters for a buyer', 'Pourquoi c’est important pour un acheteur') }}</h2><p class="prose">{{ g.why }}</p>
       {% if g.example %}<div class="example"><span class="label">{{ L('Example', 'Exemple') }}</span><p>{{ g.example }}</p></div>{% endif %}</section>
     <section class="sec"><h2>{{ L('Where you see it on Narrows', 'Où on la voit sur Narrows') }}</h2>
       <div class="goods">{% for k in g.seen %}<a class="tag" href="{{ up }}{{ seen_lbl[k][1] }}">{{ seen_lbl[k][0] }} →</a>{% endfor %}</div></section>
@@ -15,10 +15,11 @@
   <aside>
     {% if g.live %}
     <div class="card">
-      <div class="sec-h"><h2>{{ L('Latest value', 'Dernière valeur') }}</h2><span class="label">{{ g.live.date }}</span></div>
+      <div class="sec-h"><h2>{{ L('Latest value', 'Dernière valeur') }}</h2><span class="label">{{ g.live.pfx }} {{ g.live.date }}</span></div>
       <span class="label">{{ g.live.label }}</span>
       <div class="kpi"><span class="v">{{ g.live.value }}</span><span class="c {{ g.live.cls }}">{{ g.live.chg }}</span></div>
       {{ g.chart | safe }}
+      {% if g.chart_note %}<p class="def" style="margin-top:6px">{{ g.chart_note }}</p>{% endif %}
     </div>
     {% endif %}
     <div class="card">

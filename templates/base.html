@@ -6,13 +6,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{% block title %}{% endblock %} · Narrows</title>
 {% set descs = {
-  'map': L('Ship traffic through six maritime chokepoints this week, against a normal week: the early signal for Asia–Europe container freight.', 'Le trafic de six détroits maritimes cette semaine, face à une semaine normale : le signal avancé du fret conteneur Asie–Europe.'),
-  'data': L('Drewry WCI Asia–Europe, EC futures, Brent and chokepoint traffic since 2019, in charts and tables.', 'WCI Drewry Asie–Europe, contrat EC, Brent et trafic des détroits depuis 2019, en graphiques et tableaux.'),
-  'outlook': L('This week’s Asia–Europe freight forecasts, prediction-market odds and the public track record of Narrows.', 'Les prévisions du fret Asie–Europe de la semaine, les cotes des marchés de prédiction et le score public de Narrows.'),
-  'glossary': L('12 words to read freight like a buyer: WCI, transit, Cape share, EC futures, RPS and more.', '12 mots pour lire le fret comme un acheteur : WCI, transit, part du Cap, contrat EC, RPS et plus.'),
+  'map': L('Ship traffic through six maritime chokepoints in the latest week observed, against a normal week, and what it can mean for Asia–Europe container freight.', 'Le trafic de six passages maritimes lors de la dernière semaine observée, face à une semaine normale, et ce qu’il peut changer pour le fret conteneur Asie–Europe.'),
+  'data': L('Drewry WCI Asia–Europe, EC futures, Brent and chokepoint traffic since 2019, in charts and tables.', 'WCI Drewry Asie–Europe, contrat EC, Brent et trafic des passages maritimes depuis 2019, en graphiques et tableaux.'),
+  'outlook': L('Current Asia–Europe freight forecasts and tests on past data.', 'Les prévisions en cours du fret Asie–Europe et les tests sur l’historique.'),
+  'glossary': L(glossary|length ~ ' words to read freight like a buyer: WCI, transit, Cape share, EC futures, RPS and more.', glossary|length ~ ' mots pour lire le fret comme un acheteur : WCI, transit, part du Cap, contrat EC, RPS et plus.'),
   'method': L('How Narrows works: normal week, alerts, routes, model, scores, versions and limits.', 'Comment marche Narrows : semaine normale, alertes, routes, modèle, scores, versions et limites.'),
-  'about': L('Narrows, a supply chain student’s project that reads chokepoint traffic to anticipate Asia–Europe freight.', 'Narrows, le projet d’un étudiant en supply chain qui lit le trafic des détroits pour anticiper le fret Asie–Europe.')} %}
-{% set desc = descs.get(page, L('Narrows reads ship traffic through six maritime chokepoints to anticipate Asia–Europe container freight, before prices move.', 'Narrows lit le trafic de six détroits maritimes pour anticiper le fret conteneur Asie–Europe, avant les prix.')) %}
+  'about': L('Narrows, a supply chain student’s project that reads chokepoint traffic to anticipate Asia–Europe freight.', 'Narrows, le projet d’un étudiant en supply chain qui lit le trafic des passages maritimes pour anticiper le fret Asie–Europe.')} %}
+{% set desc = descs.get(page, L('Narrows reads ship traffic through six maritime chokepoints and publishes dated forecasts of Asia–Europe container freight.', 'Narrows lit le trafic de six passages maritimes et publie des prévisions datées du fret conteneur Asie–Europe.')) %}
 {% if g is defined and g.short %}{% set desc = g.short %}{% elif n is defined and n.summary %}{% set desc = n.summary %}{% endif %}
 <meta name="description" content="{{ desc }}">
 <meta property="og:type" content="website">
@@ -35,19 +35,20 @@
 <link rel="alternate" hreflang="x-default" href="{{ site_url }}/{{ '' if file == 'index.html' else file }}">
 <link rel="preload" href="/assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/narrows.css?v={{ v }}">
+{% block head %}{% endblock %}
 <script>try{var nt=localStorage.getItem("narrows-theme");if(nt)document.documentElement.dataset.theme=nt}catch(e){}</script>
 </head>
 <body data-page="{{ page }}">
 <a class="skip" href="#main">{{ t.skip }}</a>
 
-{% if page in ("map", "outlook", "data") %}<div class="ticker" role="region" aria-label="{{ L('Market ticker', 'Bandeau des marchés') }}">
-  <span class="wk"><i aria-hidden="true"></i>{{ ticker_week }}</span>
+<div class="ticker" role="region" aria-label="{{ L('Market ticker', 'Bandeau des marchés') }}">
+  <span class="wk" title="{{ L('Prices as of', 'Cotations au') }} {{ ticker_week_full }}"><i aria-hidden="true"></i>{{ ticker_week }}</span>
   <div class="track"><div class="run">
     {% for pass in [1, 2] %}
     {% for it in ticker %}<span class="it"{% if pass == 2 %} aria-hidden="true"{% endif %}><span class="k">{{ it.k }}</span><span class="v">{{ it.v }}</span><span class="{{ it.cls }}">{{ it.c }}</span></span>{% endfor %}
     {% endfor %}
   </div></div>
-</div>{% endif %}
+</div>
 
 <header class="site-head">
   <div class="wrap hbar">
@@ -98,13 +99,14 @@
       <p>{{ t.foot_traffic }} {{ traffic_week }}. {{ t.foot_traffic_lag }}</p>
     </div>
   </div>
-  <div class="legal"><div class="wrap"><span>© 2026 Narrows · readingthenarrows.github.io</span></div></div>
+  <div class="legal"><div class="wrap"><span>© {{ year }} Narrows · readingthenarrows.github.io</span></div></div>
 </footer>
 <script src="/assets/ticker.js?v={{ v }}" defer></script>
 <script src="/assets/theme.js?v={{ v }}" defer></script>
 <script type="application/json" id="gtips" data-up="{{ up }}" data-more="{{ L('See the note', 'Voir la fiche') }}">{{ gtips | safe }}</script>
 <script src="/assets/gtips.js?v={{ v }}" defer></script>
 <script src="/assets/buyer.js?v={{ v }}" defer></script>
+<script src="/assets/roll.js?v={{ v }}" defer></script>
 {% block scripts %}{% endblock %}
 </body>
 </html>

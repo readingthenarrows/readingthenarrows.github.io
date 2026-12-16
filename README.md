@@ -2,7 +2,7 @@
 
 Website of [Narrows](https://github.com/readingthenarrows/Narrows): ship traffic through six maritime chokepoints, and weekly forecasts of Asia–Europe container freight, scored in public.
 
-Live at **https://readingthenarrows.github.io** from 15 December 2026. English at the root, French under `/fr/`.
+Address: **https://readingthenarrows.github.io**. English at the root, French under `/fr/`.
 
 ## Pages
 
@@ -10,9 +10,9 @@ Live at **https://readingthenarrows.github.io** from 15 December 2026. English a
 | --- | --- |
 | Map | The six chokepoints this week against a normal week, routes, news cards |
 | Data | Freight indices, futures and chokepoint traffic since 2019, with downloads |
-| Outlook | This week's forecasts, the model's score period by period, prediction-market odds for comparison |
+| Outlook | This week's forecasts and their status, the official record of locked forecasts, the tests on past data |
 | Glossary | Freight and traffic terms, each with its live value |
-| Method | The seven rules behind the forecasts, and their limits |
+| Method | The seven steps behind the forecasts, and their limits |
 | About · Sources | The project, and where every figure comes from |
 
 ## How it is built
@@ -24,8 +24,10 @@ Live at **https://readingthenarrows.github.io** from 15 December 2026. English a
 Build locally:
 
 ```
-python scripts/build.py --data ../Narrows --out preview
+python scripts/build.py --data ../Narrows --private ../narrows-data --out . --public
 ```
+
+The official record on the Outlook page comes only from `forecast_log.csv`, `forecast_skipped.csv` and `forecast_scores.csv` in the Narrows repository (`scripts/official.py`). With an empty log the page shows zero scored forecasts; tests on past data never enter it. Tests: `python -m pytest -q tests`.
 
 ## Data
 

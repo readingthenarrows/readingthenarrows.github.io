@@ -1,101 +1,198 @@
 {% extends "base.html" %}{% import "_macros.html" as m with context %}
 {% block title %}{{ t.nav.method }}{% endblock %}
+{% block head %}<link rel="stylesheet" href="/assets/method.css?v={{ v }}">{% endblock %}
 {% block body %}
-{{ m.head(L('Method', 'Méthode'), L('Seven rules: what Narrows does, what it can say and what it cannot.', 'Sept règles : ce que fait Narrows, ce que ça permet de dire et ce que ça ne permet pas.')) }}
-<section class="msum">
-  <h2>{{ L('Chokepoint traffic signals the price of freight: our model makes 31 % less error than a simple “nothing changes”', 'Le trafic des détroits annonce le prix du fret : notre modèle se trompe 31 % de moins qu’un simple « rien ne change »') }}</h2>
-  <ol class="chev">
-    <li><b>{{ L('We observe', 'On observe') }}</b><span>{{ L('Traffic through 6 chokepoints, every day', 'Le trafic de 6 détroits, chaque jour') }}</span><i>IMF PortWatch · AIS</i></li>
-    <li><b>{{ L('We compare', 'On compare') }}</b><span>{{ L('To a normal week (2019 and 2023)', 'À une semaine normale (2019 et 2023)') }}</span><i>{{ L('Gap in %', 'Écart en %') }}</i></li>
-    <li class="k"><b>{{ L('We forecast', 'On prévoit') }}</b><span>{{ L('Freight up, steady or down, 1 and 4 weeks ahead', 'Hausse, stable ou baisse du fret, à 1 et 4 semaines') }}</span><i>{{ L('3 models averaged', '3 modèles moyennés') }}</i></li>
-    <li><b>{{ L('We score ourselves', 'On se note') }}</b><span>{{ L('In public, every week, against “nothing changes”', 'En public, chaque semaine, contre « rien ne change »') }}</span><i>{{ L('RPS score', 'Score RPS') }}</i></li>
-  </ol>
-  <div class="kpi4">
-    <div><b class="g">−31 %</b><span>{{ L('error vs “nothing changes”', 'd’erreur par rapport à « rien ne change »') }}</span></div>
-    <div><b>59 %</b><span>{{ L('right directions (up / steady / down)', 'de bonnes directions (hausse / stable / baisse)') }}</span></div>
-    <div><b>452</b><span>{{ L('forecasts tested on past data', 'prévisions testées sur l’historique') }}</span></div>
-    <div><b>{{ L('1–4 wk', '1–4 sem.') }}</b><span>{{ L('lead of traffic over freight', 'd’avance du trafic sur le fret') }}</span></div>
-  </div>
-  <div class="trust">
-    <div class="tr-l"><h3>{{ L('How far to trust it? Average error, against the reference', 'À quel point se fier ? Erreur moyenne, comparée à la référence') }}</h3>
-      <div class="tb"><span>{{ L('“Nothing changes”', '« Rien ne change »') }}</span><span class="bar"><i style="width:100%"></i></span><b>{{ L("0.240", "0,240") }}</b></div>
-      <div class="tb"><span>Narrows</span><span class="bar"><i class="g" style="width:70%"></i></span><b>{{ L("0.167", "0,167") }}</b></div>
-      <p>{{ L('Shorter is better. RPS score: 0 = perfect. The reference repeats the past mix of ups, steadies and downs.', 'Plus la barre est courte, mieux c’est. Score RPS : 0 = parfait. La référence répète la répartition passée des hausses, stables et baisses.') }}</p></div>
-    <div class="tr-r"><h3>{{ L('Limits, stated plainly', 'Limites, dites franchement') }}</h3>
-      <div class="lim g"><b>{{ L('What we know well', 'Ce qu’on sait bien') }}</b><span>{{ L('The direction of Asia–Europe freight one week ahead.', 'La direction du fret Asie–Europe à 1 semaine.') }}</span></div>
-      <div class="lim n"><b>{{ L('What we know less', 'Ce qu’on sait moins') }}</b><span>{{ L('The exact size, and the 4-week horizon.', 'L’ampleur exacte, et l’horizon 4 semaines.') }}</span></div>
-      <div class="lim r"><b>{{ L('What we cannot know', 'Ce qu’on ne sait pas') }}</b><span>{{ L('A sudden shock (attack, peace deal) before it happens.', 'Un choc soudain (attaque, accord de paix) avant qu’il arrive.') }}</span></div></div>
-  </div>
+{% set M = meth %}{% set w = M.week %}{% set R = M.routes %}{% set T = M.total %}
+{% set repo = 'https://github.com/readingthenarrows/Narrows/blob/main/' %}
+{% macro src(links) %}<p class="msrc">{% for f, label in links %}<a href="{{ repo }}{{ f }}">{{ label }} ↗</a>{% endfor %}</p>{% endmacro %}
+{% macro tag(n, label) %}<p class="mtag"><span>{{ n }}</span>{{ label }}</p>{% endmacro %}
+{% macro bar(label, width, value, cls='') %}<span class="mbar {{ cls }}"><span>{{ label }}</span><i><s style="width:{{ width }}%"></s></i><em>{{ value }}</em></span>{% endmacro %}
+
+{{ m.head(L('Forecast freight, and publish every miss', 'Prévoir le fret, et publier chaque erreur'), L('From ship traffic to the Asia–Europe freight forecast, in seven steps.', 'Du trafic des navires à la prévision du fret Asie–Europe, en sept étapes.')) }}
+
+{% include "_method_overview.html" %}
+
+<nav class="msteps" aria-label="{{ L('Steps of the method', 'Étapes de la méthode') }}">
+  <a href="#overview">{{ L('Overview', 'Vue d’ensemble') }}</a>
+  {% for a, label in [('normal', L('Traffic','Trafic')), ('alerts', L('Alerts','Alertes')), ('routes', 'Routes'), ('model', L('Models','Modèles')), ('versions', L('Forecasts','Prévisions')), ('scores', L('Results','Résultats')), ('limits', L('Limits','Limites'))] %}<a href="#{{ a }}"><span>0{{ loop.index }}</span>{{ label }}</a>{% endfor %}
+</nav>
+
+<section class="mstep" id="normal">
+  <article>{{ tag('01', L('Traffic', 'Trafic')) }}
+    <h2>{{ L('What are the transits compared with?', 'À quoi compare-t-on les passages ?') }}</h2>
+    <p>{{ L('From ' ~ w.span ~ ', PortWatch counted ' ~ w.n ~ ' transits at Suez: ' ~ w.per_day ~ ' ships a day, against ' ~ w.prev_day ~ ' the week before. Narrows also compares that figure with the same week in calm years.', 'Du ' ~ w.span ~ ', PortWatch a compté ' ~ w.n ~ ' passages à Suez : ' ~ w.per_day ~ ' navires par jour, contre ' ~ w.prev_day ~ ' la semaine précédente. Narrows compare aussi ce chiffre à la même semaine d’années calmes.') }}</p>
+    <div class="calc"><span><b>{{ w.weekly }}</b>{{ L('in one week', 'en une semaine') }}</span><span><b class="{{ w.state }}">{{ w.icon }} {{ w.gap }}</b>{{ L('against normal', 'face à la normale') }}</span></div>
+    <details><summary><span>{{ L('How is the normal week computed?', 'Comment se calcule la normale ?') }}</span></summary>
+      <p>{{ L('Each complete week is turned into a daily average. For ISO weeks 1 to 43 the normal is the mean of 2019 and 2023. From week 44 to 52 only 2019 is kept, because the Red Sea crisis began in late 2023. Week 53 is folded into 52. 2020–2022 are left out (Covid, congestion).', 'Chaque semaine complète est ramenée à une moyenne quotidienne. Pour les semaines ISO 1 à 43, la normale est la moyenne de 2019 et 2023. De la semaine 44 à la 52, seule 2019 est retenue, car la crise de la mer Rouge commence fin 2023. La semaine 53 est rattachée à la 52. 2020–2022 sont exclues (pandémie, ports saturés).') }}</p>
+      <p>{{ w.ref_txt }}</p></details>
+  </article>
+  <figure class="nogl">
+    <div class="ports" id="mports" role="group" aria-label="{{ L('Choose a passage', 'Choisir un passage') }}"></div>
+    <div class="fhead"><h3 id="mport-name"></h3><div class="seg" id="mperiod" role="group" aria-label="{{ L('Period shown', 'Période affichée') }}"><button type="button">{{ L('13 wk', '13 sem.') }}</button><button type="button">{{ L('26 wk', '26 sem.') }}</button><button type="button">{{ L('52 wk', '52 sem.') }}</button></div></div>
+    <p class="mday" id="mday"></p>
+    <dl class="quote"><div><dt>{{ L('Ships / day', 'Navires / jour') }}</dt><dd id="mq-v"></dd></div><div><dt>{{ L('Normal', 'Normale') }}</dt><dd id="mq-n"></dd></div><div><dt>{{ L('Gap', 'Écart') }}</dt><dd id="mq-g"></dd></div></dl>
+    <div id="mplot" class="plot" tabindex="0" role="slider" aria-label="{{ L('Week shown', 'Semaine observée') }}"></div>
+    <p class="mkeys"><span class="mk1">{{ L('Ships per day', 'Passages par jour') }}</span><span class="mk2">{{ L('Normal', 'Normale') }}</span><span class="kunder">{{ L('Below normal', 'Sous la normale') }}</span><span class="kover">{{ L('Above', 'Au-dessus') }}</span></p>
+    <div class="stepper"><button type="button" id="mprev">{{ L('Previous week', 'Semaine précédente') }}</button><button type="button" id="mlast">{{ L('Latest', 'Dernière') }}</button><button type="button" id="mnext">{{ L('Next week', 'Semaine suivante') }}</button></div>
+    {{ src([('data/clean/alerts.csv', L('Weekly transits', 'Historique des passages')), ('narrows/alerts.py', L('Normal week code', 'Calcul de la normale'))]) }}
+  </figure>
 </section>
-<h2 class="toch">{{ L('The seven rules of the method', 'Les sept règles de la méthode') }}</h2>
-<nav class="toc mtoc" aria-label="Sections"><a href="#normal"><span class="num">01</span> {{ L('Normal', 'Normale') }}</a><a href="#alerts"><span class="num">02</span> {{ L('Alerts', 'Alertes') }}</a><a href="#routes"><span class="num">03</span> {{ L('Routes', 'Routes') }}</a><a href="#model"><span class="num">04</span> {{ L('Model', 'Modèle') }}</a><a href="#scores"><span class="num">05</span> {{ L('Scores', 'Scores') }}</a><a href="#versions"><span class="num">06</span> {{ L('Versions', 'Versions') }}</a><a href="#limits"><span class="num">07</span> {{ L('Limits', 'Limites') }}</a></nav>
-<div class="slides">
-<section class="slide" id="normal"><h2 class="sl-title"><span class="sl-n">01</span> {{ L('A normal week is the same week of 2019 and 2023, two crisis-free years', 'Une semaine normale, c’est la même semaine en 2019 et 2023, deux années sans crise') }}</h2><div class="sl-body"><div class="sl-fig"><figure class="mfig"><svg viewBox="0 0 360 150" role="img" aria-label="{{ L('Normal week: average of 2019 and 2023', 'Semaine normale : moyenne de 2019 et 2023') }}">
-    <g font-family="Geist Mono, monospace" font-size="11" fill="#3D5270">
-      <rect x="30" y="40" width="60" height="80" fill="#BFCEDC"/><text x="60" y="138" text-anchor="middle">2019</text>
-      <rect x="120" y="30" width="60" height="90" fill="#BFCEDC"/><text x="150" y="138" text-anchor="middle">2023</text>
-      <text x="215" y="85" text-anchor="middle" font-size="16" fill="#16233A">→</text>
-      <rect x="250" y="35" width="60" height="85" fill="#16233A"/><text x="280" y="138" text-anchor="middle" fill="#16233A">{{ L('normal', 'normale') }}</text>
-      <line x1="20" x2="330" y1="120.5" y2="120.5" stroke="#16233A"/>
-    </g></svg></figure></div><ol class="sl-pts">
-<li><b class="num">{{ L('2 years', '2 années') }}</b><span>{{ L('2019 and 2023 averaged, week by week of the year', '2019 et 2023 moyennées, semaine par semaine de l’année') }}</span></li>
-<li><b class="num">{{ L('2020–22', '2020–22') }}</b><span>{{ L('left out: Covid and port congestion', 'exclues : Covid et ports saturés') }}</span></li>
-<li><b class="num">{{ L('Nov–Dec', 'nov.–déc.') }}</b><span>{{ L('2019 alone, since the Red Sea crisis began in late 2023', '2019 seule, la crise de la mer Rouge ayant commencé fin 2023') }}</span></li>
-</ol></div><footer class="sl-src label">{{ L('Source: ', 'Source : ') }}{{ L('IMF PortWatch; Narrows', 'IMF PortWatch ; Narrows') }}</footer></section>
-<section class="slide" id="alerts"><h2 class="sl-title"><span class="sl-n">02</span> {{ L('A gap counts when it is far larger than the usual week-to-week variation', 'Un écart compte quand il dépasse nettement la variation habituelle d’une semaine à l’autre') }}</h2><div class="sl-body"><div class="sl-fig"><figure class="mfig"><svg viewBox="0 0 360 150" role="img" aria-label="{{ L('Usual range and alert thresholds', 'Variation habituelle et seuils d’alerte') }}">
-    <g font-family="Geist Mono, monospace" font-size="10.5">
-      <rect x="20" y="20" width="250" height="110" fill="#FAF8F4" stroke="#DCD5C8"/>
-      <rect x="20" y="57" width="250" height="36" fill="#DCD5C8" fill-opacity=".6"/>
-      <line x1="20" x2="270" y1="75" y2="75" stroke="#737D8C" stroke-dasharray="4 3"/>
-      <line x1="20" x2="270" y1="45" y2="45" stroke="#16233A" stroke-dasharray="2 3"/><line x1="20" x2="270" y1="105" y2="105" stroke="#16233A" stroke-dasharray="2 3"/>
-      <line x1="20" x2="270" y1="30" y2="30" stroke="#C62828"/><line x1="20" x2="270" y1="120" y2="120" stroke="#C62828"/>
-      <text x="278" y="78" fill="#5B6474">{{ L('normal', 'normale') }}</text><text x="278" y="48" fill="#16233A">{{ L('marked', 'marqué') }}</text><text x="278" y="33" fill="#C62828">{{ L('strong', 'fort') }}</text>
-      <text x="278" y="108" fill="#16233A">{{ L('marked', 'marqué') }}</text><text x="278" y="123" fill="#C62828">{{ L('strong', 'fort') }}</text>
-    </g></svg></figure></div><ol class="sl-pts">
-<li><b class="num">{{ L('2σ', '2σ') }}</b><span>{{ L('beyond 2 times the usual variation: marked gap', 'au-delà de 2 fois la variation habituelle : écart marqué') }}</span></li>
-<li><b class="num">{{ L('3σ', '3σ') }}</b><span>{{ L('beyond 3 times: strong gap', 'au-delà de 3 fois : écart fort') }}</span></li>
-<li><b class="num">{{ L('%', '%') }}</b><span>{{ L('the reader sees the gap in %, e.g. Suez −21 % vs normal', 'le lecteur voit l’écart en %, ex. Suez −21 % vs normale') }}</span></li>
-</ol></div><footer class="sl-src label">{{ L('Source: ', 'Source : ') }}{{ L('Narrows, per chokepoint', 'Narrows, par détroit') }}</footer></section>
-<section class="slide" id="routes"><h2 class="sl-title"><span class="sl-n">03</span> {{ L('Six chokepoints, three routes from Asia to Europe', 'Six détroits, trois routes de l’Asie vers l’Europe') }}</h2><div class="sl-body"><div class="sl-fig"><figure class="mfig"><svg viewBox="0 0 400 150" role="img" aria-label="{{ L('The three routes', 'Les trois routes') }}">
-    <g font-family="Geist, sans-serif" font-size="11" fill="#16233A">
-      <path d="M330 75 H250" stroke="#737D8C" stroke-width="2"/><path d="M250 75 C200 75 190 35 140 35 H30" stroke="#C62828" stroke-width="2" fill="none"/>
-      <path d="M250 75 C200 75 190 120 140 120 C90 120 60 100 30 100" stroke="#16233A" stroke-width="2" fill="none"/>
-      <path d="M250 75 C230 75 225 60 205 60" stroke="#C62828" stroke-width="2" fill="none" stroke-dasharray="4 3"/>
-      <rect x="244" y="69" width="12" height="12" transform="rotate(45 250 75)" fill="#16233A"/><text x="262" y="95">Malacca</text>
-      <text x="335" y="79">Shanghai</text><text x="30" y="27">Rotterdam</text>
-      <text x="100" y="27" fill="#C62828">{{ L('Suez route', 'Route de Suez') }}</text><text x="70" y="137">{{ L('Cape route', 'Route du Cap') }}</text><text x="160" y="56" fill="#C62828">{{ L('Gulf', 'Golfe') }}</text>
-    </g></svg></figure></div><ol class="sl-pts">
-<li><b class="num">{{ L('3 routes', '3 routes') }}</b><span>{{ L('Suez (Bab el-Mandeb, Suez, Gibraltar), the Cape detour, the Gulf (Hormuz)', 'Suez (Bab el-Mandeb, Suez, Gibraltar), le détour du Cap, le Golfe (Ormuz)') }}</span></li>
-<li><b class="num">{{ L('Malacca', 'Malacca') }}</b><span>{{ L('the entry common to all three', 'l’entrée commune aux trois') }}</span></li>
-<li><b class="num">{{ L('1 driver', '1 détroit') }}</b><span>{{ L('each route shows its chokepoint furthest from normal', 'chaque route affiche son détroit le plus éloigné de la normale') }}</span></li>
-</ol></div><footer class="sl-src label">{{ L('Source: ', 'Source : ') }}{{ L('Narrows', 'Narrows') }}</footer></section>
-<section class="slide" id="model"><h2 class="sl-title"><span class="sl-n">04</span> {{ L('Freight: three simple models, averaged, give a direction and its probability', 'Fret : trois modèles simples, moyennés, donnent une direction et sa probabilité') }}</h2><div class="sl-body"><div class="sl-fig"><figure class="mfig"><div class="flow">
-    <span>{{ L('Data known on Thursday', 'Données connues le jeudi') }}</span><i>→</i><span>{{ L('3 methods, averaged', '3 méthodes, moyennées') }}</span><i>→</i><span class="pr"><b class="up">▲ 62 %</b><b>= 25 %</b><b class="dn">▼ 13 %</b></span><i>→</i><span>{{ L('Locked Thu 18:00 UTC, published Friday', 'Verrouillé jeu. 18 h UTC, publié vendredi') }}</span>
-  </div><figcaption class="label">{{ L('Example of output, not a forecast', 'Exemple de sortie, pas une prévision') }}</figcaption></figure></div><ol class="sl-pts">
-<li><b class="num">{{ L('6 inputs', '6 entrées') }}</b><span>{{ L('for freight: EC futures vs Drewry, EC 4-week change, 1- and 4-week trend, Cape traffic, Brent', 'pour le fret : contrat EC vs Drewry, EC sur 4 sem., tendance 1 et 4 sem., trafic du Cap, Brent') }}</span></li>
-<li><b class="num">{{ L('3 models', '3 modèles') }}</b><span>{{ L('for freight: logistic regression, gradient boosting, random forest, averaged', 'pour le fret : régression logistique, boosting, forêt aléatoire, moyennés') }}</span></li>
-<li><b class="num">{{ L('1 model', '1 modèle') }}</b><span>{{ L('for traffic (Suez, Bab el-Mandeb, Hormuz, Cape share): a single logistic regression, fed with recent changes, the gap from normal and moves at the other straits.', 'pour le trafic (Suez, Bab el-Mandeb, Ormuz, part du Cap) : une seule régression logistique, nourrie des variations récentes, de l’écart à la normale et de l’évolution des autres détroits.') }}</span></li>
-<li><b class="num">{{ L('▲ = ▼', '▲ = ▼') }}</b><span>{{ L('“stable” = a move inside a band fixed in advance per series', '« stable » = un mouvement dans une bande fixée à l’avance par série') }}</span></li>
-</ol></div><footer class="sl-src label">{{ L('Source: ', 'Source : ') }}{{ L('Narrows model v0.1, freight settings fixed on 10 Nov 2026', 'Modèle Narrows v0.1, réglages du fret fixés le 10 nov. 2026') }}</footer></section>
-<section class="slide" id="scores"><h2 class="sl-title"><span class="sl-n">05</span> {{ L('Narrows is scored in public against “nothing changes”', 'Narrows se note en public face à « rien ne change »') }}</h2><div class="sl-body"><div class="sl-fig"><figure class="mfig"><div class="scorebars">
-    <div><span class="label">Narrows</span><i style="width:{{ 167*0.35 }}%"></i><b>{{ L("0.167","0,167") }}</b></div>
-    <div><span class="label">{{ L('Nothing changes', 'Rien ne change') }}</span><i class="ref" style="width:{{ 240*0.35 }}%"></i><b>{{ L("0.240","0,240") }}</b></div>
-  </div><figcaption class="label">{{ L('RPS on the 2024–2026 test, WCI routes · lower is better', 'RPS sur le test 2024–2026, routes WCI · plus bas = mieux') }}</figcaption></figure></div><ol class="sl-pts">
-<li><b class="num">{{ L('−31 %', '−31 %') }}</b><span>{{ L('lower RPS error than “nothing changes”, WCI routes 2024–2026', 'd’erreur RPS en moins que « rien ne change », routes WCI 2024–2026') }}</span></li>
-<li><b class="num">{{ L('59 %', '59 %') }}</b><span>{{ L('right direction over 452 forecasts tested on past data', 'de bonnes directions sur 452 prévisions testées sur l’historique') }}</span></li>
-<li><b class="num">{{ L('0', '0') }}</b><span>{{ L('forecasts deleted: every one stays on GitHub', 'prévision effacée : chacune reste sur GitHub') }}</span></li>
-</ol></div><footer class="sl-src label">{{ L('Source: ', 'Source : ') }}{{ L('Narrows test on past data, Aug 2024 – Oct 2026', 'Test Narrows sur l’historique, août 2024 – oct. 2026') }}</footer></section>
-<section class="slide" id="versions"><h2 class="sl-title"><span class="sl-n">06</span> {{ L('Each model change gets a version; old versions keep running', 'Chaque changement de modèle prend une version ; les anciennes continuent de tourner') }}</h2><div class="sl-body"><div class="sl-fig"><figure class="mfig"><div class="timeline"><span><b>v0.1</b>{{ L('10 Nov 2026 · settings fixed', '10 nov. 2026 · réglages fixés') }}</span><span><b>{{ L('1 Jan 2027', '1er janv. 2027') }}</b>{{ L('first official forecasts', 'premières prévisions officielles') }}</span><span class="soon"><b>v0.2</b>{{ L('end of Feb 2027 · compared with v0.1', 'fin févr. 2027 · comparée à la v0.1') }}</span></div></figure></div><ol class="sl-pts">
-<li><b class="num">{{ L('v0.1', 'v0.1') }}</b><span>{{ L('settings fixed on 10 November 2026, before any forecast', 'réglages fixés le 10 novembre 2026, avant toute prévision') }}</span></li>
-<li><b class="num">{{ L('1 Jan', '1er janv.') }}</b><span>{{ L('first official, locked forecasts', 'premières prévisions officielles et verrouillées') }}</span></li>
-<li><b class="num">{{ L('v0.2', 'v0.2') }}</b><span>{{ L('scored side by side with v0.1, never replacing it silently', 'notée à côté de la v0.1, sans la remplacer en silence') }}</span></li>
-</ol></div><footer class="sl-src label">{{ L('Source: ', 'Source : ') }}{{ L('GitHub, readingthenarrows/Narrows', 'GitHub, readingthenarrows/Narrows') }}</footer></section>
-<section class="slide" id="limits"><h2 class="sl-title"><span class="sl-n">07</span> {{ L('What the data cannot see', 'Ce que les données ne voient pas') }}</h2><div class="sl-one"><ul class="lim">
-    <li>{{ L('Traffic is counted from ship transponders (AIS). In Hormuz many ships cross with transponders off: the figure is a floor.', 'Le trafic est compté à partir des transpondeurs des navires (AIS). À Ormuz, beaucoup de navires passent transpondeur éteint : le chiffre est un plancher.') }}</li>
-    <li>{{ L('PortWatch publishes a few days late, so nothing on Narrows is real time.', 'PortWatch publie avec quelques jours de retard : rien sur Narrows n’est en temps réel.') }}</li>
-    <li>{{ L('The normal rests on two reference years, and on 2019 alone for November and December.', 'La normale repose sur deux années de référence, et sur 2019 seule pour novembre et décembre.') }}</li>
-    <li>{{ L('Drewry publishes weekly values only; weeks without a release are interpolated and shown in italics.', 'Drewry ne publie que des valeurs hebdomadaires ; les semaines sans publication sont interpolées et affichées en italique.') }}</li>
-    <li>{{ L('A correlation shows a link, not a cause.', 'Une corrélation montre un lien, pas une cause.') }}</li>
-  </ul></div><footer class="sl-src label">{{ L('Source: ', 'Source : ') }}IMF PortWatch · Drewry · Narrows</footer></section>
-</div>
+
+<section class="mstep" id="alerts">
+  <article>{{ tag('02', L('Alerts', 'Alertes')) }}
+    <h2>{{ L('When is a gap unusual?', 'Quand un écart devient-il inhabituel ?') }}</h2>
+    <p>{{ M.alert_intro }}</p>
+    <p>{{ L('Passages are not equally steady. For each one, Narrows estimates its usual variation, written σ, then measures the gap against it.', 'Les passages n’ont pas tous la même régularité. Pour chacun, Narrows estime sa variation habituelle, notée σ, puis compare l’écart à ce repère.') }}</p>
+    <details><summary><span>{{ L('How σ and the thresholds work', 'Calcul de σ et seuils') }}</span></summary>
+      <p>{{ L('The usual variation is estimated from the gaps to a local mean. For every reference week, Narrows measures the percentage gap to a nine-week centred mean of the same year (at least five observations). σ is the standard deviation of those gaps.', 'La variation habituelle est estimée à partir des écarts à une moyenne locale. Pour chaque semaine de référence, Narrows mesure l’écart en pourcentage à une moyenne centrée sur neuf semaines de la même année (au moins cinq observations). σ est l’écart-type de ces écarts.') }}</p>
+      <p>{{ L('Up to 2σ the gap is usual. Beyond 2σ it is marked, beyond 3σ it is strong, in both directions.', 'Jusqu’à 2 σ, l’écart est courant. Au-delà de 2 σ, il est marqué ; au-delà de 3 σ, il est fort, dans les deux sens.') }}</p></details>
+  </article>
+  <figure class="nogl">
+    <h3>{{ L('The six passages, week ' ~ w.num, 'Les six passages en semaine ' ~ w.num) }}</h3>
+    <div class="sig">
+      <div class="sr sh"><span>{{ L('Passage', 'Passage') }}</span><span class="scale"><em>−100</em><em>−50</em><em>0</em><em>+50</em><em>+100 %</em></span><span>{{ L('Gap', 'Écart') }}</span><span>{{ L('Level', 'Niveau') }}</span></div>
+      {% for s in M.signals %}{% set g = [[s.gap, -100]|max, 100]|min %}<div class="sr" tabindex="0" data-tip="{{ s.name }}|{{ L('Gap', 'Écart') }}{{ L(': ', ' : ') }}{{ s.gap_txt }}|{{ L('Usual range', 'Variation habituelle') }}{{ L(': ', ' : ') }}± {{ s.range }}|{{ s.level }}"><span>{{ s.name }}</span><span class="track"><u style="left:{{ 50 - [2 * s.s, 100]|min / 2 }}%;width:{{ [2 * s.s, 100]|min }}%"></u><i class="{{ s.state }}" style="left:{{ 50 + [g, 0]|min / 2 }}%;width:{{ g|abs / 2 }}%"></i></span><b class="{{ s.state }}">{{ s.icon }} {{ s.gap_txt }}</b><small>{{ s.level }}</small></div>{% endfor %}
+    </div>
+    <p class="mkeys"><span class="kband">{{ L('Usual range (±2σ): a bar that leaves it is an alert', 'Variation habituelle (±2σ) : la barre qui en sort est une alerte') }}</span></p>
+    <p class="take">{{ M.alert_note }}</p>
+    {{ src([('data/clean/alerts_latest.json', L('Alert detail', 'Détail des alertes'))]) }}
+  </figure>
+</section>
+
+<section class="mstep" id="routes">
+  <article>{{ tag('03', 'Routes') }}
+    <h2>{{ L('How much traffic goes round the Cape?', 'Quelle part du trafic passe par le Cap ?') }}</h2>
+    <p>{{ L('From Asia, ships pass Malacca, then either go through the Red Sea and Suez or round the Cape of Good Hope. Hormuz is the gate to the Gulf. The Cape share compares the first two routes only. It is an approximation of the detour: the count filters neither origin nor destination.', 'Depuis l’Asie, les navires franchissent le détroit de Malacca, puis prennent la mer Rouge et Suez ou contournent l’Afrique par le cap de Bonne-Espérance. Ormuz ouvre l’accès au Golfe. La part du Cap compare seulement les deux premiers itinéraires. C’est une approximation du détournement : le comptage ne filtre ni l’origine ni la destination.') }}</p>
+    <details><summary><span>{{ L('Why leave out Bab el-Mandeb?', 'Pourquoi exclure Bab el-Mandeb ?') }}</span></summary><p>{{ L('A ship in the Red Sea can cross Bab el-Mandeb and then Suez. Only one counting point is kept for that route.', 'Un navire en mer Rouge peut franchir Bab el-Mandeb puis Suez. Le calcul retient un seul point de comptage pour cet itinéraire.') }}</p></details>
+  </article>
+  <figure class="nogl">
+    <h3>{{ L('Transits over seven days', 'Passages cumulés sur sept jours') }}</h3>
+    <dl class="quote"><div><dt>{{ L('Cape', 'Cap') }}</dt><dd>{{ R.cape }}</dd></div><div><dt>Suez</dt><dd>{{ R.suez }}</dd></div><div><dt>Total</dt><dd>{{ R.total }}</dd></div></dl>
+    <p class="mkeys"><span class="mk1">{{ L('Cape', 'Cap') }}</span><span class="mk3">Suez</span></p>
+    <div class="daily">{% for d in R.days %}<div tabindex="0" data-tip="{{ d.d }}|{{ L('Cape', 'Cap') }}{{ L(': ', ' : ') }}{{ d.cape }}|Suez{{ L(': ', ' : ') }}{{ d.suez }}"><span><b>{{ d.cape }}</b><i style="height:{{ d.hc }}%"></i></span><span><b>{{ d.suez }}</b><i class="s" style="height:{{ d.hs }}%"></i></span><small>{{ d.d }}</small></div>{% endfor %}</div>
+    <div class="share" role="img" aria-label="{{ L('Cape ' ~ R.share ~ ', Suez ' ~ R.rest, 'Cap ' ~ R.share ~ ', Suez ' ~ R.rest) }}"><i style="width:{{ R.share_w }}%"></i></div>
+    <div class="shl"><span>{{ L('Cape', 'Cap') }} {{ R.share }}</span><span>Suez {{ R.rest }}</span></div>
+    <p class="take">{{ L('Out of 100 transits counted at these two points, about ' ~ R.of100 ~ ' were at the Cape. The counts include all ship types and do not follow individual detours.', 'Sur 100 passages comptés à ces deux endroits, environ ' ~ R.of100 ~ ' ont eu lieu au Cap. Ces comptages incluent tous les types de navires et ne suivent pas les détours individuels.') }}</p>
+    {{ src([('data/clean/portwatch_straits.csv', 'PortWatch'), ('scripts/traffic_backtest.py', L('Formula', 'Formule'))]) }}
+  </figure>
+</section>
+
+<section class="mstep" id="model">
+  <article>{{ tag('04', L('Models', 'Modèles')) }}
+    <h2>{{ L('Which data forecast freight?', 'Quelles données servent à prévoir le fret ?') }}</h2>
+    <p>{{ L('The freight model uses six inputs. Only one measures ship traffic directly: the Cape. An alert at Suez helps you read the map, but it does not by itself trigger a forecast of a rise.', 'Le modèle du fret utilise six indicateurs. Un seul mesure directement le trafic maritime : celui du Cap. Une alerte à Suez aide à lire la carte, mais elle ne déclenche pas à elle seule une prévision de hausse.') }}</p>
+    <details><summary><span>{{ L('How are the models combined?', 'Comment les modèles se combinent-ils ?') }}</span></summary><p>{{ L('An ordinal logistic regression, gradient boosting and a random forest each give three probabilities. For each outcome Narrows takes the average of the three, with equal weights.', 'Une régression logistique ordinale, un modèle de boosting (arbres construits l’un après l’autre) et une forêt aléatoire donnent chacun trois probabilités. Pour chaque issue, Narrows prend la moyenne des trois, à poids égaux.') }}</p></details>
+    <details><summary><span>{{ L('How is traffic forecast?', 'Comment prévoir le trafic ?') }}</span></summary><p>{{ L('A single ordinal logistic regression uses the changes over one and four weeks, the gap to normal and to the recent mean, and how other passages moved. It is fitted separately for each series and horizon.', 'Une seule régression logistique ordinale utilise les variations à 1 et 4 semaines, l’écart à la normale et à la moyenne récente, et l’évolution d’autres passages. Elle est ajustée séparément pour chaque série et chaque horizon.') }}</p></details>
+  </article>
+  <figure class="nogl">
+    <h3>{{ L('How the freight forecast is built', 'Comment se construit la prévision de fret') }}</h3>
+    <div class="pipe">
+      <ul class="in">{% for x in [L('Freight · 1 wk','Fret · 1 sem.'), L('Freight · 4 wk','Fret · 4 sem.'), L('EC / WCI gap','Écart EC / WCI'), L('EC · 4 wk','Contrat EC · 4 sem.'), L('Cape traffic','Trafic du Cap'), L('Brent · 4 wk','Brent · 4 sem.')] %}<li><span>{{ x }}</span></li>{% endfor %}</ul>
+      <span aria-hidden="true">↓</span>
+      <ul class="md">{% for x in [L('Logistic','Logistique'), 'Boosting', L('Random forest','Forêt aléatoire')] %}<li>{{ x }}<b>1/3</b></li>{% endfor %}</ul>
+      <span aria-hidden="true">↓</span>
+      <p>{{ L('Average of the three probabilities, outcome by outcome', 'Moyenne des trois probabilités, issue par issue') }}</p>
+    </div>
+    {% set c = M.cape_in %}
+    <div class="example"><h4>{{ L('Example: the Cape input on ' ~ c.made, 'Exemple : l’entrée « Cap » du ' ~ c.made) }}</h4>
+      <p class="mcap">{{ L('Ships per day, up to ' ~ c.cut, 'Navires par jour jusqu’au ' ~ c.cut) }}</p>
+      <div class="bars">{{ bar(L('28 days', '28 jours'), c.w28, c.m28) }}{{ bar(L('364 days', '364 jours'), c.w364, c.m364) }}</div>
+      <p class="take">{{ c.note }}</p></div>
+    <details><summary><span>{{ L('The six inputs in detail', 'Les six indicateurs en détail') }}</span></summary>
+      <dl class="defs">
+        <dt>{{ L('Spot freight · Drewry WCI', 'Fret au comptant · Drewry WCI') }}</dt><dd>{{ L('Change in the price of a 40-foot container on the route studied, over one and four weeks.', 'Variation du prix d’un conteneur de 40 pieds sur la liaison étudiée, sur 1 et 4 semaines.') }}</dd>
+        <dt>{{ L('Futures · EC contract, via Sina', 'Contrats à terme · contrat EC, via Sina') }}</dt><dd>{{ L('Its change over four weeks, and its gap to WCI Shanghai–Rotterdam compared with the 26-week median.', 'Sa variation sur quatre semaines, et son écart au WCI Shanghai–Rotterdam comparé à la médiane sur 26 semaines.') }}</dd>
+        <dt>{{ L('Cape traffic · IMF PortWatch', 'Trafic du Cap · IMF PortWatch') }}</dt><dd>{{ L('Mean transits over 28 days against 364 days, stopped ten days before the Thursday of the run to respect publication delay.', 'Passages moyens sur 28 jours face à 364 jours, arrêtés dix jours avant le jeudi du calcul pour respecter le délai de publication.') }}</dd>
+        <dt>{{ L('Oil · Yahoo Finance', 'Pétrole · Yahoo Finance') }}</dt><dd>{{ L('Change in Brent over four weeks.', 'Variation du Brent sur quatre semaines.') }}</dd>
+      </dl></details>
+    <p class="mcap">{{ L('News, carrier shares and prediction markets give context. They are not among the six inputs of this version.', 'Les actualités, les cours des armateurs et les marchés de prédiction donnent du contexte. Ils ne font pas partie des six indicateurs de cette version.') }}</p>
+    {{ src([('narrows/model/features.py', L('Input code', 'Calcul des indicateurs')), ('scripts/champion_report.py', L('Inputs used', 'Indicateurs retenus')), ('scripts/forecast_week.py', L('Freight models', 'Modèles du fret'))]) }}
+  </figure>
+</section>
+
+<section class="mstep" id="versions">
+  <article>{{ tag('05', L('Forecasts', 'Prévisions')) }}
+    <h2>{{ L('What does “stable” mean?', 'Que signifie « stable » ?') }}</h2>
+    <p>{{ L('Every Thursday Narrows estimates the chances of a fall, stability and a rise for two freight prices, three ship counts and the Cape share. At one and four weeks, that makes twelve forecasts.', 'Chaque jeudi, Narrows estime les probabilités de baisse, de stabilité et de hausse pour deux prix du fret, trois comptages de navires et la part du Cap. À 1 et 4 semaines, cela fait douze prévisions.') }}</p>
+    <p>{{ L('“Stable” is a move inside a band fixed in advance, specific to each series and horizon. Select a row to see it.', '« Stable » désigne un mouvement dans une bande fixée à l’avance, propre à chaque série et à chaque horizon. Sélectionnez une ligne pour la voir.') }}</p>
+    <details><summary><span>{{ L('How are the bands set?', 'Comment les seuils sont-ils fixés ?') }}</span></summary>
+      <p>{{ L('The band is the 33rd percentile of past absolute moves, rounded to half a point: about one move in three falls inside it over the calibration period.', 'Le seuil est le 33ᵉ percentile des variations passées en valeur absolue, arrondi au demi-point : environ un mouvement sur trois tombe dedans sur la période de calibrage.') }}</p>
+      <p>{{ L('Freight thresholds use Drewry data from 2019 to 2026 without July 2020 to June 2022, so they partly cover the period used for the tests on past data. Traffic thresholds use data up to October 2023. The Cape share moves in percentage points.', 'Les seuils du fret utilisent les données Drewry de 2019 à 2026, hors période de juillet 2020 à juin 2022 : ils recouvrent donc en partie la période des tests sur l’historique. Les seuils du trafic utilisent des données jusqu’en octobre 2023. La part du Cap varie en points de pourcentage.') }}</p></details>
+  </article>
+  <figure class="nogl">
+    <div class="fhead"><h3>{{ L('This week’s probabilities', 'Les probabilités de la semaine') }}</h3><div class="seg" id="mhorizon" role="group" aria-label="Horizon"><button type="button" aria-pressed="true">{{ L('1 week', '1 semaine') }}</button><button type="button" aria-pressed="false">{{ L('4 weeks', '4 semaines') }}</button></div></div>
+    {% for hz in M.horizons %}<div class="probs" data-h="{{ loop.index0 }}"{% if not loop.first %} hidden{% endif %}>
+      <div class="pr ph" aria-hidden="true"><span>{{ L('Series', 'Série') }}</span><span>▼ {{ L('Down', 'Baisse') }}</span><span>= Stable</span><span>▲ {{ L('Up', 'Hausse') }}</span><span>{{ L('Split', 'Répartition') }}</span></div>
+      {% for r in hz.rows %}<button type="button" class="pr {{ r.kind }}" aria-pressed="false" data-name="{{ r.name }}" data-from="{{ r.from }}" data-to="{{ r.to }}" data-band="{{ r.band }}" data-st="{{ r.st }} · {{ r.left }}" data-text="{{ r.text }}"><span>{{ r.name }}</span>{% for i in range(3) %}<span class="c{{ i }}{% if r.best == i %} best{% endif %}">{{ r.p[i] }}</span>{% endfor %}<span class="stack b{{ r.best }}" aria-hidden="true">{% for i in range(3) %}<i class="s{{ i }}" style="flex:{{ r.w[i] }}"></i>{% endfor %}</span></button>{% endfor %}
+    </div>{% endfor %}
+    <div class="pick" aria-live="polite"><div class="fhead"><h4 id="mp-name"></h4><span id="mp-dates"></span></div><p class="band">{{ L('Stable band', 'Zone stable') }} <b id="mp-band"></b></p><p id="mp-text"></p><p class="mcap" id="mp-st"></p></div>
+    <p class="mcap">{{ L('Run of ' ~ M.made ~ '. Freight from Shanghai. Totals can differ by 0.1 point after rounding.', 'Calcul du ' ~ M.made ~ '. Tarifs de fret au départ de Shanghai. Les totaux peuvent varier de 0,1 point après arrondi.') }} {{ L('Model ' ~ M.st.version ~ '. Select a row for its status.', 'Modèle ' ~ M.st.version ~ '. Sélectionnez une ligne pour voir son statut.') }}</p>
+    <ol class="vers">
+      <li><b>v0.1</b><span>{{ L('frozen', 'figée') }}</span>{{ L('Freight only, tested on past data, frozen on 15 Dec 2026. Its record stays on GitHub', 'Fret seul, testée sur l’historique, figée le 15 déc. 2026. Son bilan reste sur GitHub') }}</li>
+      <li><b>v0.2</b><span>{{ rec.first }}</span>{{ L('Adds the four traffic series', 'Ajoute les quatre séries de trafic') }}</li>
+      <li><b>v0.3</b><span>{{ L('planned for January', 'prévue en janvier') }}</span>{{ L('News as an input for traffic, adopted only if it beats v0.2. After that, the model changes when a version does better', 'Intégration de l’actualité au modèle de trafic, adoptée seulement si elle bat la v0.2. Ensuite, le modèle évolue quand une version fait mieux') }}</li>
+    </ol>
+    {{ src([('data/model/forecasts_week.csv', L('Freight', 'Fret')), ('data/model/traffic_week.csv', L('Traffic', 'Trafic')), ('config/model.json', L('Model settings', 'Réglages du modèle'))]) }}
+  </figure>
+</section>
+
+<section class="mstep" id="scores">
+  <article>{{ tag('06', L('Results on past data', 'Résultats sur l’historique')) }}
+    <h2>{{ L('Does the model beat past frequencies?', 'Le modèle fait-il mieux que les fréquences passées ?') }}</h2>
+    <div class="kpis"><div><b>+{{ T.gain }}</b><span>{{ L('RPS gain over the baseline (the lower the score, the better the forecast)', 'de gain de RPS face à la prévision de base (plus le score est faible, meilleure est la prévision)') }}</span></div><div><b>{{ T.hit }}</b><span>{{ L('correct direction (' ~ T.hits ~ ' of ' ~ T.n ~ ' cases)', 'de directions correctes (' ~ T.hits ~ ' cas sur ' ~ T.n ~ ')') }}</span></div></div>
+    <p>{{ L('Over ' ~ T.n ~ ' freight test cases (Rotterdam and Genoa, one and four weeks), the average score goes from ' ~ T.ref ~ ' for the baseline to ' ~ T.rps ~ ' for Narrows. It takes all three probabilities into account. Lower is better. The RPS gain is not a count of fewer wrong directions.', 'Sur ' ~ T.n ~ ' cas testés de fret (Rotterdam et Gênes, à 1 et 4 semaines), le score moyen passe de ' ~ T.ref ~ ' pour la prévision de base à ' ~ T.rps ~ ' pour Narrows. Il tient compte des trois probabilités. Plus il est bas, mieux c’est. Le gain de RPS n’est pas un nombre d’erreurs de direction en moins.') }}</p>
+    <p>{{ L('Keeping only the most likely outcome, it happened ' ~ T.hits ~ ' times out of ' ~ T.n ~ '.', 'Si l’on retient seulement l’issue la plus probable, elle s’est réalisée ' ~ T.hits ~ ' fois sur ' ~ T.n ~ '.') }}</p>
+    <details><summary><span>{{ L('What is the baseline?', 'Qu’est-ce que la prévision de base ?') }}</span></summary>
+      <p>{{ L('It repeats how often the series fell, held or rose in the data known on each date. So it gives a chance to a rise as much as to a fall.', 'Elle répète la fréquence des baisses, stabilités et hausses observées dans les données connues à chaque date. Elle peut donc donner une probabilité à une hausse comme à une baisse.') }}</p>
+      <p>{{ L('Another rule extends the recent freight trend. On the same forecasts its average score is ' ~ T.trend ~ '.', 'Une autre règle prolonge la tendance récente du fret. Son score moyen sur les mêmes prévisions est de ' ~ T.trend ~ '.') }}</p></details>
+    <details><summary><span>{{ L('How is the RPS computed?', 'Comment se calcule le score RPS ?') }}</span></summary>
+      <p>{{ L('The Ranked Probability Score compares the chance of a fall with what happened, then the chance of a fall or stability. What happened counts 1 if true, 0 if not. The score is the mean of the two squared errors; 0 is perfect. Gain = 1 − model RPS ÷ baseline RPS.', 'Le Ranked Probability Score compare la probabilité de baisse au résultat, puis la probabilité de baisse ou de stabilité. Le résultat vaut 1 s’il a eu lieu, 0 sinon. Le score est la moyenne des deux erreurs au carré ; 0 est parfait. Gain = 1 − RPS du modèle ÷ RPS de la base.') }}</p></details>
+  </article>
+  <figure class="nogl">
+    <div class="fhead"><h3 id="mm-title">{{ L('Gain over the baseline', 'Gain sur la prévision de base') }}</h3><div class="seg" id="mmetric" role="group" aria-label="{{ L('Measure', 'Mesure') }}"><button type="button" aria-pressed="true">{{ L('RPS gain', 'Gain RPS') }}</button><button type="button" aria-pressed="false">{{ L('Right direction', 'Bonne direction') }}</button></div></div>
+    <p class="mkeys"><span class="d1">{{ L('1 week', '1 semaine') }}</span><span class="d4">{{ L('4 weeks', '4 semaines') }}</span></p>
+    {% for metric in ['gain', 'hit'] %}{% set ticks = M.ticks[metric] %}<div class="dumb" data-m="{{ loop.index0 }}"{% if not loop.first %} hidden{% endif %} data-title="{{ L('Gain over the baseline', 'Gain sur la prévision de base') if loop.first else L('Right direction', 'Bonne direction') }}">
+      <div class="du dh" aria-hidden="true"><span></span><span class="axis2">{% for t in ticks %}<em style="left:{{ t.x }}%">{{ t.lab }}</em>{% endfor %}</span><span>{{ L('1 wk', '1 sem.') }}</span><span>{{ L('4 wk', '4 sem.') }}</span></div>
+      {% for s in M.scores %}{% set a = s.h[0] %}{% set b = s.h[-1] %}{% set xa = a.x if metric == 'gain' else a.hw %}{% set xb = b.x if metric == 'gain' else b.hw %}<div class="du" tabindex="0" data-tip="{{ s.name }}|{{ L('1 week', '1 semaine') }}{{ L(': ', ' : ') }}{{ a[metric] }} ({{ a.n }} {{ L('cases', 'cas') }})|{{ L('4 weeks', '4 semaines') }}{{ L(': ', ' : ') }}{{ b[metric] }} ({{ b.n }} {{ L('cases', 'cas') }})"><span>{{ s.name }}</span><span class="rail">{% for t in ticks %}<u style="left:{{ t.x }}%"></u>{% endfor %}<s style="left:{{ [xa, xb]|min }}%;width:{{ (xa - xb)|abs }}%"></s><i class="h4" style="left:{{ xb }}%"></i><i class="h1" style="left:{{ xa }}%"></i></span><em>{{ a[metric] }}</em><em class="soft">{{ b[metric] }}</em></div>{% endfor %}
+    </div>{% endfor %}
+    <details><summary><span>{{ L('All twelve scores', 'Les douze scores') }}</span></summary>
+      <div class="scroll"><table class="full"><thead><tr><th>{{ L('Series', 'Série') }}</th><th>{{ L('Cases', 'Cas') }}</th><th>RPS</th><th>{{ L('Base', 'Base') }}</th></tr></thead><tbody>
+        {% for s in M.scores %}{% for v in s.h %}<tr><th scope="row">{{ s.name }} · {{ v.h }} {{ L('wk', 'sem.') }}</th><td>{{ v.n }}</td><td>{{ v.rps }}</td><td>{{ v.ref }}</td></tr>{% endfor %}{% endfor %}
+      </tbody></table></div></details>
+    <p class="mcap">{{ L('Tested on past data, model ' ~ rec.version ~ '. Starting weeks, freight: ' ~ M.spans[1].from ~ ' – ' ~ M.spans[1].to ~ ' (1 wk), ' ~ M.spans[4].from ~ ' – ' ~ M.spans[4].to ~ ' (4 wk). Traffic: ' ~ M.t_spans[1].from ~ ' – ' ~ M.t_spans[1].to ~ ' (1 wk), ' ~ M.t_spans[4].from ~ ' – ' ~ M.t_spans[4].to ~ ' (4 wk).', 'Testé sur l’historique, modèle ' ~ rec.version ~ '. Semaines de départ, fret : ' ~ M.spans[1].from ~ ' – ' ~ M.spans[1].to ~ ' (1 sem.), ' ~ M.spans[4].from ~ ' – ' ~ M.spans[4].to ~ ' (4 sem.). Trafic : ' ~ M.t_spans[1].from ~ ' – ' ~ M.t_spans[1].to ~ ' (1 sem.), ' ~ M.t_spans[4].from ~ ' – ' ~ M.t_spans[4].to ~ ' (4 sem.).') }}</p>
+    {{ src([('data/model/champion_record.csv', L('Freight record', 'Historique du fret')), ('data/model/traffic_backtest_forecasts.csv', L('Traffic record', 'Historique du trafic')), ('narrows/model/engines.py', L('RPS code', 'Calcul du RPS'))]) }}
+  </figure>
+</section>
+
+<section class="mstep" id="limits">
+  <article>{{ tag('07', L('Limits', 'Limites')) }}
+    <h2>{{ L('How far can you trust these results?', 'Quelle confiance accorder à ces résultats ?') }}</h2>
+    <p>{{ L('The test moves week by week: at each date the models learn only from outcomes already known.', 'Le test avance semaine après semaine : à chaque date, les modèles apprennent seulement à partir des résultats déjà connus.') }}</p>
+    <p>{{ L('But these tests also helped choose the method. The settings carry the date of 10 November 2026 (config/model.json), yet the tests use starting weeks up to ' ~ M.spans[1].to ~ ' at one week and ' ~ M.spans[4].to ~ ' at four weeks, so part of the weeks tested comes after that date. The public repository only goes back to 4 December 2026, so this date cannot be checked in its history.', 'Mais ces tests ont aussi aidé à choisir la méthode. Les réglages portent la date du 10 novembre 2026 (config/model.json), alors que les tests utilisent des semaines de départ jusqu’au ' ~ M.spans[1].to ~ ' à une semaine et jusqu’au ' ~ M.spans[4].to ~ ' à quatre semaines : une partie des semaines testées est donc postérieure à cette date. Le dépôt public ne remonte qu’au 4 décembre 2026 : cette date ne peut pas être vérifiée dans son historique.') }}</p>
+    <p>{{ L('We have not yet measured how much traffic alone adds to the freight forecast.', 'L’apport du trafic seul à la prévision du fret n’est pas encore mesuré.') }}</p>
+    <p>{{ L('The ' ~ T.n ~ ' tested cases are not ' ~ T.n ~ ' independent weeks: each week counts for two routes and two horizons, and four-week windows overlap.', 'Les ' ~ T.n ~ ' cas testés ne sont pas ' ~ T.n ~ ' semaines indépendantes : chaque semaine compte pour deux routes et deux horizons, et les fenêtres à quatre semaines se chevauchent.') }}</p>
+  </article>
+  <figure class="nogl">
+    <div class="fhead"><h3>{{ L('Traffic: gain over the baseline in ' ~ M.year, 'Trafic : gain sur la base en ' ~ M.year) }}</h3><div class="seg" id="mwhen" role="group" aria-label="Horizon"><button type="button" aria-pressed="false">{{ L('1 week', '1 semaine') }}</button><button type="button" aria-pressed="true">{{ L('4 weeks', '4 semaines') }}</button></div></div>
+    {% for l in M.losses %}<div class="loss" data-h="{{ loop.index0 }}"{% if loop.first %} hidden{% endif %}>
+      <div class="lr lh" aria-hidden="true"><span></span><span><em>{{ L('worse', 'moins bon') }}</em><em>0</em><em>{{ L('better', 'meilleur') }}</em></span></div>
+      {% for r in l.rows %}<div class="lr" tabindex="0" data-tip="{{ r.name }}|{{ r.txt }}"><span>{{ r.name }}</span><span class="axis"><i class="{{ 'neg' if r.g < 0 else 'pos' }}" style="width:{{ r.w }}%"></i><em class="{{ 'neg' if r.g < 0 else 'pos' }}" style="{{ 'right' if r.g < 0 else 'left' }}:calc({{ 50 + r.w }}% + 6px)">{{ r.txt }}</em></span></div>{% endfor %}
+      <p class="take">{{ l.note }}</p>
+    </div>{% endfor %}
+    {% if M.worst %}<details><summary><span>{{ L('Results change with the period', 'Les résultats changent selon la période') }}</span></summary><p>{{ L('Freight, weakest half-year: ' ~ M.worst.lab ~ ', RPS ' ~ M.worst.rps ~ ' against ' ~ M.worst.ref ~ ' for the baseline. Strongest: ' ~ M.best.lab ~ ', ' ~ M.best.rps ~ ' against ' ~ M.best.ref ~ '.', 'Fret, semestre le plus faible : ' ~ M.worst.lab ~ ', RPS de ' ~ M.worst.rps ~ ' contre ' ~ M.worst.ref ~ ' pour la base. Le plus fort : ' ~ M.best.lab ~ ', ' ~ M.best.rps ~ ' contre ' ~ M.best.ref ~ '.') }}</p></details>{% endif %}
+    <details><summary><span>{{ L('Freight bands cover part of the test', 'Le calibrage du fret couvre une partie du test') }}</span></summary><p>{{ L('The stability bands use data up to 2026, and the past test applies them to earlier weeks.', 'Les seuils de stabilité utilisent des données allant jusqu’en 2026, et le test sur l’historique les applique à des semaines antérieures.') }}</p></details>
+    <details><summary><span>{{ L('What the data cannot see', 'Les limites des données') }}</span></summary><ul>
+      <li>{{ L('A sudden shock, attack or peace deal, before it happens.', 'Un événement soudain, comme une attaque ou un accord de paix, avant qu’il ne survienne.') }}</li>
+      <li>{{ L('Ships with transponders off, common in Hormuz: the count is a floor.', 'Les navires dont le transpondeur est éteint, fréquents à Ormuz : le compte est un plancher.') }}</li>
+      <li>{{ L('Traffic is read as PortWatch publishes it, a few days after the week.', 'Le trafic se lit au rythme de PortWatch, quelques jours après la semaine.') }}</li>
+      <li>{{ L('The normal week rests on two reference years, only one in November and December.', 'La semaine normale repose sur deux années, une seule en novembre et décembre.') }}</li>
+      <li>{{ L('Drewry publishes once a week: missing weeks are interpolated, in italics.', 'Drewry publie une fois par semaine : les semaines manquantes sont interpolées, en italique.') }}</li>
+      <li>{{ L('A link between traffic and price does not prove cause and effect.', 'Un lien entre trafic et prix ne démontre pas une cause.') }}</li>
+    </ul></details>
+    {{ src([('data/model/final_summary.csv', L('Model comparison', 'Comparaison des modèles')), ('data/model/traffic_backtest_summary.csv', L('Traffic scores by year', 'Trafic, scores par année')), ('DATA_LICENSE.md', L('Data terms', 'Conditions des données'))]) }}
+  </figure>
+</section>
+<p class="mend">{{ L('Every figure on this page is recomputed from the public repository. Drewry price series are not in it.', 'Chaque chiffre de cette page est recalculé à partir du dépôt public. Les séries de prix Drewry n’y figurent pas.') }} <a href="https://github.com/readingthenarrows/Narrows">{{ L('Open the Narrows repository', 'Ouvrir le dépôt Narrows') }} ↗</a></p>
+<script type="application/json" id="mdata" data-lang="{{ lang }}">{{ {'straits': M.straits} | tojson }}</script>
 {% endblock %}
+{% block scripts %}<script src="/assets/method.js?v={{ v }}" defer></script>{% endblock %}
