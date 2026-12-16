@@ -9,7 +9,7 @@
     <section class="sec"><h2>{{ L('Definition', 'Définition') }}</h2><p class="prose">{{ g.definition }}</p></section>
     <section class="sec"><h2>{{ L('Why it matters for a buyer', 'Pourquoi c’est important pour un acheteur') }}</h2><p class="prose">{{ g.why }}</p>
       {% if g.example %}<div class="example"><span class="label">{{ L('Example', 'Exemple') }}</span><p>{{ g.example }}</p></div>{% endif %}</section>
-    <section class="sec"><h2>{{ L('Where you see it on Narrows', 'Où on la voit sur Narrows') }}</h2>
+    <section class="sec"><h2>{{ L('Where you see it on Narrows', 'Où le voir sur Narrows') }}</h2>
       <div class="goods">{% for k in g.seen %}<a class="tag" href="{{ up }}{{ seen_lbl[k][1] }}">{{ seen_lbl[k][0] }} →</a>{% endfor %}</div></section>
   </div>
   <aside>

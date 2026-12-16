@@ -314,37 +314,39 @@ def monthly_bars(lang: str, data_dir: Path) -> str:
         vals.append((m, 100 * (1 - rps / ref)))
     if not vals:
         return ""
-    W, H, l, r_, t, b = 760, 280, 44, 6, 14, 30
-    good = sum(1 for _, v in vals if v > 0)
-    hi, lo = 100, min(-50, 50 * (min(v for _, v in vals) // 50))
-    Y = lambda v: t + (H - t - b) * (hi - v) / (hi - lo)
-    bw = (W - l - r_) / len(vals)
-    g = [f'<svg viewBox="0 0 {W} {H}" class="lchart bars" role="group" aria-label="{_L(lang, "Monthly gain of Narrows over the baseline", "Gain mensuel de Narrows face à la prévision de base")}">']
-    v = lo
-    while v <= hi:
-        g.append(f'<line class="{"b0" if v == 0 else "bg"}" x1="{l}" x2="{W - r_}" y1="{Y(v):.1f}" y2="{Y(v):.1f}"/>'
-                 f'<text x="{l - 8}" y="{Y(v) + 4:.1f}" text-anchor="end">{_pct(lang, v, 0, True)}</text>')
-        v += 50
-    short = {"en": "Jan Apr Jul Oct".split(), "fr": "janv. avr. juil. oct.".split()}[lang]
-    w = bw * 0.68
-    for i, (m, v) in enumerate(vals):
-        x = l + i * bw + (bw - w) / 2
-        y0, y1, rad = Y(0), Y(v), min(3, w / 2, abs(Y(v) - Y(0)))
-        k = -1 if v > 0 else 1
-        d = (f"M{x:.1f},{y0:.1f}V{y1 - k * rad:.1f}Q{x:.1f},{y1:.1f} {x + rad:.1f},{y1:.1f}H{x + w - rad:.1f}"
-             f"Q{x + w:.1f},{y1:.1f} {x + w:.1f},{y1 - k * rad:.1f}V{y0:.1f}Z")
-        title, lines = _month_note(lang, m, by[m], by[months[i - 1]] if i else None)
-        gain = _pct(lang, v, 0, True)
-        g.append(f'<g class="mb {"good" if v > 0 else "bad"}" tabindex="0" data-t="{title}" data-g="{gain}" data-n="{html.escape("|".join(lines))}">'
-                 f'<rect class="hit" x="{l + i * bw:.1f}" y="{t}" width="{bw:.1f}" height="{H - t - b}"/><path d="{d}"/>'
-                 f'<title>{title} : {gain}. {" ".join(lines)}</title></g>')
-        mm = int(m[5:])
-        if mm in (1, 4, 7, 10):
-            g.append(f'<text x="{x + w / 2:.1f}" y="{H - 12}" text-anchor="middle">{short[(mm - 1) // 3]}{" " + m[2:4] if mm == 1 else ""}</text>')
-    g.append("</svg>")
+    g = []
+    for cls, W, H, l in (("wide", 760, 280, 44), ("slim", 340, 250, 46)):
+        r_, t, b = 6, 14, 30
+        good = sum(1 for _, v in vals if v > 0)
+        hi, lo = 100, min(-50, 50 * (min(v for _, v in vals) // 50))
+        Y = lambda v: t + (H - t - b) * (hi - v) / (hi - lo)
+        bw = (W - l - r_) / len(vals)
+        g.append(f'<svg viewBox="0 0 {W} {H}" class="lchart bars {cls}" role="group" aria-label="{_L(lang, "Monthly gain of Narrows over the baseline", "Gain mensuel de Narrows face à la prévision de base")}">')
+        v = lo
+        while v <= hi:
+            g.append(f'<line class="{"b0" if v == 0 else "bg"}" x1="{l}" x2="{W - r_}" y1="{Y(v):.1f}" y2="{Y(v):.1f}"/>'
+                     f'<text x="{l - 8}" y="{Y(v) + 4:.1f}" text-anchor="end">{_pct(lang, v, 0, True)}</text>')
+            v += 50
+        short = {"en": "Jan Apr Jul Oct".split(), "fr": "janv. avr. juil. oct.".split()}[lang]
+        w = bw * 0.68
+        for i, (m, v) in enumerate(vals):
+            x = l + i * bw + (bw - w) / 2
+            y0, y1, rad = Y(0), Y(v), min(3, w / 2, abs(Y(v) - Y(0)))
+            k = -1 if v > 0 else 1
+            d = (f"M{x:.1f},{y0:.1f}V{y1 - k * rad:.1f}Q{x:.1f},{y1:.1f} {x + rad:.1f},{y1:.1f}H{x + w - rad:.1f}"
+                 f"Q{x + w:.1f},{y1:.1f} {x + w:.1f},{y1 - k * rad:.1f}V{y0:.1f}Z")
+            title, lines = _month_note(lang, m, by[m], by[months[i - 1]] if i else None)
+            gain = _pct(lang, v, 0, True)
+            g.append(f'<g class="mb {"good" if v > 0 else "bad"}" tabindex="0" data-t="{title}" data-g="{gain}" data-n="{html.escape("|".join(lines))}">'
+                     f'<rect class="hit" x="{l + i * bw:.1f}" y="{t}" width="{bw:.1f}" height="{H - t - b}"/><path d="{d}"/>'
+                     f'<title>{title} : {gain}. {" ".join(lines)}</title></g>')
+            mm = int(m[5:])
+            if mm in ((1, 4, 7, 10) if cls == "wide" else (1, 7)):
+                g.append(f'<text x="{x + w / 2:.1f}" y="{H - 12}" text-anchor="middle">{short[(mm - 1) // 3]}{" " + m[2:4] if mm == 1 else ""}</text>')
+        g.append("</svg>")
     head = _L(lang, f"Narrows did better than the baseline in {good} months out of {len(vals)}",
               f"Narrows a fait mieux que la prévision de base {good} mois sur {len(vals)}")
-    hint = _L(lang, "Point at a month to see why.", "Passez sur un mois pour voir pourquoi.")
+    hint = _L(lang, "Select a month to see why.", "Sélectionnez un mois pour voir pourquoi.")
     return f'<p class="bsum">{head}</p><p class="bhint">{hint}</p><div class="bwrap">' + "".join(g) + '<div class="btip" hidden></div></div>'
 
 

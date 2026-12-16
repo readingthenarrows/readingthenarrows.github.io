@@ -42,15 +42,15 @@
   <article>{{ tag('02', L('Alerts', 'Alertes')) }}
     <h2>{{ L('When is a gap unusual?', 'Quand un écart devient-il inhabituel ?') }}</h2>
     <p>{{ M.alert_intro }}</p>
-    <p>{{ L('Passages are not equally steady. For each one, Narrows estimates its usual variation, written σ, then measures the gap against it.', 'Les passages n’ont pas tous la même régularité. Pour chacun, Narrows estime sa variation habituelle, notée σ, puis compare l’écart à ce repère.') }}</p>
+    <p>{{ L('Chokepoints are not equally steady. For each one, Narrows estimates its usual variation, written σ, then measures the gap against it.', 'Les passages n’ont pas tous la même régularité. Pour chacun, Narrows estime sa variation habituelle, notée σ, puis compare l’écart à ce repère.') }}</p>
     <details><summary><span>{{ L('How σ and the thresholds work', 'Calcul de σ et seuils') }}</span></summary>
       <p>{{ L('The usual variation is estimated from the gaps to a local mean. For every reference week, Narrows measures the percentage gap to a nine-week centred mean of the same year (at least five observations). σ is the standard deviation of those gaps.', 'La variation habituelle est estimée à partir des écarts à une moyenne locale. Pour chaque semaine de référence, Narrows mesure l’écart en pourcentage à une moyenne centrée sur neuf semaines de la même année (au moins cinq observations). σ est l’écart-type de ces écarts.') }}</p>
       <p>{{ L('Up to 2σ the gap is usual. Beyond 2σ it is marked, beyond 3σ it is strong, in both directions.', 'Jusqu’à 2 σ, l’écart est courant. Au-delà de 2 σ, il est marqué ; au-delà de 3 σ, il est fort, dans les deux sens.') }}</p></details>
   </article>
   <figure class="nogl">
-    <h3>{{ L('The six passages, week ' ~ w.num, 'Les six passages en semaine ' ~ w.num) }}</h3>
+    <h3>{{ L('The six chokepoints, week ' ~ w.num, 'Les six passages en semaine ' ~ w.num) }}</h3>
     <div class="sig">
-      <div class="sr sh"><span>{{ L('Passage', 'Passage') }}</span><span class="scale"><em>−100</em><em>−50</em><em>0</em><em>+50</em><em>+100 %</em></span><span>{{ L('Gap', 'Écart') }}</span><span>{{ L('Level', 'Niveau') }}</span></div>
+      <div class="sr sh"><span>{{ L('Chokepoint', 'Passage') }}</span><span class="scale"><em>−100</em><em>−50</em><em>0</em><em>+50</em><em>+100 %</em></span><span>{{ L('Gap', 'Écart') }}</span><span>{{ L('Level', 'Niveau') }}</span></div>
       {% for s in M.signals %}{% set g = [[s.gap, -100]|max, 100]|min %}<div class="sr" tabindex="0" data-tip="{{ s.name }}|{{ L('Gap', 'Écart') }}{{ L(': ', ' : ') }}{{ s.gap_txt }}|{{ L('Usual range', 'Variation habituelle') }}{{ L(': ', ' : ') }}± {{ s.range }}|{{ s.level }}"><span>{{ s.name }}</span><span class="track"><u style="left:{{ 50 - [2 * s.s, 100]|min / 2 }}%;width:{{ [2 * s.s, 100]|min }}%"></u><i class="{{ s.state }}" style="left:{{ 50 + [g, 0]|min / 2 }}%;width:{{ g|abs / 2 }}%"></i></span><b class="{{ s.state }}">{{ s.icon }} {{ s.gap_txt }}</b><small>{{ s.level }}</small></div>{% endfor %}
     </div>
     <p class="mkeys"><span class="kband">{{ L('Usual range (±2σ): a bar that leaves it is an alert', 'Variation habituelle (±2σ) : la barre qui en sort est une alerte') }}</span></p>

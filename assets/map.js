@@ -269,7 +269,7 @@
           <div class="k"><span class="label">${esc(D.txt.k_norm)}</span><span class="big muted" data-roll>${esc(st.normal_txt)}</span><span class="foot">${esc(D.txt.k_norm_def)}</span></div>
           <div class="k"><span class="label">${esc(D.txt.k_gap)}</span><span class="big c ${st.state}" data-roll>${esc(st.gap)}</span><span class="foot">${esc(D.txt.kpi_wk)} ${esc(st.wk)} · ${esc(D.txt.kpi_yr)} ${esc(st.yr)}</span></div>
         </div>
-        <div class="dhist"><div class="dhl"><span class="label">${esc(D.txt.hist)}</span><span class="label"><i class="k1 ${st.state}"></i>${esc(D.txt.hist_leg)}<i class="k2"></i>${esc(D.txt.hist_norm)}</span></div><div class="sparkbox"></div></div>`;
+        <div class="dhist"><div class="dhl"><span class="label">${esc(D.txt.hist)}</span><span class="label"><span class="lk"><i class="k1 ${st.state}"></i>${esc(D.txt.hist_leg)}</span> <span class="lk"><i class="k2"></i>${esc(D.txt.hist_norm)}</span></span></div><div class="sparkbox"></div></div>`;
       const nn = (D.notes || []).find((x) => x.strait === key && !x.own);
       if (nn) panel.insertAdjacentHTML('beforeend', `<a class="dnote" href="${esc((D.up || '') + nn.url)}">${esc(nn.date_txt)} · ${esc(nn.title)} →</a>`);
       panel.hidden = false; fillSpark(h, null, st.state); if (window.nroll) window.nroll(panel);
@@ -300,14 +300,14 @@
       const n = D.notes[i]; if (!panel || !n) return;
       const st = S[n.strait] || {};
       if (D.compact) {
-        panel.innerHTML = `<div class="dhist"><div class="dhl"><span class="label">${esc(n.chart_lbl)}</span><span class="label"><i class="k1"></i>${esc(D.txt.hist_leg)}<i class="k2"></i>${esc(n.chart_norm)}</span></div><div class="sparkbox"></div></div><p class="label" style="margin:0">${esc(D.txt.mark)}</p>`;
+        panel.innerHTML = `<div class="dhist"><div class="dhl"><span class="label">${esc(n.chart_lbl)}</span><span class="label"><span class="lk"><i class="k1"></i>${esc(D.txt.hist_leg)}</span> <span class="lk"><i class="k2"></i>${esc(n.chart_norm)}</span></span></div><div class="sparkbox"></div></div><p class="label" style="margin:0">${esc(D.txt.mark)}</p>`;
         panel.hidden = false; fillSpark(n.hist || st.hist, n.date); return;
       }
       panel.innerHTML = `<div class="dhead"><div class="dt"><span class="label">${esc(n.date_txt)} · ${esc(n.corridor)} · ${esc(n.type)}</span><h3>${esc(n.title)}</h3></div>
         <div class="dtags"><span class="fx ${n.fx_dir}">${esc(n.fx_txt)}</span></div></div>
         <div class="dbody"><div class="nsum"><p>${esc(n.summary)}</p><p class="nfx"><b>${esc(D.txt.traffic_fx)}</b> ${esc(n.traffic_fx)}</p>
           <a class="btn" href="${esc((D.up || '') + n.url)}">${esc(D.txt.read)} →</a></div>
-        <div class="dhist"><div class="dhl"><span class="label">${esc(n.chart_lbl)}</span><span class="label"><i class="k1"></i>${esc(D.txt.hist_leg)}<i class="k2"></i>${esc(n.chart_norm)}</span></div><div class="sparkbox"></div><p class="label" style="margin:0">${esc(D.txt.mark)}</p></div></div>
+        <div class="dhist"><div class="dhl"><span class="label">${esc(n.chart_lbl)}</span><span class="label"><span class="lk"><i class="k1"></i>${esc(D.txt.hist_leg)}</span> <span class="lk"><i class="k2"></i>${esc(n.chart_norm)}</span></span></div><div class="sparkbox"></div><p class="label" style="margin:0">${esc(D.txt.mark)}</p></div></div>
         <p class="label" style="margin:0">${esc(n.sources_line)}</p>`;
       panel.hidden = false; fillSpark(n.hist || st.hist, n.date);
     }

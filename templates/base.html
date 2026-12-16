@@ -1,6 +1,6 @@
 {% set rose %}<path d="M182 100 L115 115 L100 100 L115 85 Z M100 182 L85 115 L100 100 L115 115 Z M18 100 L85 85 L100 100 L85 115 Z" fill="currentColor"/><path d="M100 18 L115 85 L100 100 L85 85 Z" fill="#C62828"/>{% endset %}
 <!doctype html>
-<html lang="{{ lang }}">
+<html lang="{{ lang }}" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -23,8 +23,7 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:locale" content="{{ 'fr_FR' if lang == 'fr' else 'en_GB' }}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#F1ECE3" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0F1A2C" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F1ECE3">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 {% if not public %}<meta name="robots" content="noindex">{% endif %}
 <link rel="canonical" href="{{ site_url }}/{{ lang_path }}{{ '' if file == 'index.html' else file }}">
@@ -36,7 +35,7 @@
 <link rel="preload" href="/assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/narrows.css?v={{ v }}">
 {% block head %}{% endblock %}
-<script>try{var nt=localStorage.getItem("narrows-theme");if(nt)document.documentElement.dataset.theme=nt}catch(e){}</script>
+<script>try{var nt=localStorage.getItem("narrows-theme");if(nt==="dark"){document.documentElement.dataset.theme=nt;document.querySelector('meta[name="theme-color"]').content="#0F1A2C"}}catch(e){}</script>
 </head>
 <body data-page="{{ page }}">
 <a class="skip" href="#main">{{ t.skip }}</a>

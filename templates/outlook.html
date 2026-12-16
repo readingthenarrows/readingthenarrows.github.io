@@ -79,7 +79,7 @@
   </div>
   <p class="p2x bx">{{ L('Each line replays past weeks: at each date the models learn only from outcomes already known. But the freight stability thresholds were set with data up to 2026, partly inside the period tested, and these tests also helped choose the method (first and last weeks tested below). The RPS gain says by how much the model’s RPS is below the baseline’s; it is not a count of fewer errors.', 'Chaque ligne rejoue des semaines passées : à chaque date, les modèles n’apprennent qu’à partir des résultats déjà connus. Mais les seuils de stabilité du fret ont été fixés avec des données allant jusqu’en 2026, en partie dans la période testée, et ces tests ont aussi servi à choisir la méthode (première et dernière semaines testées plus bas). Le gain de RPS dit de combien le RPS du modèle est inférieur à celui de la base ; ce n’est pas un nombre d’erreurs en moins.') }}</p>
   <div class="twrap"><table class="stable">
-    <caption class="sr">{{ L('Past-data scores by series and horizon', 'Scores sur l’historique par série et par horizon') }}</caption>
+    <caption class="vh">{{ L('Past-data scores by series and horizon', 'Scores sur l’historique par série et par horizon') }}</caption>
     <thead><tr><th>{{ L('What is forecast', 'Ce qu’on prévoit') }}</th><th>{{ L('Horizon', 'Horizon') }}</th><th class="r">{{ L('RPS gain', 'Gain de RPS') }}</th><th class="r">{{ L('Correct direction', 'Direction correcte') }}</th><th class="r">{{ L('Cases', 'Cas') }}</th></tr></thead>
     <tbody>{% for r in ol.hist.rows if not r.ctrl %}
       <tr><td>{{ r.name }}</td><td>{{ r.h }} {{ L('wk', 'sem.') }}</td><td class="r mono {{ r.cls }}">{{ r.gain_txt }}</td><td class="r mono">{{ r.hit_txt }}</td><td class="r mono">{{ r.n }}</td></tr>

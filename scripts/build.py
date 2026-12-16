@@ -380,11 +380,11 @@ def buyer_view(d: dict, lang: str, rows: list[dict], today: dt.date) -> dict:
     share = 100 * c["n_total"] / (c["n_total"] + su["n_total"]) if c and su else None
     tr = {r["key"]: r["cape"] - r["suez"] for r in TRANSIT["routes"]}
     if share and share > 55:
-        out.append({"k": "lead", "icon": "⏱", "cls": "ink", "h": L_(lang, "Check the route behind your quote before adding delay", "Vérifiez l’itinéraire du devis avant d’ajouter du délai"),
+        out.append({"k": "lead", "icon": "⏱\ufe0e", "cls": "ink", "h": L_(lang, "Check the route behind your quote before adding delay", "Vérifiez l’itinéraire du devis avant d’ajouter du délai"),
                     "t": L_(lang, f"If the quote still assumes Suez, allow about {tr['rotterdam']} more days at sea to Rotterdam or {tr['genoa']} to Genoa should the ship go round the Cape. If it already goes by the Cape, do not add them again. The Cape carries {fmt_num(share, lang, 0)}% of the passages counted at the Cape and Suez.",
                             f"Si le devis repose encore sur Suez, prévoyez environ {tr['rotterdam']} jours de mer en plus vers Rotterdam, {tr['genoa']} vers Gênes, en cas de détour par le Cap. S’il passe déjà par le Cap, ne les ajoutez pas une seconde fois. Le Cap représente {fmt_num(share, lang, 0)} % des passages comptés au Cap et à Suez.")})
     else:
-        out.append({"k": "lead", "icon": "⏱", "cls": "ink", "h": L_(lang, "Lead times close to normal", "Délais proches de la normale"),
+        out.append({"k": "lead", "icon": "⏱\ufe0e", "cls": "ink", "h": L_(lang, "Lead times close to normal", "Délais proches de la normale"),
                     "t": L_(lang, "Most counted passages go through Suez again.", "La plupart des passages comptés se font de nouveau par Suez.")})
     wk = None
     if r1:
@@ -745,7 +745,8 @@ def glossary_view(lang: str, dpd: dict, d: dict) -> list[dict]:
                 lastp = next((r["week"] for r in reversed(wide) if r.get(lv["chart"]) is not None), None)
                 if lastp and v["chart"]:
                     ld = dt.date.fromisoformat(lastp)
-                    v["chart_note"] = L_(lang, "Curve: weekly points ending on Thursdays (7-day average), last point on ", "Courbe : points hebdomadaires se terminant un jeudi (moyenne sur 7 jours), dernier point le ") + fmt_date(ld, lang, False) + " " + str(ld.year) + "."
+                    avg = lv["chart"] in ("suez", "bab_el_mandeb", "hormuz", "cape", "cape_share", "malacca", "gibraltar")
+                    v["chart_note"] = L_(lang, "Curve: one point per week, on Thursday" + (" (7-day average)" if avg else "") + ", last point on ", "Courbe : un point par semaine, le jeudi" + (" (moyenne sur 7 jours)" if avg else "") + ", dernier point le ") + fmt_date(ld, lang, False) + " " + str(ld.year) + "."
         out.append(v)
     return out
 

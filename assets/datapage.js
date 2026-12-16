@@ -24,7 +24,7 @@
       scL: (s) => `\u25a0 ${s} traffic vs 2019 (%), left`, scR: 'Shanghai–Rotterdam (index, 2019 = 100), right \u25a0', scTip: (s) => `${s} vs 2019` },
     fr: { week: 'Semaine du', value: 'Valeur', corrWord: 'Corrélation', weeksN: 'Semaines utilisées',
       lagLabel: (l) => (l === 0 ? 'Même semaine' : l > 0 ? `Série en avance de ${l} sem.` : `Série en retard de ${-l} sem.`),
-      llTake: (s, t, l, c, c0) => (l > 0 ? `${s} bouge en premier : son lien le plus fort avec ${t} est à ${l} semaine${l > 1 ? 's' : ''} d’avance (corrélation ${c}, contre ${c0} la même semaine).` : l === 0 ? `${s} et ${t} bougent la même semaine (corrélation ${c}) ; pas d’avance.` : `${s} suit ${t} avec ${-l} semaine${l < -1 ? 's' : ''} de retard (corrélation ${c}).`),
+      llTake: (s, t, l, c, c0) => (l > 0 ? `${s.startsWith('Contrat') ? 'Le contrat' + s.slice(7) : s} bouge en premier : son lien le plus fort avec ${t} est à ${l} semaine${l > 1 ? 's' : ''} d’avance (corrélation ${c}, contre ${c0} la même semaine).` : l === 0 ? `${s} et ${t} bougent la même semaine (corrélation ${c}) ; pas d’avance.` : `${s} suit ${t} avec ${-l} semaine${l < -1 ? 's' : ''} de retard (corrélation ${c}).`),
       scTake: (s, r, c) => (r < 0 ? `Depuis 2023 : moins il passe de navires par ${s}, plus le fret Asie–Europe est cher (corrélation ${c}).` : `Depuis 2023 : plus il passe de navires par ${s}, plus le fret Asie–Europe est cher (corrélation ${c}).`), contract: 'Contrat front', rolled: 'relais de', wow: 'vs semaine précédente', yoy: 'vs un an plus tôt', since: (d) => `Depuis le ${d}`, sinceLow: (d) => `depuis le ${d}`, vsStart: 'variation depuis le départ', interp: 'interpolée', na: 'n.d.', during: 'Pendant', period: 'sur la période', from: 'du', to: 'au', start: 'Début de période\u00a0', asof: 'Dernière publication Drewry\u00a0', noData: 'Pas de données sur cette période', ecSince: 'Le contrat EC démarre en août 2023', pick: 'Choisissez au moins une série', dashed: 'pointillés', twoMax: '2 unités maximum en mode 2 axes ; masqué : ', shown: (n, t) => `${n} semaines affichées sur ${t}`, ongoing: 'en cours',
       llAria: (t) => `Signaux avanc\u00e9s pour ${t}`, llVal: (c, l, n) => (n ? `${c} \u00b7 ${l} sem.` : `${c} \u00b7 ${l} sem. d’avance`), llNone: 'pas de signal avanc\u00e9',
       cxTake: (t, o, ro, rb, re) => `${t} bouge avec ${o} (${ro}) mais pas avec le Brent (${rb}) ; pendant le d\u00e9tour par la mer Rouge, le contrat EC le suivait \u00e0 ${re}.`,
@@ -98,10 +98,10 @@
   const DREWRY = new Set(['rotterdam', 'genoa', 'los_angeles', 'shanghai_new_york', 'composite', 'rotterdam_shanghai', 'los_angeles_shanghai', 'new_york_rotterdam', 'rotterdam_new_york', 'rotterdam_eur', 'genoa_eur']);
   const idxBase = (k) => { const b = dash.data('drewry_index_base'); return (b.status === 'ok' && b.data[k]) || 2019; };
   const unitC = (k) => (DREWRY.has(k) ? (NR.lang === 'fr' ? 'indice, ' + idxBase(k) + ' = 100' : 'index, ' + idxBase(k) + ' = 100') : unit(k));
-  const recentLast = (k) => { const d = dash.data('drewry_recent'); if (!ok(d)) return null; const [, l] = firstLast(d.data, k); return l ? { week: l.week, v: l[k] } : null; };
+  const recentLast = (k) => { const d = dash.data('drewry_recent'); if (!ok(d)) return null; let [, l] = firstLast(d.data, k); if (!l) { const h = dash.data('weekly_table'); if (ok(h)) [, l] = firstLast(h.data, k); } return l ? { week: l.week, v: l[k] } : null; };
   const fmtVal = (k, v) => (v === null || v === undefined || isNaN(v) ? '' : L().num.format(',.' + ((SERIES[k] && SERIES[k].dec) || 0) + 'f')(v));
   const fmtDate = (s) => (s ? L().time.utcFormat(L().date)(typeof s === 'string' ? parse(s) : s).trim() : '—');
-  const fmtPct = (v) => L().num.format('+.1f')(v) + ' %';
+  const fmtPct = (v) => L().num.format('+.1f')(v) + (NR.lang === 'fr' ? ' %' : '%');
   const signColor = (v) => (v > 0 ? COL.up : v < 0 ? COL.dn : COL.muted);
   const cmpColor = (k) => PAL[CMP.indexOf(k) % PAL.length];
   const stColor = (k) => PAL[ST.indexOf(k) % PAL.length];
@@ -602,7 +602,7 @@
     const two = mode === 'dual' && units.length > 1;
     const y1 = two ? mk(valsOf(1)) : null;
     const nT = Math.max(3, Math.round(H / 60));
-    const fmtAx = pctLike ? (v) => L().num.format('+,~f')(v) + (NR.lang === 'fr' ? ' %' : '%') : L().num.format(',~f');
+    const fmtAx = pctLike ? (v) => L().num.format(v ? '+,~f' : 'd')(v) + (NR.lang === 'fr' ? ' %' : '%') : L().num.format(',~f');
     const t0 = y0.ticks(nT), t1 = two ? y1.ticks(nT) : [];
     const direct = !two && W >= 640;
     const endW = direct ? measure(svg, series.map((s) => label(s.k)), 'nr-end') + 14 : 0;
@@ -750,7 +750,7 @@
     const vw = measure(svg, [...rows.map((r) => T().llVal(fmtR(r.lead.corr), r.lead.lag, narrow)), T().llNone], 'nr-tick') + 12;
     const lim = Math.max(0.4, d3.max(rows, (r) => Math.max(Math.abs(r.lead.corr), Math.abs((r.zero && r.zero.corr) || 0))));
     const x = d3.scaleLinear().domain([0, lim]).range([lw, W - vw]);
-    for (const t of x.ticks(4)) {
+    for (const t of x.ticks(narrow ? 2 : 4)) {
       svg.append('line').attr('x1', x(t)).attr('x2', x(t)).attr('y1', top - 4).attr('y2', H - 6).style('stroke', COL.line);
       svg.append('text').attr('class', 'nr-tick').attr('x', x(t)).attr('y', top - 8).attr('text-anchor', 'middle').text(L().num.format('.1f')(t));
     }
@@ -835,7 +835,7 @@
     const fr = NR.lang === 'fr';
     const yP = d3.scaleLinear().domain([0, d3.max(pr.filter(def), (p) => p.v)]).nice();
     const yT = d3.scaleLinear().domain(d3.extent([...tr.filter(def).map((p) => p.v), 0])).nice();
-    const fT = (v) => L().num.format('+~f')(v) + (NR.lang === 'fr' ? ' %' : '%');
+    const fT = (v) => L().num.format(v ? '+~f' : 'd')(v) + (NR.lang === 'fr' ? ' %' : '%');
     const fP = L().num.format(',~f');
     const tP = yP.ticks(4), tT = yT.ticks(3);
     const m = { t: LANE + 24, r: 14, b: 26, l: Math.max(measure(svg, tP.map(fP)), measure(svg, tT.map(fT))) + 10 };

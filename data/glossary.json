@@ -21,7 +21,7 @@
   },
   "example": {
    "en": "A 40-foot container holds about 67 m³. At {rtm} per box, a shipment of 10,000 items in one container carries a freight cost of about {per_item} per item.",
-   "fr": "Un conteneur de 40 pieds contient environ 67 m³. À {rtm} le conteneur, pour un envoi de 10 000 articles dans un conteneur porte un coût de fret d’environ {per_item} par article."
+   "fr": "Un conteneur de 40 pieds contient environ 67 m³. À {rtm} le conteneur, un envoi de 10 000 articles revient à environ {per_item} de fret par article."
   },
   "unit": {
    "en": "US dollars per 40-foot container ($/40ft)",
