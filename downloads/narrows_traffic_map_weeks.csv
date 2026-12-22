@@ -413,6 +413,7 @@ week_ending_sunday,iso_year,iso_week,strait,ships_per_day,container_ships_per_da
 2026-11-29,2026,48,bab_el_mandeb,25.4,6.7,51.7,-50.8,red
 2026-12-06,2026,49,bab_el_mandeb,30.0,5.4,50.7,-40.8,red
 2026-12-13,2026,50,bab_el_mandeb,26.3,5.7,54.9,-52.1,red
+2026-12-20,2026,51,bab_el_mandeb,28.6,5.0,57.4,-50.2,red
 2019-01-13,2019,2,cape,51.0,6.4,48.8,4.5,green
 2019-01-20,2019,3,cape,46.1,6.7,42.6,8.4,green
 2019-01-27,2019,4,cape,45.3,6.1,42.6,6.4,green
@@ -827,6 +828,7 @@ week_ending_sunday,iso_year,iso_week,strait,ships_per_day,container_ships_per_da
 2026-11-29,2026,48,cape,71.4,11.3,45.0,58.7,red
 2026-12-06,2026,49,cape,69.1,10.0,42.1,64.1,red
 2026-12-13,2026,50,cape,72.3,10.7,42.9,68.7,red
+2026-12-20,2026,51,cape,72.3,12.0,42.0,72.1,red
 2019-01-13,2019,2,gibraltar,97.0,26.0,117.1,-17.1,red
 2019-01-20,2019,3,gibraltar,102.3,23.9,115.5,-11.4,orange
 2019-01-27,2019,4,gibraltar,104.4,27.4,130.9,-20.2,red
@@ -1241,6 +1243,7 @@ week_ending_sunday,iso_year,iso_week,strait,ships_per_day,container_ships_per_da
 2026-11-29,2026,48,gibraltar,135.9,32.4,136.0,-0.1,green
 2026-12-06,2026,49,gibraltar,134.7,34.3,136.7,-1.5,green
 2026-12-13,2026,50,gibraltar,133.6,31.3,117.7,13.5,orange
+2026-12-20,2026,51,gibraltar,109.9,26.4,115.0,-4.5,green
 2019-01-13,2019,2,hormuz,54.6,7.0,62.2,-12.3,green
 2019-01-20,2019,3,hormuz,54.6,8.0,64.9,-15.9,orange
 2019-01-27,2019,4,hormuz,54.9,7.0,67.9,-19.2,orange
@@ -1655,6 +1658,7 @@ week_ending_sunday,iso_year,iso_week,strait,ships_per_day,container_ships_per_da
 2026-11-29,2026,48,hormuz,1.7,0.1,53.9,-96.8,red
 2026-12-06,2026,49,hormuz,2.7,0.3,49.9,-94.6,red
 2026-12-13,2026,50,hormuz,3.7,0.6,55.1,-93.3,red
+2026-12-20,2026,51,hormuz,3.7,0.6,57.4,-93.5,red
 2019-01-13,2019,2,malacca,169.3,44.9,193.5,-12.5,red
 2019-01-20,2019,3,malacca,174.9,43.0,193.4,-9.6,red
 2019-01-27,2019,4,malacca,170.0,42.6,189.6,-10.4,red
@@ -2069,6 +2073,7 @@ week_ending_sunday,iso_year,iso_week,strait,ships_per_day,container_ships_per_da
 2026-11-29,2026,48,malacca,214.3,59.9,165.9,29.2,red
 2026-12-06,2026,49,malacca,219.1,58.9,164.4,33.3,red
 2026-12-13,2026,50,malacca,230.3,58.7,174.1,32.2,red
+2026-12-20,2026,51,malacca,213.1,61.7,174.0,22.5,red
 2019-01-13,2019,2,suez,48.9,15.3,59.4,-17.8,red
 2019-01-20,2019,3,suez,47.3,16.6,60.2,-21.5,red
 2019-01-27,2019,4,suez,52.0,16.1,61.5,-15.4,red
@@ -2483,3 +2488,4 @@ week_ending_sunday,iso_year,iso_week,strait,ships_per_day,container_ships_per_da
 2026-11-29,2026,48,suez,42.1,13.7,53.4,-21.1,red
 2026-12-06,2026,49,suez,47.6,16.6,55.3,-14.0,red
 2026-12-13,2026,50,suez,42.6,14.6,55.3,-23.0,red
+2026-12-20,2026,51,suez,43.0,14.9,54.3,-20.8,red
